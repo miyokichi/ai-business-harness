@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>業務ハーネス</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <a class="jump" href="#content">本文へ移動</a>
+  <div id="app">
+    <button id="shade" data-act="sidebar" aria-label="一覧を閉じる" tabindex="-1"></button>
+    <aside id="sidebar" aria-label="案件一覧"></aside>
+    <div id="main">
+      <header id="topbar"></header>
+      <div id="job" aria-live="polite"></div>
+      <main id="content" tabindex="-1"><p class="loading">作業先を開いています…</p></main>
+    </div>
+  </div>
+  <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>この画面はJavaScriptを有効にしてご利用ください。</noscript>
+</body>
+</html>

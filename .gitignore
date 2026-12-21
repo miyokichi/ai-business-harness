@@ -9,6 +9,7 @@ practice/
 .env
 .env.*
 .venv/
+node_modules/
 *.sqlite
 *.sqlite-*
 *.db-*

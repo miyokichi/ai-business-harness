@@ -1,0 +1,237 @@
+[
+  {
+    "action": "plan",
+    "args": {
+      "criterion": {
+        "authority": "rule",
+        "comparison": "<=",
+        "kind": "実測",
+        "origin": "現行の上限",
+        "position": "検出から出力までの全処理",
+        "quantity": "総遅延時間",
+        "threshold": null,
+        "unit": "ps"
+      },
+      "model": {
+        "assumptions": [
+          "試作機で測定可能な環境が整っている",
+          "現行の遅延時間の上限が明確に定義されている"
+        ],
+        "falsify": "試作機の実測で通知経路 T32 の総遅延時間が現行の上限を超えることが確認される",
+        "inputs": [],
+        "mechanism": "検出から出力までの複数の処理が順番に実行され、各処理の遅延が累積して総遅延時間になる",
+        "prediction": "高速モード、条件 Y、変更案 Z を単独適用した試作機では、通知経路 T32 の総遅延時間が現行の上限以下になる"
+      },
+      "purpose": {
+        "change": "Z",
+        "completion": "原資料の照合と独立検算を経て担当者が対象版の表を受領する",
+        "deliverable": "依頼範囲の根拠、比較結果、未決点を示す表",
+        "failure": "通知経路 T32 の総遅延時間が現行の上限を超えてしまう",
+        "fixed": [
+          "試作機で測定可能な環境が整っている",
+          "現行の遅延時間の上限が明確に定義されている"
+        ],
+        "function": "通知経路 T32 の総遅延時間が現行の上限以下であることを確認する"
+      },
+      "questions": [
+        {
+          "cost": 1,
+          "distinguishes": 10,
+          "impact": 10,
+          "query": "光学検出器 製品 X 高速モード 条件 Y 変更案 Z 通知経路 T32 遅延時間 実測",
+          "question": "通知経路 T32 の総遅延時間が現行の上限以下か"
+        }
+      ],
+      "scope": {
+        "axis": "通知経路",
+        "change": "Z",
+        "condition": "Y",
+        "mode": "高速",
+        "product": "X",
+        "target": "T32"
+      }
+    },
+    "evidence_refs": [],
+    "expected_rev": 1,
+    "question": "通知経路 T32 の総遅延時間が現行の上限以下か",
+    "reason": "仮説と調査計画を保存する",
+    "work_id": "K-001"
+  },
+  {
+    "action": "search",
+    "args": {
+      "query": "T32 遅延 検出 出力 処理 高速モード Y Z",
+      "via": "catalog"
+    },
+    "evidence_refs": [],
+    "expected_rev": 2,
+    "question": "通知経路 T32 の総遅延時間に関わる全測定値を抽出できるか",
+    "reason": "仮説検証に必要な全資料を把握するため",
+    "work_id": "K-001"
+  },
+  {
+    "action": "revise",
+    "args": {
+      "criterion": {
+        "authority": "rule",
+        "comparison": "<=",
+        "kind": "実測",
+        "origin": "現行の上限",
+        "position": "検出から出力までの全処理",
+        "quantity": "総遅延時間",
+        "threshold": null,
+        "unit": "ps"
+      },
+      "model": {
+        "assumptions": [
+          "試作機で測定可能な環境が整っている",
+          "現行の遅延時間の上限が明確に定義されている"
+        ],
+        "falsify": "試作機の実測で通知経路 T32 の総遅延時間が現行の上限を超えることが確認される",
+        "inputs": [
+          {
+            "coverage": "direct",
+            "key": "term1",
+            "kind": "実測",
+            "labels": [
+              "符号化"
+            ],
+            "position": "増幅完了から符号化完了"
+          },
+          {
+            "coverage": "direct",
+            "key": "term2",
+            "kind": "実測",
+            "labels": [
+              "伝送"
+            ],
+            "position": "符号化完了から出力"
+          },
+          {
+            "coverage": "direct",
+            "key": "term3",
+            "kind": "実測",
+            "labels": [
+              "増幅"
+            ],
+            "position": "検出から増幅完了"
+          }
+        ],
+        "mechanism": "検出から出力までの処理は増幅完了、符号化完了の順に連続し、各段の遅延を足して総遅延時間が得られる",
+        "operation": "sum",
+        "prediction": "高速モード、条件 Y、変更案 Z を単独適用した試作機では、通知経路 T32 の総遅延時間は現行の上限以下になる"
+      },
+      "purpose": {
+        "change": "Z",
+        "completion": "原資料の照合と独立検算を経て担当者が対象版の表を受領する",
+        "deliverable": "依頼範囲の根拠、比較結果、未決点を示す表",
+        "failure": "通知経路 T32 の総遅延時間が現行の上限を超えてしまう",
+        "fixed": [
+          "試作機で測定可能な環境が整っている",
+          "現行の遅延時間の上限が明確に定義されている"
+        ],
+        "function": "通知経路 T32 の総遅延時間が現行の上限以下であることを確認する"
+      },
+      "questions": [
+        {
+          "cost": 1,
+          "distinguishes": 10,
+          "impact": 10,
+          "query": "光学検出器 製品 X 高速モード 条件 Y 変更案 Z 通知経路 T32 遅延時間 実測",
+          "question": "通知経路 T32 の総遅延時間が現行の上限以下か"
+        }
+      ],
+      "scope": {
+        "axis": "通知経路",
+        "change": "Z",
+        "condition": "Y",
+        "mode": "高速",
+        "product": "X",
+        "target": "T32"
+      }
+    },
+    "evidence_refs": [
+      "2b4ef60af5f8e87a6dd3a342",
+      "a09072bdfe5e9cbac23c03f2",
+      "8bdc854155afcc6e57bb9431"
+    ],
+    "expected_rev": 3,
+    "question": "総遅延時間の測定行と予測を保存できるか",
+    "reason": "調査した測定値から全体を求める方法と独立検証可能な予測を記録するため",
+    "work_id": "K-001"
+  },
+  {
+    "action": "fit",
+    "args": {},
+    "evidence_refs": [],
+    "expected_rev": 4,
+    "question": "保存した測定値で仮説が照合できるか",
+    "reason": "照合済み仮説を検証するため",
+    "work_id": "K-001"
+  },
+  {
+    "action": "prepare",
+    "args": {
+      "checks": [
+        {
+          "against": "原本の版・行・内容",
+          "method": "source",
+          "on_fail": "COLLECT",
+          "risk": "旧版や出典の転記違い",
+          "target": "採用行と適用根拠"
+        },
+        {
+          "against": "元の値からの独立検算",
+          "method": "arithmetic",
+          "on_fail": "EXECUTE",
+          "risk": "換算や符号の誤り",
+          "target": "評価量と余裕"
+        },
+        {
+          "against": "依頼の範囲と資料の全行",
+          "method": "coverage",
+          "on_fail": "PLAN",
+          "risk": "対象の一部欠落や重複",
+          "target": "入力の内訳"
+        },
+        {
+          "against": "依頼と規定の適用条件",
+          "method": "conditions",
+          "on_fail": "COLLECT",
+          "risk": "対象や条件の混同",
+          "target": "測定と比較条件"
+        },
+        {
+          "against": "適用版と許可の有無",
+          "method": "disclosure",
+          "on_fail": "VERIFY",
+          "risk": "試算や制限事項の表示漏れ",
+          "target": "成果表の表示"
+        }
+      ]
+    },
+    "evidence_refs": [],
+    "expected_rev": 5,
+    "question": "必要な検査を計画してください",
+    "reason": "依頼で検査計画、計算検証、成果表確認が必要",
+    "work_id": "K-001"
+  },
+  {
+    "action": "execute",
+    "args": {},
+    "evidence_refs": [],
+    "expected_rev": 6,
+    "question": "計算を実行してください",
+    "reason": "検査計画に基づき総遅延時間の計算を実行",
+    "work_id": "K-001"
+  },
+  {
+    "action": "verify",
+    "args": {},
+    "evidence_refs": [],
+    "expected_rev": 7,
+    "question": "独立検証を行ってください",
+    "reason": "計算結果の独立検証を実施",
+    "work_id": "K-001"
+  }
+]

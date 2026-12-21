@@ -1,8 +1,24 @@
-# AI業務ハーネス　仮説・調査・検証のローカルCLI
+# AI業務ハーネス　仮説・調査・検証
 
-依頼から仮説を立て、MarkdownとCSVの根拠を調べ、別案件の観測で仮説を検証する。AIが提案した操作をCLIが検査し、計算結果・訂正の影響・人の判断を案件ごとに記録する。
+依頼から仮説を立て、MarkdownとCSVの根拠を調べ、別案件の観測で仮説を検証する。ハーネスがAIの提案を検査し、計算結果・訂正の影響・人の判断を案件ごとに記録する。ブラウザ、CLI、Little Agent から同じ案件を扱える。
 
 ハーネス本体は Python 3.10 以上と標準の SQLite で動く。利用者が指定した受信フォルダを読み、案件と履歴を SQLite に保存する。実モデルから操作する場合は [Little Agent 連携](integrations/little_agent/README.md) を使える。
+
+## 画面で使う
+
+Windows では、展開したフォルダの **[業務ハーネスを開く.cmd](業務ハーネスを開く.cmd)** をダブルクリック。コマンドで開く場合はプロジェクト直下で次を実行する。ブラウザの画面とガイドには Python 以外の追加インストールは不要。
+
+```powershell
+python -m desk
+```
+
+- **試す**　左下の「サンプルを試す」で、受領前の成果表や試算の許可待ちを確認できる。サンプルは専用の一時フォルダに分けてあり、終了時に消える。
+- **依頼する**　「新しい案件」に依頼を書き、資料を追加する。起票時点ではAIに送信しない。「AIに依頼」で送信先と作業範囲を確認して実行する。AI未設定でも「ガイド」で一部の書式を扱える。
+- **判断する**　「仮説と根拠」から出典の行を開き、「成果表」で受領または差し戻しを選ぶ。再開するときは同じ作業先を開く。
+
+![サンプル案件の進捗、評価値と次の操作](docs/ui-case.png)
+
+[画面の使い方・保存先・接続と構成](docs/UI.md)　／　[実モデルで調査した4件と再生手順](reports/desk/README.md)
 
 ## Little Agent から使う
 
@@ -17,7 +33,7 @@ python -m little_agent.business_harness --case K1
 
 最初の行で表示される `inbox` に依頼を置いてから2行目を実行し、測定CSVと規定Markdownを追加してから3行目を実行する。最後の行は保存済みの状態を表示する。合成資料で試す手順と人の受領操作は[導入ガイド](integrations/little_agent/README.md)、実行時の入力とツール応答は[実モデルの検証記録](reports/little-agent/README.md)を参照。
 
-## 最初に試す
+## コマンドで試す
 
 Git を使う場合は `git clone https://github.com/miyokichi/ai-business-harness.git` で取得し、`cd ai-business-harness` で移動する。[ZIPで取得](https://github.com/miyokichi/ai-business-harness/archive/refs/heads/main.zip)した場合は展開したフォルダを開く。次のコマンドはすべてプロジェクト直下で実行する。
 
