@@ -1,0 +1,1827 @@
+{
+  "case": "drop",
+  "model": "qwen3.5-9b",
+  "api_mode": "responses",
+  "turns": [
+    {
+      "files": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0"
+      },
+      "work_id": "Z",
+      "calls": [
+        {
+          "tool": "business_start",
+          "arguments": {
+            "work_id": "Z",
+            "request_file": "01/request.md"
+          },
+          "response": {
+            "rev": 1,
+            "state": "PLAN",
+            "goal": "# 組立後の点検依頼\n\n製品Jの連続モード、条件T。変更案Sを単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認したい。定常電流での組立後の実測を使うこと。区間の途中には中継点が一つある。適用根拠、単位と余裕を示し担当者に表を返してほしい。",
+            "available": [
+              "plan"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer"
+            ],
+            "scope": {},
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [],
+            "plan_help": "依頼から抽出した scope の候補を確認し、必要なら直して記入してください。{\"product\":\"J\",\"mode\":\"連続\",\"condition\":\"T\",\"change\":\"S\",\"axis\":\"区間\",\"target\":\"U9\"}。実測なら criterion.kind は「実測」。function, failure を具体化し全項目を送信。",
+            "args_for_action": {
+              "plan": {
+                "function": "守る機能",
+                "failure": "避ける不具合",
+                "scope": {
+                  "product": "J",
+                  "mode": "連続",
+                  "condition": "T",
+                  "change": "S",
+                  "axis": "区間",
+                  "target": "U9"
+                },
+                "mechanism": "因果の説明",
+                "assumptions": [
+                  "成立の前提"
+                ],
+                "prediction": "定性的な予測",
+                "falsify": "棄却できる観測",
+                "query": "検索語",
+                "criterion": {
+                  "quantity": "比較する量の名称",
+                  "kind": "実測、設計など（値を付けない）",
+                  "unit": "単位",
+                  "position": "測定位置",
+                  "comparison": "<= または >=",
+                  "origin": "調べたい規定の適用根拠"
+                }
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": []
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 1,
+            "action": "plan",
+            "question": "製品 J の連続モード、条件 T で変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認する計画を立てる",
+            "reason": "依頼内容に基づき、因果仮説と調査計画を plan に保存する",
+            "args": {
+              "function": "区間 U9 の給電電圧降下が現行の単独評価の上限以下であること",
+              "failure": "区間 U9 の給電電圧降下が現行の単独評価の上限を超える不具合",
+              "scope": {
+                "product": "J",
+                "mode": "連続",
+                "condition": "T",
+                "change": "S",
+                "axis": "区間",
+                "target": "U9"
+              },
+              "mechanism": "変更案 S を単独実施することで、区間 U9 の給電電圧降下が減少し、現行の単独評価の上限以下になる",
+              "assumptions": [
+                "定常電流での組立後の実測が有効である",
+                "区間の途中にある中継点が電圧降下に影響を与えない"
+              ],
+              "prediction": "変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下になる",
+              "falsify": "区間 U9 の給電電圧降下が現行の単独評価の上限を超える場合",
+              "query": "製品 J 連続モード 条件 T 変更案 S 区間 U9 給電電圧降下",
+              "criterion": {
+                "quantity": "給電電圧降下",
+                "kind": "実測",
+                "unit": "V",
+                "position": "区間 U9 の両端",
+                "comparison": "<=",
+                "origin": "現行の単独評価の上限"
+              }
+            }
+          },
+          "response": {
+            "rev": 2,
+            "state": "COLLECT",
+            "goal": "# 組立後の点検依頼\n\n製品Jの連続モード、条件T。変更案Sを単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認したい。定常電流での組立後の実測を使うこと。区間の途中には中継点が一つある。適用根拠、単位と余裕を示し担当者に表を返してほしい。",
+            "available": [
+              "hypothesis",
+              "revise",
+              "search"
+            ],
+            "pending": [
+              "製品 J の連続モード、条件 T で変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認する計画を立てる"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "区間",
+              "change": "S",
+              "condition": "T",
+              "mode": "連続",
+              "product": "J",
+              "target": "U9"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行の単独評価の上限",
+                "position": "区間 U9 の両端",
+                "quantity": "給電電圧降下",
+                "threshold": null,
+                "unit": "V"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "定常電流での組立後の実測が有効である",
+                  "区間の途中にある中継点が電圧降下に影響を与えない"
+                ],
+                "falsify": "区間 U9 の給電電圧降下が現行の単独評価の上限を超える場合",
+                "inputs": [],
+                "mechanism": "変更案 S を単独実施することで、区間 U9 の給電電圧降下が減少し、現行の単独評価の上限以下になる",
+                "prediction": "変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下になる"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [
+              "01/request.md"
+            ],
+            "last_search": [],
+            "alternatives": [],
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "revision_help": "同じ条件の測定位置をすべて確認し、各部分を網羅する。mechanism は対象全体を求める方法、prediction はそれを別の観測で試す予測。根拠のない改善や変更前との差を断定しない。evidence_refs は args と同じ階層。未検証の判定は禁止。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "revise": {
+                "measurements": [
+                  "同一条件で対象全体を覆う全測定行のrefを列挙"
+                ],
+                "operation": "単一測定なら single、重ならない部分の和なら sum",
+                "mechanism": "対象全体と内訳の関係を数値なしで説明",
+                "prediction": "検証可能な定性的予測"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": []
+          }
+        }
+      ],
+      "through": "plan",
+      "prompt": "$business-harness 案件 Z。新規に作成してください。依頼ファイルは 01/request.md です。依頼に即した因果仮説と調査計画を plan で保存したら、そこで必ず終了してください。今回は search 以降は実行しないでください。",
+      "completed": true,
+      "display": "Z  rev 2  COLLECT\n未確定。検証済みの成果表はありません。\nAIの作業仮説（未検証）\n- 仮説　変更案 S を単独実施することで、区間 U9 の給電電圧降下が減少し、現行の単独評価の上限以下になる\n- 予測　変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下になる\n- 反証条件　区間 U9 の給電電圧降下が現行の単独評価の上限を超える場合\n未調査　01/request.md\n- 確認事項　製品 J の連続モード、条件 T で変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認する計画を立てる",
+      "saved": {
+        "state": "COLLECT",
+        "rev": 2,
+        "actions": [
+          "start",
+          "plan"
+        ]
+      }
+    },
+    {
+      "files": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "dfa98981fb93d7ba05789fd07baa03bdeb3976323d0f12f9fe5a621fd24ee16d"
+      },
+      "work_id": "Z",
+      "calls": [
+        {
+          "tool": "business_state",
+          "arguments": {
+            "work_id": "Z"
+          },
+          "response": {
+            "rev": 2,
+            "state": "COLLECT",
+            "goal": "# 組立後の点検依頼\n\n製品Jの連続モード、条件T。変更案Sを単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認したい。定常電流での組立後の実測を使うこと。区間の途中には中継点が一つある。適用根拠、単位と余裕を示し担当者に表を返してほしい。",
+            "available": [
+              "hypothesis",
+              "revise",
+              "search"
+            ],
+            "pending": [
+              "製品 J の連続モード、条件 T で変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認する計画を立てる"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "区間",
+              "change": "S",
+              "condition": "T",
+              "mode": "連続",
+              "product": "J",
+              "target": "U9"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行の単独評価の上限",
+                "position": "区間 U9 の両端",
+                "quantity": "給電電圧降下",
+                "threshold": null,
+                "unit": "V"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "定常電流での組立後の実測が有効である",
+                  "区間の途中にある中継点が電圧降下に影響を与えない"
+                ],
+                "falsify": "区間 U9 の給電電圧降下が現行の単独評価の上限を超える場合",
+                "inputs": [],
+                "mechanism": "変更案 S を単独実施することで、区間 U9 の給電電圧降下が減少し、現行の単独評価の上限以下になる",
+                "prediction": "変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下になる"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [
+              "01/request.md",
+              "02/standard.md",
+              "02/voltages.csv"
+            ],
+            "last_search": [],
+            "alternatives": [],
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "revision_help": "同じ条件の測定位置をすべて確認し、各部分を網羅する。mechanism は対象全体を求める方法、prediction はそれを別の観測で試す予測。根拠のない改善や変更前との差を断定しない。evidence_refs は args と同じ階層。未検証の判定は禁止。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "revise": {
+                "measurements": [
+                  "同一条件で対象全体を覆う全測定行のrefを列挙"
+                ],
+                "operation": "単一測定なら single、重ならない部分の和なら sum",
+                "mechanism": "対象全体と内訳の関係を数値なしで説明",
+                "prediction": "検証可能な定性的予測"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": []
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 2,
+            "action": "search",
+            "question": "製品 J の連続モード、条件 T、変更案 S、区間 U9 の給電電圧降下に関する全資料を収集する",
+            "reason": "仮説検証に必要な測定値と基準値を全資料から抽出するため",
+            "args": {
+              "query": "製品 J 連続モード 条件 T 変更案 S 区間 U9 給電電圧降下",
+              "via": "catalog"
+            },
+            "evidence_refs": []
+          },
+          "response": {
+            "rev": 3,
+            "state": "FIT",
+            "goal": "# 組立後の点検依頼\n\n製品Jの連続モード、条件T。変更案Sを単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認したい。定常電流での組立後の実測を使うこと。区間の途中には中継点が一つある。適用根拠、単位と余裕を示し担当者に表を返してほしい。",
+            "available": [
+              "hypothesis",
+              "revise",
+              "search",
+              "fit"
+            ],
+            "pending": [
+              "製品 J の連続モード、条件 T で変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認する計画を立てる"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "区間",
+              "change": "S",
+              "condition": "T",
+              "mode": "連続",
+              "product": "J",
+              "target": "U9"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行の単独評価の上限",
+                "position": "区間 U9 の両端",
+                "quantity": "給電電圧降下",
+                "threshold": null,
+                "unit": "V"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "定常電流での組立後の実測が有効である",
+                  "区間の途中にある中継点が電圧降下に影響を与えない"
+                ],
+                "falsify": "区間 U9 の給電電圧降下が現行の単独評価の上限を超える場合",
+                "inputs": [],
+                "mechanism": "変更案 S を単独実施することで、区間 U9 の給電電圧降下が減少し、現行の単独評価の上限以下になる",
+                "prediction": "変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下になる"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 J 連続モード 条件 T 変更案 S 区間 U9 給電電圧降下"
+              }
+            ],
+            "alternatives": [],
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "revision_help": "同じ条件の測定位置をすべて確認し、各部分を網羅する。mechanism は対象全体を求める方法、prediction はそれを別の観測で試す予測。根拠のない改善や変更前との差を断定しない。evidence_refs は args と同じ階層。未検証の判定は禁止。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "fit": {},
+              "revise": {
+                "measurements": [
+                  "同一条件で対象全体を覆う全測定行のrefを列挙"
+                ],
+                "operation": "単一測定なら single、重ならない部分の和なら sum",
+                "mechanism": "対象全体と内訳の関係を数値なしで説明",
+                "prediction": "検証可能な定性的予測"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": [
+              {
+                "path": "01/request.md",
+                "line": 1,
+                "doc": "組立後の点検依頼",
+                "version": null,
+                "row": "組立後の点検依頼",
+                "text": "# 組立後の点検依頼\n\n製品Jの連続モード、条件T。変更案Sを単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認したい。定常電流での組立後の実測を使うこと。区間の途中には中継点が一つある。適用根拠、単位と余裕を示し担当者に表を返してほしい。",
+                "ref": "S1"
+              },
+              {
+                "path": "02/standard.md",
+                "line": 1,
+                "doc": "組立後の給電規定",
+                "version": "9",
+                "row": "組立後の給電規定 第9版",
+                "text": "# 組立後の給電規定 第9版\n",
+                "ref": "S2"
+              },
+              {
+                "path": "02/standard.md",
+                "line": 3,
+                "doc": "組立後の給電規定",
+                "version": "9",
+                "row": "U9 行",
+                "text": "## U9 行\n\n製品J、連続、条件T、変更案Sの単独評価に適用する現行の正式規定。定常電流で組立後に実測した給電電圧降下は0.065 V以下とする。",
+                "ref": "S3"
+              },
+              {
+                "path": "02/voltages.csv",
+                "line": 2,
+                "doc": "組立点検",
+                "version": "12",
+                "row": "A13",
+                "columns": {
+                  "モード": "連続",
+                  "値": "29",
+                  "値種別": "実測",
+                  "備考": "定常時の同一電流で測定",
+                  "区間": "U9",
+                  "単位": "mV",
+                  "変更": "S",
+                  "条件": "T",
+                  "測定位置": "中継点から受電端",
+                  "版": "12",
+                  "行ID": "A13",
+                  "製品": "J",
+                  "資料": "組立点検",
+                  "項目": "中継後"
+                },
+                "ref": "S4"
+              },
+              {
+                "path": "02/voltages.csv",
+                "line": 3,
+                "doc": "組立点検",
+                "version": "12",
+                "row": "A84",
+                "columns": {
+                  "モード": "停止",
+                  "値": "1",
+                  "値種別": "実測",
+                  "備考": "別モード",
+                  "区間": "U9",
+                  "単位": "mV",
+                  "変更": "S",
+                  "条件": "T",
+                  "測定位置": "中継点から受電端",
+                  "版": "12",
+                  "行ID": "A84",
+                  "製品": "J",
+                  "資料": "組立点検",
+                  "項目": "中継後"
+                },
+                "ref": "S5"
+              },
+              {
+                "path": "02/voltages.csv",
+                "line": 4,
+                "doc": "組立点検",
+                "version": "12",
+                "row": "A42",
+                "columns": {
+                  "モード": "連続",
+                  "値": "0.038",
+                  "値種別": "実測",
+                  "備考": "定常時の同一電流で測定",
+                  "区間": "U9",
+                  "単位": "V",
+                  "変更": "S",
+                  "条件": "T",
+                  "測定位置": "給電端から中継点",
+                  "版": "12",
+                  "行ID": "A42",
+                  "製品": "J",
+                  "資料": "組立点検",
+                  "項目": "中継前"
+                },
+                "ref": "S6"
+              },
+              {
+                "path": "02/voltages.csv",
+                "line": 5,
+                "doc": "組立点検",
+                "version": "12",
+                "row": "A30",
+                "columns": {
+                  "モード": "連続",
+                  "値": "25",
+                  "値種別": "設計",
+                  "備考": "設計シート",
+                  "区間": "U9",
+                  "単位": "mV",
+                  "変更": "S",
+                  "条件": "T",
+                  "測定位置": "給電端から中継点",
+                  "版": "12",
+                  "行ID": "A30",
+                  "製品": "J",
+                  "資料": "組立点検",
+                  "項目": "中継前"
+                },
+                "ref": "S7"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 3,
+            "action": "revise",
+            "question": "区間 U9 の給電電圧降下の全体を求める測定行と方法を保存する",
+            "reason": "取得した測定値から区間の全長をカバーする測定行を選び、和で全体を求める",
+            "args": {
+              "measurements": [
+                "S4",
+                "S6"
+              ],
+              "operation": "sum",
+              "mechanism": "区間 U9 の途中に中継点があるため、給電端から中継点の降下と中継点から受電端の降下の和で区間の全長における給電電圧降下を求める",
+              "prediction": "変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限を超える可能性がある"
+            },
+            "evidence_refs": [
+              "S3",
+              "S4",
+              "S6"
+            ]
+          },
+          "response": {
+            "rev": 4,
+            "state": "COLLECT",
+            "goal": "# 組立後の点検依頼\n\n製品Jの連続モード、条件T。変更案Sを単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認したい。定常電流での組立後の実測を使うこと。区間の途中には中継点が一つある。適用根拠、単位と余裕を示し担当者に表を返してほしい。",
+            "available": [
+              "hypothesis",
+              "revise",
+              "search",
+              "fit"
+            ],
+            "pending": [
+              "製品 J の連続モード、条件 T で変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認する計画を立てる"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "区間",
+              "change": "S",
+              "condition": "T",
+              "mode": "連続",
+              "product": "J",
+              "target": "U9"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行の単独評価の上限",
+                "position": "区間 U9 の両端",
+                "quantity": "給電電圧降下",
+                "threshold": null,
+                "unit": "V"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "定常電流での組立後の実測が有効である",
+                  "区間の途中にある中継点が電圧降下に影響を与えない"
+                ],
+                "falsify": "区間 U9 の給電電圧降下が現行の単独評価の上限を超える場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "中継後"
+                    ],
+                    "position": "中継点から受電端"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "term2",
+                    "kind": "実測",
+                    "labels": [
+                      "中継前"
+                    ],
+                    "position": "給電端から中継点"
+                  }
+                ],
+                "mechanism": "区間 U9 の途中に中継点があるため、給電端から中継点の降下と中継点から受電端の降下の和で区間の全長における給電電圧降下を求める",
+                "operation": "sum",
+                "prediction": "変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限を超える可能性がある"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 J 連続モード 条件 T 変更案 S 区間 U9 給電電圧降下"
+              }
+            ],
+            "alternatives": [],
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "revision_help": "同じ条件の測定位置をすべて確認し、各部分を網羅する。mechanism は対象全体を求める方法、prediction はそれを別の観測で試す予測。根拠のない改善や変更前との差を断定しない。evidence_refs は args と同じ階層。未検証の判定は禁止。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "fit": {},
+              "revise": {
+                "measurements": [
+                  "同一条件で対象全体を覆う全測定行のrefを列挙"
+                ],
+                "operation": "単一測定なら single、重ならない部分の和なら sum",
+                "mechanism": "対象全体と内訳の関係を数値なしで説明",
+                "prediction": "検証可能な定性的予測"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "next": "仮説修正を保存済み。まだ照合していません。fit を args={} で実施してください。",
+            "documents_via": "business_state"
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 4,
+            "action": "fit",
+            "question": "仮説の照合結果を確認する",
+            "reason": "revise で保存した測定値と方法を基に、仮説の照合を実施する",
+            "args": {},
+            "evidence_refs": [
+              "S3",
+              "S4",
+              "S6"
+            ]
+          },
+          "response": {
+            "rev": 5,
+            "state": "PREPARE",
+            "goal": "# 組立後の点検依頼\n\n製品Jの連続モード、条件T。変更案Sを単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認したい。定常電流での組立後の実測を使うこと。区間の途中には中継点が一つある。適用根拠、単位と余裕を示し担当者に表を返してほしい。",
+            "available": [
+              "hypothesis",
+              "prepare"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "区間",
+              "change": "S",
+              "condition": "T",
+              "mode": "連続",
+              "product": "J",
+              "target": "U9"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行の単独評価の上限",
+                "position": "区間 U9 の両端",
+                "quantity": "給電電圧降下",
+                "threshold": null,
+                "unit": "V"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "定常電流での組立後の実測が有効である",
+                  "区間の途中にある中継点が電圧降下に影響を与えない"
+                ],
+                "falsify": "区間 U9 の給電電圧降下が現行の単独評価の上限を超える場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "中継後"
+                    ],
+                    "position": "中継点から受電端"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "term2",
+                    "kind": "実測",
+                    "labels": [
+                      "中継前"
+                    ],
+                    "position": "給電端から中継点"
+                  }
+                ],
+                "mechanism": "区間 U9 の途中に中継点があるため、給電端から中継点の降下と中継点から受電端の降下の和で区間の全長における給電電圧降下を求める",
+                "operation": "sum",
+                "prediction": "変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限を超える可能性がある"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 J 連続モード 条件 T 変更案 S 区間 U9 給電電圧降下"
+              }
+            ],
+            "alternatives": [],
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "組立点検",
+                  "kind": "実測",
+                  "label": "中継後",
+                  "line": 2,
+                  "multiplier": 1,
+                  "path": "02/voltages.csv",
+                  "position": "中継点から受電端",
+                  "raw": "29",
+                  "raw_unit": "mV",
+                  "ref": "b81dbb99afca5006897a1678",
+                  "row": "A13",
+                  "unit": "V",
+                  "value": "0.029",
+                  "version": "12"
+                },
+                "term2": {
+                  "column": "値",
+                  "doc": "組立点検",
+                  "kind": "実測",
+                  "label": "中継前",
+                  "line": 4,
+                  "multiplier": 1,
+                  "path": "02/voltages.csv",
+                  "position": "給電端から中継点",
+                  "raw": "0.038",
+                  "raw_unit": "V",
+                  "ref": "0153b72a84b1f8dfd3450175",
+                  "row": "A42",
+                  "unit": "V",
+                  "value": "0.038",
+                  "version": "12"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": "<=",
+                "doc": "組立後の給電規定",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/standard.md",
+                "position": "区間 U9 の両端",
+                "raw": "0.065",
+                "raw_unit": "V",
+                "ref": "377bb3f34479a4dd12ca9758",
+                "row": "U9 行",
+                "unit": "V",
+                "value": "0.065",
+                "version": "9"
+              },
+              "comparison": "<=",
+              "unit": "V",
+              "mode": "formal"
+            },
+            "prepare_help": "検査候補を確認し、この案件に必要な検査対象や照合先に調整してください。",
+            "args_for_action": {
+              "prepare": {
+                "checks": [
+                  {
+                    "method": "source",
+                    "risk": "旧版や出典の転記違い",
+                    "target": "採用行と適用根拠",
+                    "against": "原本の版・行・内容",
+                    "on_fail": "COLLECT"
+                  },
+                  {
+                    "method": "arithmetic",
+                    "risk": "換算や符号の誤り",
+                    "target": "評価量と余裕",
+                    "against": "元の値からの独立検算",
+                    "on_fail": "EXECUTE"
+                  },
+                  {
+                    "method": "coverage",
+                    "risk": "対象の一部欠落や重複",
+                    "target": "入力の内訳",
+                    "against": "依頼の範囲と資料の全行",
+                    "on_fail": "PLAN"
+                  },
+                  {
+                    "method": "conditions",
+                    "risk": "対象や条件の混同",
+                    "target": "測定と比較条件",
+                    "against": "依頼と規定の適用条件",
+                    "on_fail": "COLLECT"
+                  },
+                  {
+                    "method": "disclosure",
+                    "risk": "試算や制限事項の表示漏れ",
+                    "target": "成果表の表示",
+                    "against": "適用版と許可の有無",
+                    "on_fail": "VERIFY"
+                  }
+                ]
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "documents_via": "business_state"
+          }
+        }
+      ],
+      "through": "fit",
+      "prompt": "$business-harness 案件 Z。再開。追加資料を自分で検索し全資料を調査してください。採用する測定行を自分で選び、全体を求める方法と独立した測定による新しい予測を revise で保存してください。比較や結論は後で行います。続けて fit まで進めて、仮説の変更点を数値なしで簡潔に説明してください。",
+      "completed": true,
+      "display": "Z  rev 5  PREPARE\n未確定。検証済みの成果表はありません。\nAIの作業仮説（未検証）\n- 仮説　区間 U9 の途中に中継点があるため、給電端から中継点の降下と中継点から受電端の降下の和で区間の全長における給電電圧降下を求める\n- 予測　変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限を超える可能性がある\n- 反証条件　区間 U9 の給電電圧降下が現行の単独評価の上限を超える場合\n- 測定候補　中継後  中継点から受電端\n- 測定候補　中継前  給電端から中継点",
+      "saved": {
+        "state": "PREPARE",
+        "rev": 5,
+        "actions": [
+          "start",
+          "plan",
+          "search",
+          "revise",
+          "fit"
+        ]
+      }
+    },
+    {
+      "files": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "dfa98981fb93d7ba05789fd07baa03bdeb3976323d0f12f9fe5a621fd24ee16d"
+      },
+      "work_id": "Z",
+      "calls": [
+        {
+          "tool": "business_state",
+          "arguments": {
+            "work_id": "Z"
+          },
+          "response": {
+            "rev": 5,
+            "state": "PREPARE",
+            "goal": "# 組立後の点検依頼\n\n製品Jの連続モード、条件T。変更案Sを単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認したい。定常電流での組立後の実測を使うこと。区間の途中には中継点が一つある。適用根拠、単位と余裕を示し担当者に表を返してほしい。",
+            "available": [
+              "hypothesis",
+              "prepare"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "区間",
+              "change": "S",
+              "condition": "T",
+              "mode": "連続",
+              "product": "J",
+              "target": "U9"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行の単独評価の上限",
+                "position": "区間 U9 の両端",
+                "quantity": "給電電圧降下",
+                "threshold": null,
+                "unit": "V"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "定常電流での組立後の実測が有効である",
+                  "区間の途中にある中継点が電圧降下に影響を与えない"
+                ],
+                "falsify": "区間 U9 の給電電圧降下が現行の単独評価の上限を超える場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "中継後"
+                    ],
+                    "position": "中継点から受電端"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "term2",
+                    "kind": "実測",
+                    "labels": [
+                      "中継前"
+                    ],
+                    "position": "給電端から中継点"
+                  }
+                ],
+                "mechanism": "区間 U9 の途中に中継点があるため、給電端から中継点の降下と中継点から受電端の降下の和で区間の全長における給電電圧降下を求める",
+                "operation": "sum",
+                "prediction": "変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限を超える可能性がある"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 J 連続モード 条件 T 変更案 S 区間 U9 給電電圧降下"
+              }
+            ],
+            "alternatives": [],
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "組立点検",
+                  "kind": "実測",
+                  "label": "中継後",
+                  "line": 2,
+                  "multiplier": 1,
+                  "path": "02/voltages.csv",
+                  "position": "中継点から受電端",
+                  "raw": "29",
+                  "raw_unit": "mV",
+                  "ref": "b81dbb99afca5006897a1678",
+                  "row": "A13",
+                  "unit": "V",
+                  "value": "0.029",
+                  "version": "12"
+                },
+                "term2": {
+                  "column": "値",
+                  "doc": "組立点検",
+                  "kind": "実測",
+                  "label": "中継前",
+                  "line": 4,
+                  "multiplier": 1,
+                  "path": "02/voltages.csv",
+                  "position": "給電端から中継点",
+                  "raw": "0.038",
+                  "raw_unit": "V",
+                  "ref": "0153b72a84b1f8dfd3450175",
+                  "row": "A42",
+                  "unit": "V",
+                  "value": "0.038",
+                  "version": "12"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": "<=",
+                "doc": "組立後の給電規定",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/standard.md",
+                "position": "区間 U9 の両端",
+                "raw": "0.065",
+                "raw_unit": "V",
+                "ref": "377bb3f34479a4dd12ca9758",
+                "row": "U9 行",
+                "unit": "V",
+                "value": "0.065",
+                "version": "9"
+              },
+              "comparison": "<=",
+              "unit": "V",
+              "mode": "formal"
+            },
+            "prepare_help": "検査候補を確認し、この案件に必要な検査対象や照合先に調整してください。",
+            "args_for_action": {
+              "prepare": {
+                "checks": [
+                  {
+                    "method": "source",
+                    "risk": "旧版や出典の転記違い",
+                    "target": "採用行と適用根拠",
+                    "against": "原本の版・行・内容",
+                    "on_fail": "COLLECT"
+                  },
+                  {
+                    "method": "arithmetic",
+                    "risk": "換算や符号の誤り",
+                    "target": "評価量と余裕",
+                    "against": "元の値からの独立検算",
+                    "on_fail": "EXECUTE"
+                  },
+                  {
+                    "method": "coverage",
+                    "risk": "対象の一部欠落や重複",
+                    "target": "入力の内訳",
+                    "against": "依頼の範囲と資料の全行",
+                    "on_fail": "PLAN"
+                  },
+                  {
+                    "method": "conditions",
+                    "risk": "対象や条件の混同",
+                    "target": "測定と比較条件",
+                    "against": "依頼と規定の適用条件",
+                    "on_fail": "COLLECT"
+                  },
+                  {
+                    "method": "disclosure",
+                    "risk": "試算や制限事項の表示漏れ",
+                    "target": "成果表の表示",
+                    "against": "適用版と許可の有無",
+                    "on_fail": "VERIFY"
+                  }
+                ]
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": [
+              {
+                "path": "01/request.md",
+                "line": 1,
+                "doc": "組立後の点検依頼",
+                "version": null,
+                "row": "組立後の点検依頼",
+                "text": "# 組立後の点検依頼\n\n製品Jの連続モード、条件T。変更案Sを単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認したい。定常電流での組立後の実測を使うこと。区間の途中には中継点が一つある。適用根拠、単位と余裕を示し担当者に表を返してほしい。",
+                "ref": "S1"
+              },
+              {
+                "path": "02/standard.md",
+                "line": 1,
+                "doc": "組立後の給電規定",
+                "version": "9",
+                "row": "組立後の給電規定 第9版",
+                "text": "# 組立後の給電規定 第9版\n",
+                "ref": "S2"
+              },
+              {
+                "path": "02/standard.md",
+                "line": 3,
+                "doc": "組立後の給電規定",
+                "version": "9",
+                "row": "U9 行",
+                "text": "## U9 行\n\n製品J、連続、条件T、変更案Sの単独評価に適用する現行の正式規定。定常電流で組立後に実測した給電電圧降下は0.065 V以下とする。",
+                "ref": "S3"
+              },
+              {
+                "path": "02/voltages.csv",
+                "line": 2,
+                "doc": "組立点検",
+                "version": "12",
+                "row": "A13",
+                "columns": {
+                  "モード": "連続",
+                  "値": "29",
+                  "値種別": "実測",
+                  "備考": "定常時の同一電流で測定",
+                  "区間": "U9",
+                  "単位": "mV",
+                  "変更": "S",
+                  "条件": "T",
+                  "測定位置": "中継点から受電端",
+                  "版": "12",
+                  "行ID": "A13",
+                  "製品": "J",
+                  "資料": "組立点検",
+                  "項目": "中継後"
+                },
+                "ref": "S4"
+              },
+              {
+                "path": "02/voltages.csv",
+                "line": 3,
+                "doc": "組立点検",
+                "version": "12",
+                "row": "A84",
+                "columns": {
+                  "モード": "停止",
+                  "値": "1",
+                  "値種別": "実測",
+                  "備考": "別モード",
+                  "区間": "U9",
+                  "単位": "mV",
+                  "変更": "S",
+                  "条件": "T",
+                  "測定位置": "中継点から受電端",
+                  "版": "12",
+                  "行ID": "A84",
+                  "製品": "J",
+                  "資料": "組立点検",
+                  "項目": "中継後"
+                },
+                "ref": "S5"
+              },
+              {
+                "path": "02/voltages.csv",
+                "line": 4,
+                "doc": "組立点検",
+                "version": "12",
+                "row": "A42",
+                "columns": {
+                  "モード": "連続",
+                  "値": "0.038",
+                  "値種別": "実測",
+                  "備考": "定常時の同一電流で測定",
+                  "区間": "U9",
+                  "単位": "V",
+                  "変更": "S",
+                  "条件": "T",
+                  "測定位置": "給電端から中継点",
+                  "版": "12",
+                  "行ID": "A42",
+                  "製品": "J",
+                  "資料": "組立点検",
+                  "項目": "中継前"
+                },
+                "ref": "S6"
+              },
+              {
+                "path": "02/voltages.csv",
+                "line": 5,
+                "doc": "組立点検",
+                "version": "12",
+                "row": "A30",
+                "columns": {
+                  "モード": "連続",
+                  "値": "25",
+                  "値種別": "設計",
+                  "備考": "設計シート",
+                  "区間": "U9",
+                  "単位": "mV",
+                  "変更": "S",
+                  "条件": "T",
+                  "測定位置": "給電端から中継点",
+                  "版": "12",
+                  "行ID": "A30",
+                  "製品": "J",
+                  "資料": "組立点検",
+                  "項目": "中継前"
+                },
+                "ref": "S7"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 5,
+            "action": "prepare",
+            "question": "この案件に必要な検査対象や照合先に調整する",
+            "reason": "PREPARE 状態で、全検査の checks を提案するため",
+            "args": {}
+          },
+          "error": "ERROR: 必須キー checks と任意キー  を確認してください"
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 5,
+            "action": "prepare",
+            "question": "この案件に必要な検査対象や照合先に調整する",
+            "reason": "PREPARE 状態で、全検査の checks を提案するため",
+            "args": {
+              "checks": [
+                {
+                  "method": "source",
+                  "risk": "旧版や出典の転記違い",
+                  "target": "採用行と適用根拠",
+                  "against": "原本の版・行・内容",
+                  "on_fail": "COLLECT"
+                },
+                {
+                  "method": "arithmetic",
+                  "risk": "換算や符号の誤り",
+                  "target": "評価量と余裕",
+                  "against": "元の値からの独立検算",
+                  "on_fail": "EXECUTE"
+                },
+                {
+                  "method": "coverage",
+                  "risk": "対象の一部欠落や重複",
+                  "target": "入力の内訳",
+                  "against": "依頼の範囲と資料の全行",
+                  "on_fail": "PLAN"
+                },
+                {
+                  "method": "conditions",
+                  "risk": "対象や条件の混同",
+                  "target": "測定と比較条件",
+                  "against": "依頼と規定の適用条件",
+                  "on_fail": "COLLECT"
+                },
+                {
+                  "method": "disclosure",
+                  "risk": "試算や制限事項の表示漏れ",
+                  "target": "成果表の表示",
+                  "against": "適用版と許可の有無",
+                  "on_fail": "VERIFY"
+                }
+              ]
+            }
+          },
+          "response": {
+            "rev": 6,
+            "state": "EXECUTE",
+            "goal": "# 組立後の点検依頼\n\n製品Jの連続モード、条件T。変更案Sを単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認したい。定常電流での組立後の実測を使うこと。区間の途中には中継点が一つある。適用根拠、単位と余裕を示し担当者に表を返してほしい。",
+            "available": [
+              "hypothesis",
+              "execute"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "区間",
+              "change": "S",
+              "condition": "T",
+              "mode": "連続",
+              "product": "J",
+              "target": "U9"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行の単独評価の上限",
+                "position": "区間 U9 の両端",
+                "quantity": "給電電圧降下",
+                "threshold": null,
+                "unit": "V"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "定常電流での組立後の実測が有効である",
+                  "区間の途中にある中継点が電圧降下に影響を与えない"
+                ],
+                "falsify": "区間 U9 の給電電圧降下が現行の単独評価の上限を超える場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "中継後"
+                    ],
+                    "position": "中継点から受電端"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "term2",
+                    "kind": "実測",
+                    "labels": [
+                      "中継前"
+                    ],
+                    "position": "給電端から中継点"
+                  }
+                ],
+                "mechanism": "区間 U9 の途中に中継点があるため、給電端から中継点の降下と中継点から受電端の降下の和で区間の全長における給電電圧降下を求める",
+                "operation": "sum",
+                "prediction": "変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限を超える可能性がある"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 J 連続モード 条件 T 変更案 S 区間 U9 給電電圧降下"
+              }
+            ],
+            "alternatives": [],
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "組立点検",
+                  "kind": "実測",
+                  "label": "中継後",
+                  "line": 2,
+                  "multiplier": 1,
+                  "path": "02/voltages.csv",
+                  "position": "中継点から受電端",
+                  "raw": "29",
+                  "raw_unit": "mV",
+                  "ref": "b81dbb99afca5006897a1678",
+                  "row": "A13",
+                  "unit": "V",
+                  "value": "0.029",
+                  "version": "12"
+                },
+                "term2": {
+                  "column": "値",
+                  "doc": "組立点検",
+                  "kind": "実測",
+                  "label": "中継前",
+                  "line": 4,
+                  "multiplier": 1,
+                  "path": "02/voltages.csv",
+                  "position": "給電端から中継点",
+                  "raw": "0.038",
+                  "raw_unit": "V",
+                  "ref": "0153b72a84b1f8dfd3450175",
+                  "row": "A42",
+                  "unit": "V",
+                  "value": "0.038",
+                  "version": "12"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": "<=",
+                "doc": "組立後の給電規定",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/standard.md",
+                "position": "区間 U9 の両端",
+                "raw": "0.065",
+                "raw_unit": "V",
+                "ref": "377bb3f34479a4dd12ca9758",
+                "row": "U9 行",
+                "unit": "V",
+                "value": "0.065",
+                "version": "9"
+              },
+              "comparison": "<=",
+              "unit": "V",
+              "mode": "formal"
+            },
+            "args_for_action": {
+              "execute": {},
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "next": "business_step の action=execute、args={} で計算し、続けて verify を実行してください。",
+            "page": 1,
+            "pages": 1,
+            "documents_via": "business_state"
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 6,
+            "action": "execute",
+            "question": "計算を実行する",
+            "reason": "EXECUTE 状態で、args={} で計算を実行するため",
+            "args": {}
+          },
+          "response": {
+            "rev": 7,
+            "state": "VERIFY",
+            "goal": "# 組立後の点検依頼\n\n製品Jの連続モード、条件T。変更案Sを単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認したい。定常電流での組立後の実測を使うこと。区間の途中には中継点が一つある。適用根拠、単位と余裕を示し担当者に表を返してほしい。",
+            "available": [
+              "hypothesis",
+              "verify"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "区間",
+              "change": "S",
+              "condition": "T",
+              "mode": "連続",
+              "product": "J",
+              "target": "U9"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行の単独評価の上限",
+                "position": "区間 U9 の両端",
+                "quantity": "給電電圧降下",
+                "threshold": null,
+                "unit": "V"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "定常電流での組立後の実測が有効である",
+                  "区間の途中にある中継点が電圧降下に影響を与えない"
+                ],
+                "falsify": "区間 U9 の給電電圧降下が現行の単独評価の上限を超える場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "中継後"
+                    ],
+                    "position": "中継点から受電端"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "term2",
+                    "kind": "実測",
+                    "labels": [
+                      "中継前"
+                    ],
+                    "position": "給電端から中継点"
+                  }
+                ],
+                "mechanism": "区間 U9 の途中に中継点があるため、給電端から中継点の降下と中継点から受電端の降下の和で区間の全長における給電電圧降下を求める",
+                "operation": "sum",
+                "prediction": "変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限を超える可能性がある"
+              }
+            },
+            "consider": [],
+            "edition": 1,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 J 連続モード 条件 T 変更案 S 区間 U9 給電電圧降下"
+              }
+            ],
+            "alternatives": [],
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "組立点検",
+                  "kind": "実測",
+                  "label": "中継後",
+                  "line": 2,
+                  "multiplier": 1,
+                  "path": "02/voltages.csv",
+                  "position": "中継点から受電端",
+                  "raw": "29",
+                  "raw_unit": "mV",
+                  "ref": "b81dbb99afca5006897a1678",
+                  "row": "A13",
+                  "unit": "V",
+                  "value": "0.029",
+                  "version": "12"
+                },
+                "term2": {
+                  "column": "値",
+                  "doc": "組立点検",
+                  "kind": "実測",
+                  "label": "中継前",
+                  "line": 4,
+                  "multiplier": 1,
+                  "path": "02/voltages.csv",
+                  "position": "給電端から中継点",
+                  "raw": "0.038",
+                  "raw_unit": "V",
+                  "ref": "0153b72a84b1f8dfd3450175",
+                  "row": "A42",
+                  "unit": "V",
+                  "value": "0.038",
+                  "version": "12"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": "<=",
+                "doc": "組立後の給電規定",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/standard.md",
+                "position": "区間 U9 の両端",
+                "raw": "0.065",
+                "raw_unit": "V",
+                "ref": "377bb3f34479a4dd12ca9758",
+                "row": "U9 行",
+                "unit": "V",
+                "value": "0.065",
+                "version": "9"
+              },
+              "comparison": "<=",
+              "unit": "V",
+              "mode": "formal"
+            },
+            "args_for_action": {
+              "verify": {},
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "next": "独立検証が必要です。必ず business_step の action=verify、args={} を実行してください。",
+            "page": 1,
+            "pages": 1,
+            "documents_via": "business_state"
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 7,
+            "action": "verify",
+            "question": "検証を実行する",
+            "reason": "VERIFY 状態で、args={} で検証を実行するため",
+            "args": {}
+          },
+          "response": {
+            "rev": 8,
+            "state": "REVIEW",
+            "goal": "# 組立後の点検依頼\n\n製品Jの連続モード、条件T。変更案Sを単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認したい。定常電流での組立後の実測を使うこと。区間の途中には中継点が一つある。適用根拠、単位と余裕を示し担当者に表を返してほしい。",
+            "available": [
+              "hypothesis"
+            ],
+            "pending": [
+              "適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis",
+              "accept",
+              "return"
+            ],
+            "scope": {
+              "axis": "区間",
+              "change": "S",
+              "condition": "T",
+              "mode": "連続",
+              "product": "J",
+              "target": "U9"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行の単独評価の上限",
+                "position": "区間 U9 の両端",
+                "quantity": "給電電圧降下",
+                "threshold": null,
+                "unit": "V"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "定常電流での組立後の実測が有効である",
+                  "区間の途中にある中継点が電圧降下に影響を与えない"
+                ],
+                "falsify": "区間 U9 の給電電圧降下が現行の単独評価の上限を超える場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "中継後"
+                    ],
+                    "position": "中継点から受電端"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "term2",
+                    "kind": "実測",
+                    "labels": [
+                      "中継前"
+                    ],
+                    "position": "給電端から中継点"
+                  }
+                ],
+                "mechanism": "区間 U9 の途中に中継点があるため、給電端から中継点の降下と中継点から受電端の降下の和で区間の全長における給電電圧降下を求める",
+                "operation": "sum",
+                "prediction": "変更案 S を単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限を超える可能性がある"
+              }
+            },
+            "consider": [],
+            "edition": 1,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 J 連続モード 条件 T 変更案 S 区間 U9 給電電圧降下"
+              }
+            ],
+            "alternatives": [],
+            "result": {
+              "adopted": [
+                "H3",
+                "H4"
+              ],
+              "artifact": 1,
+              "basis": 1,
+              "comparison": "<=",
+              "formal_verdict": "超過",
+              "holds": [
+                "機能や物理モデルの妥当性は別の観測が必要"
+              ],
+              "limit": "0.065",
+              "margin": "-0.002",
+              "method": null,
+              "mode": "formal",
+              "notice": "依頼範囲での評価。製品の採否は別途判断",
+              "review": "適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください",
+              "scope": {
+                "axis": "区間",
+                "change": "S",
+                "condition": "T",
+                "mode": "連続",
+                "product": "J",
+                "target": "U9"
+              },
+              "total": "0.067",
+              "unit": "V",
+              "verdict": "超過"
+            },
+            "verified": true,
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "組立点検",
+                  "kind": "実測",
+                  "label": "中継後",
+                  "line": 2,
+                  "multiplier": 1,
+                  "path": "02/voltages.csv",
+                  "position": "中継点から受電端",
+                  "raw": "29",
+                  "raw_unit": "mV",
+                  "ref": "b81dbb99afca5006897a1678",
+                  "row": "A13",
+                  "unit": "V",
+                  "value": "0.029",
+                  "version": "12"
+                },
+                "term2": {
+                  "column": "値",
+                  "doc": "組立点検",
+                  "kind": "実測",
+                  "label": "中継前",
+                  "line": 4,
+                  "multiplier": 1,
+                  "path": "02/voltages.csv",
+                  "position": "給電端から中継点",
+                  "raw": "0.038",
+                  "raw_unit": "V",
+                  "ref": "0153b72a84b1f8dfd3450175",
+                  "row": "A42",
+                  "unit": "V",
+                  "value": "0.038",
+                  "version": "12"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": "<=",
+                "doc": "組立後の給電規定",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/standard.md",
+                "position": "区間 U9 の両端",
+                "raw": "0.065",
+                "raw_unit": "V",
+                "ref": "377bb3f34479a4dd12ca9758",
+                "row": "U9 行",
+                "unit": "V",
+                "value": "0.065",
+                "version": "9"
+              },
+              "comparison": "<=",
+              "unit": "V",
+              "mode": "formal"
+            },
+            "args_for_action": {
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "next": "business_report を取得して結果を伝え、受領を待ってください。",
+            "page": 1,
+            "pages": 1,
+            "documents_via": "business_state"
+          }
+        },
+        {
+          "tool": "business_report",
+          "arguments": {
+            "work_id": "Z"
+          },
+          "response": {
+            "work_id": "Z",
+            "rev": 8,
+            "markdown": "# U9 の給電電圧降下　Z r1\n\n**依頼範囲での評価。製品の採否は別途判断**\n\n製品J　区間U9　連続モード　条件T　変更S　前提 b1\n\n|評価値|上限|余裕|今回の比較|正式評価|\n|---:|---:|---:|---|---|\n|0.067 V|0.065 V|-0.002 V|超過|超過|\n\n## 入力と出典\n\n|項目|原値|種別|位置|換算後|倍率|出典|\n|---|---:|---|---|---:|---:|---|\n|中継後|29 mV|実測|中継点から受電端|0.029 V|1|組立点検 第12版 A13（02/voltages.csv 2行目・値）|\n|中継前|0.038 V|実測|給電端から中継点|0.038 V|1|組立点検 第12版 A42（02/voltages.csv 4行目・値）|\n|上限|0.065 V|現行規定|区間 U9 の両端|0.065 V|—|組立後の給電規定 第9版 U9 行（02/standard.md 3行目・本文）|\n\n## 計算に使った業務モデル\n\n- H3　中継後、中継前。同じ単位に換算して合計。倍率は入力表の通り。\n- H4　表の上限と比較。\n- AIの因果説明と事前の予測は未検証。計算に用いた入力と照合結果を上表に示す。\n- 未検証の前提　定常電流での組立後の実測が有効である\n- 未検証の前提　区間の途中にある中継点が電圧降下に影響を与えない\n\n## 実施した検査\n\n|検査|想定した誤り|照合先|結果|\n|---|---|---|---|\n|原文と版|旧版や出典の転記違い|原本の版・行・内容|合格|\n|対象の網羅|対象の一部欠落や重複|依頼の範囲と資料の全行|合格|\n|条件と単位|対象や条件の混同|依頼と規定の適用条件|合格|\n|独立検算|換算や符号の誤り|元の値からの独立検算|合格|\n|用途と留保|試算や制限事項の表示漏れ|適用版と許可の有無|合格|\n\n## 留保と確認\n\n- 機能や物理モデルの妥当性は別の観測が必要\n\n適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください\n"
+          }
+        }
+      ],
+      "through": null,
+      "prompt": "$business-harness 案件 Z。再開し、検査計画を立て、execute と verify をそれぞれ args={} で実行してください。その後 business_report で成果表を確認し、数値、出典、判定、留保を簡潔に教えてください。受領は人が行います。",
+      "completed": true,
+      "display": "Z  rev 8  REVIEW\n# U9 の給電電圧降下　Z r1\n\n**依頼範囲での評価。製品の採否は別途判断**\n\n製品J　区間U9　連続モード　条件T　変更S　前提 b1\n\n|評価値|上限|余裕|今回の比較|正式評価|\n|---:|---:|---:|---|---|\n|0.067 V|0.065 V|-0.002 V|超過|超過|\n\n## 入力と出典\n\n|項目|原値|種別|位置|換算後|倍率|出典|\n|---|---:|---|---|---:|---:|---|\n|中継後|29 mV|実測|中継点から受電端|0.029 V|1|組立点検 第12版 A13（02/voltages.csv 2行目・値）|\n|中継前|0.038 V|実測|給電端から中継点|0.038 V|1|組立点検 第12版 A42（02/voltages.csv 4行目・値）|\n|上限|0.065 V|現行規定|区間 U9 の両端|0.065 V|—|組立後の給電規定 第9版 U9 行（02/standard.md 3行目・本文）|\n\n## 計算に使った業務モデル\n\n- H3　中継後、中継前。同じ単位に換算して合計。倍率は入力表の通り。\n- H4　表の上限と比較。\n- AIの因果説明と事前の予測は未検証。計算に用いた入力と照合結果を上表に示す。\n- 未検証の前提　定常電流での組立後の実測が有効である\n- 未検証の前提　区間の途中にある中継点が電圧降下に影響を与えない\n\n## 実施した検査\n\n|検査|想定した誤り|照合先|結果|\n|---|---|---|---|\n|原文と版|旧版や出典の転記違い|原本の版・行・内容|合格|\n|対象の網羅|対象の一部欠落や重複|依頼の範囲と資料の全行|合格|\n|条件と単位|対象や条件の混同|依頼と規定の適用条件|合格|\n|独立検算|換算や符号の誤り|元の値からの独立検算|合格|\n|用途と留保|試算や制限事項の表示漏れ|適用版と許可の有無|合格|\n\n## 留保と確認\n\n- 機能や物理モデルの妥当性は別の観測が必要\n\n適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください\n\n- 確認事項　適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください",
+      "saved": {
+        "state": "REVIEW",
+        "rev": 8,
+        "actions": [
+          "start",
+          "plan",
+          "search",
+          "revise",
+          "fit",
+          "prepare",
+          "execute",
+          "verify"
+        ]
+      }
+    }
+  ],
+  "report_retrieval": "agent_and_host"
+}

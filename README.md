@@ -2,7 +2,20 @@
 
 依頼から仮説を立て、MarkdownとCSVの根拠を調べ、別案件の観測で仮説を検証する。AIが提案した操作をCLIが検査し、計算結果・訂正の影響・人の判断を案件ごとに記録する。
 
-Python 3.10 以上と標準の SQLite で動く。追加パッケージや外部アカウントは不要。利用者が指定した受信フォルダを読み、案件と履歴を SQLite に保存する。
+ハーネス本体は Python 3.10 以上と標準の SQLite で動く。利用者が指定した受信フォルダを読み、案件と履歴を SQLite に保存する。実モデルから操作する場合は [Little Agent 連携](integrations/little_agent/README.md) を使える。
+
+## Little Agent から使う
+
+[Little Agent](https://github.com/miyokichi/little_agent) とこのリポジトリを隣に置き、Little Agent をセットアップしてツール呼び出し対応モデルを設定する。**Little Agent の直下**で、その仮想環境の Python を使う。
+
+```powershell
+python -m little_agent.business_harness ../ai-business-harness
+python -m little_agent.business_harness --case K1 --through plan --ask "新規。依頼ファイル request.md から業務仮説、予測、反証条件を立てて保存して"
+python -m little_agent.business_harness --case K1 --ask "再開。届いた資料を調べ、根拠を示してモデルを改訂し、検証済みの表を作って"
+python -m little_agent.business_harness --case K1
+```
+
+最初の行で表示される `inbox` に依頼を置いてから2行目を実行し、測定CSVと規定Markdownを追加してから3行目を実行する。最後の行は保存済みの状態を表示する。合成資料で試す手順と人の受領操作は[導入ガイド](integrations/little_agent/README.md)、実行時の入力とツール応答は[実モデルの検証記録](reports/little-agent/README.md)を参照。
 
 ## 最初に試す
 
@@ -12,10 +25,12 @@ Git を使う場合は `git clone https://github.com/miyokichi/ai-business-harne
 python acceptance.py
 python replay_ai.py --strict
 python replay_ai.py --case drop --strict
+python replay_little_agent.py
 ```
 
 - `acceptance.py` は空の一時フォルダへ合成資料を01から08まで順番に追加する。各操作を別プロセスから行い、組み込みの規則で提案し、人の操作も試験用に模擬する。失敗時は非ゼロで終了する。
 - `replay_ai.py` は、開発時に Codex が資料を読みながら作成した提案を新規DBで再生する。1件目は抵抗、容量、時間の関係、2件目は給電電圧降下。再生時のモデル呼び出しはない。
+- `replay_little_agent.py` は Little Agent の実試行で発生したツールの呼び出しを空の作業先で再生する。拒否・再試行、資料の版、モデル更新と成果表を照合する。再生にモデルや Little Agent のインストールは不要。
 - 最終段階の抵抗は138 Ω、現行上限132 Ωで6 Ω超過。評価表を受領すると業務は `DONE` になる。製品の採否は別に判断する。
 
 Windows で `python` が利用できない場合は、インストール済みの `py -3` や `python3.15.exe` に置き換える。以下の操作例は PowerShell 7 用。Python の標準入出力、JSON、合成資料は UTF-8 を使う。

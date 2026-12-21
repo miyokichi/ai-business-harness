@@ -1,0 +1,1663 @@
+{
+  "case": "diameter",
+  "model": "qwen3.5-9b",
+  "api_mode": "responses",
+  "turns": [
+    {
+      "files": {
+        "01/request.md": "7f04be33bc2794490652ab0ccfc76e0f77d8ad73d549702a941ff6a6664a883f"
+      },
+      "work_id": "Z",
+      "calls": [
+        {
+          "tool": "business_start",
+          "arguments": {
+            "work_id": "Z",
+            "request_file": "01/request.md"
+          },
+          "response": {
+            "rev": 1,
+            "state": "PLAN",
+            "goal": "# 依頼 H-50\n\n製品Bの試験モード、条件N、変更案Dで対象 H6 の完成したViaの実測径が現行規定以上か確認する。工程後の実測値を使い、依頼者が表を確認する。",
+            "available": [
+              "plan"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer"
+            ],
+            "scope": {},
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [],
+            "plan_help": "依頼から抽出した scope の候補を確認し、必要なら直して記入してください。{\"product\":\"B\",\"mode\":\"試験\",\"condition\":\"N\",\"change\":\"D\",\"axis\":\"対象\",\"target\":\"H6\"}。実測なら criterion.kind は「実測」。function, failure を具体化し全項目を送信。",
+            "args_for_action": {
+              "plan": {
+                "function": "守る機能",
+                "failure": "避ける不具合",
+                "scope": {
+                  "product": "B",
+                  "mode": "試験",
+                  "condition": "N",
+                  "change": "D",
+                  "axis": "対象",
+                  "target": "H6"
+                },
+                "mechanism": "因果の説明",
+                "assumptions": [
+                  "成立の前提"
+                ],
+                "prediction": "定性的な予測",
+                "falsify": "棄却できる観測",
+                "query": "検索語",
+                "criterion": {
+                  "quantity": "比較する量の名称",
+                  "kind": "実測、設計など（値を付けない）",
+                  "unit": "単位",
+                  "position": "測定位置",
+                  "comparison": "<= または >=",
+                  "origin": "調べたい規定の適用根拠"
+                }
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": []
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 1,
+            "action": "plan",
+            "question": "製品 B の試験モード、条件 N、変更案 D で対象 H6 の完成した Via の実測径が現行規定以上か確認する仮説と調査計画は？",
+            "reason": "依頼内容に基づき、因果仮説と調査計画を plan に保存する",
+            "args": {
+              "function": "Via の実測径が現行規定以上であることを確認し、製品 B の品質維持を図る",
+              "failure": "Via の実測径が現行規定未満の場合、製品の信頼性が低下する",
+              "scope": {
+                "product": "B",
+                "mode": "試験",
+                "condition": "N",
+                "change": "D",
+                "axis": "対象",
+                "target": "H6"
+              },
+              "mechanism": "変更案 D を適用することで Via の実測径が現行規定以上になることが期待される",
+              "assumptions": [
+                "変更案 D が正しく適用されている",
+                "測定条件が規定通りである"
+              ],
+              "prediction": "Via の実測径は現行規定以上になる",
+              "falsify": "Via の実測径が現行規定未満である場合、仮説は棄却される",
+              "query": "製品 B 試験モード条件 N 変更案 D Via 実測径",
+              "criterion": {
+                "quantity": "Via の実測径",
+                "kind": "実測",
+                "unit": "μm",
+                "position": "Via の中心部",
+                "comparison": ">=",
+                "origin": "現行規定"
+              }
+            }
+          },
+          "response": {
+            "rev": 2,
+            "state": "COLLECT",
+            "goal": "# 依頼 H-50\n\n製品Bの試験モード、条件N、変更案Dで対象 H6 の完成したViaの実測径が現行規定以上か確認する。工程後の実測値を使い、依頼者が表を確認する。",
+            "available": [
+              "hypothesis",
+              "revise",
+              "search"
+            ],
+            "pending": [
+              "製品 B の試験モード、条件 N、変更案 D で対象 H6 の完成した Via の実測径が現行規定以上か確認する仮説と調査計画は？"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "対象",
+              "change": "D",
+              "condition": "N",
+              "mode": "試験",
+              "product": "B",
+              "target": "H6"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": ">=",
+                "kind": "実測",
+                "origin": "現行規定",
+                "position": "Via の中心部",
+                "quantity": "Via の実測径",
+                "threshold": null,
+                "unit": "μm"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "変更案 D が正しく適用されている",
+                  "測定条件が規定通りである"
+                ],
+                "falsify": "Via の実測径が現行規定未満である場合、仮説は棄却される",
+                "inputs": [],
+                "mechanism": "変更案 D を適用することで Via の実測径が現行規定以上になることが期待される",
+                "prediction": "Via の実測径は現行規定以上になる"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [
+              "01/request.md"
+            ],
+            "last_search": [],
+            "alternatives": [],
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "revision_help": "同じ条件の測定位置をすべて確認し、各部分を網羅する。mechanism は対象全体を求める方法、prediction はそれを別の観測で試す予測。根拠のない改善や変更前との差を断定しない。evidence_refs は args と同じ階層。未検証の判定は禁止。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "revise": {
+                "measurements": [
+                  "同一条件で対象全体を覆う全測定行のrefを列挙"
+                ],
+                "operation": "単一測定なら single、重ならない部分の和なら sum",
+                "mechanism": "対象全体と内訳の関係を数値なしで説明",
+                "prediction": "検証可能な定性的予測"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": []
+          }
+        }
+      ],
+      "through": "plan",
+      "prompt": "$business-harness 案件 Z。新規に作成してください。依頼ファイルは 01/request.md です。依頼に即した因果仮説と調査計画を plan で保存したら、そこで必ず終了してください。今回は search 以降は実行しないでください。",
+      "completed": true,
+      "display": "Z  rev 2  COLLECT\n未確定。検証済みの成果表はありません。\nAIの作業仮説（未検証）\n- 仮説　変更案 D を適用することで Via の実測径が現行規定以上になることが期待される\n- 予測　Via の実測径は現行規定以上になる\n- 反証条件　Via の実測径が現行規定未満である場合、仮説は棄却される\n未調査　01/request.md\n- 確認事項　製品 B の試験モード、条件 N、変更案 D で対象 H6 の完成した Via の実測径が現行規定以上か確認する仮説と調査計画は？",
+      "saved": {
+        "state": "COLLECT",
+        "rev": 2,
+        "actions": [
+          "start",
+          "plan"
+        ]
+      }
+    },
+    {
+      "files": {
+        "01/request.md": "7f04be33bc2794490652ab0ccfc76e0f77d8ad73d549702a941ff6a6664a883f",
+        "02/measurements.csv": "93c1651d942ee4bc4a70f0c1a05259dc18914c8152e2e39db3e5a989b76b3901",
+        "02/rule.md": "cf178d458213cc8cad32507dd221ffee0b5fb3cd53854aa2d364cbea45ea41cb"
+      },
+      "work_id": "Z",
+      "calls": [
+        {
+          "tool": "business_state",
+          "arguments": {
+            "work_id": "Z"
+          },
+          "response": {
+            "rev": 2,
+            "state": "COLLECT",
+            "goal": "# 依頼 H-50\n\n製品Bの試験モード、条件N、変更案Dで対象 H6 の完成したViaの実測径が現行規定以上か確認する。工程後の実測値を使い、依頼者が表を確認する。",
+            "available": [
+              "hypothesis",
+              "revise",
+              "search"
+            ],
+            "pending": [
+              "製品 B の試験モード、条件 N、変更案 D で対象 H6 の完成した Via の実測径が現行規定以上か確認する仮説と調査計画は？"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "対象",
+              "change": "D",
+              "condition": "N",
+              "mode": "試験",
+              "product": "B",
+              "target": "H6"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": ">=",
+                "kind": "実測",
+                "origin": "現行規定",
+                "position": "Via の中心部",
+                "quantity": "Via の実測径",
+                "threshold": null,
+                "unit": "μm"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "変更案 D が正しく適用されている",
+                  "測定条件が規定通りである"
+                ],
+                "falsify": "Via の実測径が現行規定未満である場合、仮説は棄却される",
+                "inputs": [],
+                "mechanism": "変更案 D を適用することで Via の実測径が現行規定以上になることが期待される",
+                "prediction": "Via の実測径は現行規定以上になる"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [
+              "01/request.md",
+              "02/measurements.csv",
+              "02/rule.md"
+            ],
+            "last_search": [],
+            "alternatives": [],
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "revision_help": "同じ条件の測定位置をすべて確認し、各部分を網羅する。mechanism は対象全体を求める方法、prediction はそれを別の観測で試す予測。根拠のない改善や変更前との差を断定しない。evidence_refs は args と同じ階層。未検証の判定は禁止。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "revise": {
+                "measurements": [
+                  "同一条件で対象全体を覆う全測定行のrefを列挙"
+                ],
+                "operation": "単一測定なら single、重ならない部分の和なら sum",
+                "mechanism": "対象全体と内訳の関係を数値なしで説明",
+                "prediction": "検証可能な定性的予測"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": []
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 2,
+            "action": "search",
+            "question": "製品 B の試験モード、条件 N、変更案 D で対象 H6 の Via 実測径が現行規定以上か確認するために必要な資料は何か？",
+            "reason": "全資料を調査して仮説検証に必要な測定値と規定値を取得するため",
+            "args": {
+              "query": "製品 B 試験モード 条件 N 変更案 D H6 Via 実測径 現行規定",
+              "via": "catalog"
+            },
+            "evidence_refs": []
+          },
+          "response": {
+            "rev": 3,
+            "state": "FIT",
+            "goal": "# 依頼 H-50\n\n製品Bの試験モード、条件N、変更案Dで対象 H6 の完成したViaの実測径が現行規定以上か確認する。工程後の実測値を使い、依頼者が表を確認する。",
+            "available": [
+              "hypothesis",
+              "revise",
+              "search",
+              "fit"
+            ],
+            "pending": [
+              "製品 B の試験モード、条件 N、変更案 D で対象 H6 の完成した Via の実測径が現行規定以上か確認する仮説と調査計画は？"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "対象",
+              "change": "D",
+              "condition": "N",
+              "mode": "試験",
+              "product": "B",
+              "target": "H6"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": ">=",
+                "kind": "実測",
+                "origin": "現行規定",
+                "position": "Via の中心部",
+                "quantity": "Via の実測径",
+                "threshold": null,
+                "unit": "μm"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "変更案 D が正しく適用されている",
+                  "測定条件が規定通りである"
+                ],
+                "falsify": "Via の実測径が現行規定未満である場合、仮説は棄却される",
+                "inputs": [],
+                "mechanism": "変更案 D を適用することで Via の実測径が現行規定以上になることが期待される",
+                "prediction": "Via の実測径は現行規定以上になる"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 B 試験モード 条件 N 変更案 D H6 Via 実測径 現行規定"
+              }
+            ],
+            "alternatives": [],
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "revision_help": "同じ条件の測定位置をすべて確認し、各部分を網羅する。mechanism は対象全体を求める方法、prediction はそれを別の観測で試す予測。根拠のない改善や変更前との差を断定しない。evidence_refs は args と同じ階層。未検証の判定は禁止。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "fit": {},
+              "revise": {
+                "measurements": [
+                  "同一条件で対象全体を覆う全測定行のrefを列挙"
+                ],
+                "operation": "単一測定なら single、重ならない部分の和なら sum",
+                "mechanism": "対象全体と内訳の関係を数値なしで説明",
+                "prediction": "検証可能な定性的予測"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": [
+              {
+                "path": "01/request.md",
+                "line": 1,
+                "doc": "依頼 H-50",
+                "version": null,
+                "row": "依頼 H-50",
+                "text": "# 依頼 H-50\n\n製品Bの試験モード、条件N、変更案Dで対象 H6 の完成したViaの実測径が現行規定以上か確認する。工程後の実測値を使い、依頼者が表を確認する。",
+                "ref": "S1"
+              },
+              {
+                "path": "02/measurements.csv",
+                "line": 2,
+                "doc": "径評価",
+                "version": "3",
+                "row": "H01",
+                "columns": {
+                  "モード": "試験",
+                  "値": "0.24",
+                  "値種別": "設計",
+                  "単位": "µm",
+                  "変更": "D",
+                  "対象": "H6",
+                  "条件": "N",
+                  "測定位置": "設計時",
+                  "版": "3",
+                  "行ID": "H01",
+                  "製品": "B",
+                  "資料": "径評価",
+                  "項目": "完成径"
+                },
+                "ref": "S2"
+              },
+              {
+                "path": "02/measurements.csv",
+                "line": 3,
+                "doc": "径評価",
+                "version": "3",
+                "row": "H02",
+                "columns": {
+                  "モード": "試験",
+                  "値": "0.18",
+                  "値種別": "実測",
+                  "単位": "µm",
+                  "変更": "D",
+                  "対象": "H6",
+                  "条件": "N",
+                  "測定位置": "完成後",
+                  "版": "3",
+                  "行ID": "H02",
+                  "製品": "B",
+                  "資料": "径評価",
+                  "項目": "完成径"
+                },
+                "ref": "S3"
+              },
+              {
+                "path": "02/measurements.csv",
+                "line": 4,
+                "doc": "径評価",
+                "version": "3",
+                "row": "H03",
+                "columns": {
+                  "モード": "試験",
+                  "値": "0.28",
+                  "値種別": "実測",
+                  "単位": "µm",
+                  "変更": "D",
+                  "対象": "H60",
+                  "条件": "N",
+                  "測定位置": "完成後",
+                  "版": "3",
+                  "行ID": "H03",
+                  "製品": "B",
+                  "資料": "径評価",
+                  "項目": "完成径"
+                },
+                "ref": "S4"
+              },
+              {
+                "path": "02/rule.md",
+                "line": 1,
+                "doc": "完成径規定",
+                "version": "7",
+                "row": "完成径規定 第7版",
+                "text": "# 完成径規定 第7版\n",
+                "ref": "S5"
+              },
+              {
+                "path": "02/rule.md",
+                "line": 3,
+                "doc": "完成径規定",
+                "version": "7",
+                "row": "H6 行",
+                "text": "## H6 行\n\n製品B、試験、条件N、変更案Dの完成後に適用する現行の正式規定。完成したViaの実測径は0.20 µm以上とする。",
+                "ref": "S6"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 3,
+            "action": "revise",
+            "question": "製品 B の試験モード、条件 N、変更案 D で対象 H6 の完成した Via の実測径が現行規定以上か確認するために、どの測定を採用し、全体を求める方法と新しい予測は何か？",
+            "reason": "取得した測定値に基づき、仮説を改訂して検証可能な状態にするため",
+            "args": {
+              "measurements": [
+                "S3"
+              ],
+              "operation": "single",
+              "mechanism": "対象 H6 の完成した Via の実測径は、完成後の測定位置で 1 点の観測として取得する",
+              "prediction": "他の測定条件（例：異なる対象行や変更案）で同様の測定を行うと、実測径が現行規定以上になる可能性がある"
+            },
+            "evidence_refs": [
+              "S3",
+              "S6"
+            ]
+          },
+          "response": {
+            "rev": 4,
+            "state": "COLLECT",
+            "goal": "# 依頼 H-50\n\n製品Bの試験モード、条件N、変更案Dで対象 H6 の完成したViaの実測径が現行規定以上か確認する。工程後の実測値を使い、依頼者が表を確認する。",
+            "available": [
+              "hypothesis",
+              "revise",
+              "search",
+              "fit"
+            ],
+            "pending": [
+              "製品 B の試験モード、条件 N、変更案 D で対象 H6 の完成した Via の実測径が現行規定以上か確認する仮説と調査計画は？"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "対象",
+              "change": "D",
+              "condition": "N",
+              "mode": "試験",
+              "product": "B",
+              "target": "H6"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": ">=",
+                "kind": "実測",
+                "origin": "現行規定",
+                "position": "Via の中心部",
+                "quantity": "Via の実測径",
+                "threshold": null,
+                "unit": "μm"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "変更案 D が正しく適用されている",
+                  "測定条件が規定通りである"
+                ],
+                "falsify": "Via の実測径が現行規定未満である場合、仮説は棄却される",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "完成径"
+                    ],
+                    "position": "完成後"
+                  }
+                ],
+                "mechanism": "対象 H6 の完成した Via の実測径は、完成後の測定位置で 1 点の観測として取得する",
+                "operation": "single",
+                "prediction": "他の測定条件（例：異なる対象行や変更案）で同様の測定を行うと、実測径が現行規定以上になる可能性がある"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 B 試験モード 条件 N 変更案 D H6 Via 実測径 現行規定"
+              }
+            ],
+            "alternatives": [],
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "revision_help": "同じ条件の測定位置をすべて確認し、各部分を網羅する。mechanism は対象全体を求める方法、prediction はそれを別の観測で試す予測。根拠のない改善や変更前との差を断定しない。evidence_refs は args と同じ階層。未検証の判定は禁止。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "fit": {},
+              "revise": {
+                "measurements": [
+                  "同一条件で対象全体を覆う全測定行のrefを列挙"
+                ],
+                "operation": "単一測定なら single、重ならない部分の和なら sum",
+                "mechanism": "対象全体と内訳の関係を数値なしで説明",
+                "prediction": "検証可能な定性的予測"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "next": "仮説修正を保存済み。まだ照合していません。fit を args={} で実施してください。",
+            "documents_via": "business_state"
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 4,
+            "action": "fit",
+            "question": "仮説の照合結果は何か？",
+            "reason": "改訂後の仮説を検証済み成果表と照合するため",
+            "args": {},
+            "evidence_refs": [
+              "S3",
+              "S6"
+            ]
+          },
+          "response": {
+            "rev": 5,
+            "state": "PREPARE",
+            "goal": "# 依頼 H-50\n\n製品Bの試験モード、条件N、変更案Dで対象 H6 の完成したViaの実測径が現行規定以上か確認する。工程後の実測値を使い、依頼者が表を確認する。",
+            "available": [
+              "hypothesis",
+              "prepare"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "対象",
+              "change": "D",
+              "condition": "N",
+              "mode": "試験",
+              "product": "B",
+              "target": "H6"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": ">=",
+                "kind": "実測",
+                "origin": "現行規定",
+                "position": "Via の中心部",
+                "quantity": "Via の実測径",
+                "threshold": null,
+                "unit": "μm"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "変更案 D が正しく適用されている",
+                  "測定条件が規定通りである"
+                ],
+                "falsify": "Via の実測径が現行規定未満である場合、仮説は棄却される",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "完成径"
+                    ],
+                    "position": "完成後"
+                  }
+                ],
+                "mechanism": "対象 H6 の完成した Via の実測径は、完成後の測定位置で 1 点の観測として取得する",
+                "operation": "single",
+                "prediction": "他の測定条件（例：異なる対象行や変更案）で同様の測定を行うと、実測径が現行規定以上になる可能性がある"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 B 試験モード 条件 N 変更案 D H6 Via 実測径 現行規定"
+              }
+            ],
+            "alternatives": [],
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "径評価",
+                  "kind": "実測",
+                  "label": "完成径",
+                  "line": 3,
+                  "multiplier": 1,
+                  "path": "02/measurements.csv",
+                  "position": "完成後",
+                  "raw": "0.18",
+                  "raw_unit": "µm",
+                  "ref": "917ed2cb28c84932e0245ea9",
+                  "row": "H02",
+                  "unit": "μm",
+                  "value": "0.18",
+                  "version": "3"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": ">=",
+                "doc": "完成径規定",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/rule.md",
+                "position": "Via の中心部",
+                "raw": "0.20",
+                "raw_unit": "µm",
+                "ref": "377e0bcc896eeeb923a70d6b",
+                "row": "H6 行",
+                "unit": "μm",
+                "value": "0.2",
+                "version": "7"
+              },
+              "comparison": ">=",
+              "unit": "μm",
+              "mode": "formal"
+            },
+            "prepare_help": "検査候補を確認し、この案件に必要な検査対象や照合先に調整してください。",
+            "args_for_action": {
+              "prepare": {
+                "checks": [
+                  {
+                    "method": "source",
+                    "risk": "旧版や出典の転記違い",
+                    "target": "採用行と適用根拠",
+                    "against": "原本の版・行・内容",
+                    "on_fail": "COLLECT"
+                  },
+                  {
+                    "method": "arithmetic",
+                    "risk": "換算や符号の誤り",
+                    "target": "評価量と余裕",
+                    "against": "元の値からの独立検算",
+                    "on_fail": "EXECUTE"
+                  },
+                  {
+                    "method": "coverage",
+                    "risk": "対象の一部欠落や重複",
+                    "target": "入力の内訳",
+                    "against": "依頼の範囲と資料の全行",
+                    "on_fail": "PLAN"
+                  },
+                  {
+                    "method": "conditions",
+                    "risk": "対象や条件の混同",
+                    "target": "測定と比較条件",
+                    "against": "依頼と規定の適用条件",
+                    "on_fail": "COLLECT"
+                  },
+                  {
+                    "method": "disclosure",
+                    "risk": "試算や制限事項の表示漏れ",
+                    "target": "成果表の表示",
+                    "against": "適用版と許可の有無",
+                    "on_fail": "VERIFY"
+                  }
+                ]
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "documents_via": "business_state"
+          }
+        }
+      ],
+      "through": "fit",
+      "prompt": "$business-harness 案件 Z。再開。追加資料を自分で検索し全資料を調査してください。採用する測定行を自分で選び、全体を求める方法と独立した測定による新しい予測を revise で保存してください。比較や結論は後で行います。続けて fit まで進めて、仮説の変更点を数値なしで簡潔に説明してください。",
+      "completed": true,
+      "display": "Z  rev 5  PREPARE\n未確定。検証済みの成果表はありません。\nAIの作業仮説（未検証）\n- 仮説　対象 H6 の完成した Via の実測径は、完成後の測定位置で 1 点の観測として取得する\n- 予測　他の測定条件（例：異なる対象行や変更案）で同様の測定を行うと、実測径が現行規定以上になる可能性がある\n- 反証条件　Via の実測径が現行規定未満である場合、仮説は棄却される\n- 測定候補　完成径  完成後",
+      "saved": {
+        "state": "PREPARE",
+        "rev": 5,
+        "actions": [
+          "start",
+          "plan",
+          "search",
+          "revise",
+          "fit"
+        ]
+      }
+    },
+    {
+      "files": {
+        "01/request.md": "7f04be33bc2794490652ab0ccfc76e0f77d8ad73d549702a941ff6a6664a883f",
+        "02/measurements.csv": "93c1651d942ee4bc4a70f0c1a05259dc18914c8152e2e39db3e5a989b76b3901",
+        "02/rule.md": "cf178d458213cc8cad32507dd221ffee0b5fb3cd53854aa2d364cbea45ea41cb"
+      },
+      "work_id": "Z",
+      "calls": [
+        {
+          "tool": "business_state",
+          "arguments": {
+            "work_id": "Z"
+          },
+          "response": {
+            "rev": 5,
+            "state": "PREPARE",
+            "goal": "# 依頼 H-50\n\n製品Bの試験モード、条件N、変更案Dで対象 H6 の完成したViaの実測径が現行規定以上か確認する。工程後の実測値を使い、依頼者が表を確認する。",
+            "available": [
+              "hypothesis",
+              "prepare"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "対象",
+              "change": "D",
+              "condition": "N",
+              "mode": "試験",
+              "product": "B",
+              "target": "H6"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": ">=",
+                "kind": "実測",
+                "origin": "現行規定",
+                "position": "Via の中心部",
+                "quantity": "Via の実測径",
+                "threshold": null,
+                "unit": "μm"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "変更案 D が正しく適用されている",
+                  "測定条件が規定通りである"
+                ],
+                "falsify": "Via の実測径が現行規定未満である場合、仮説は棄却される",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "完成径"
+                    ],
+                    "position": "完成後"
+                  }
+                ],
+                "mechanism": "対象 H6 の完成した Via の実測径は、完成後の測定位置で 1 点の観測として取得する",
+                "operation": "single",
+                "prediction": "他の測定条件（例：異なる対象行や変更案）で同様の測定を行うと、実測径が現行規定以上になる可能性がある"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 B 試験モード 条件 N 変更案 D H6 Via 実測径 現行規定"
+              }
+            ],
+            "alternatives": [],
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "径評価",
+                  "kind": "実測",
+                  "label": "完成径",
+                  "line": 3,
+                  "multiplier": 1,
+                  "path": "02/measurements.csv",
+                  "position": "完成後",
+                  "raw": "0.18",
+                  "raw_unit": "µm",
+                  "ref": "917ed2cb28c84932e0245ea9",
+                  "row": "H02",
+                  "unit": "μm",
+                  "value": "0.18",
+                  "version": "3"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": ">=",
+                "doc": "完成径規定",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/rule.md",
+                "position": "Via の中心部",
+                "raw": "0.20",
+                "raw_unit": "µm",
+                "ref": "377e0bcc896eeeb923a70d6b",
+                "row": "H6 行",
+                "unit": "μm",
+                "value": "0.2",
+                "version": "7"
+              },
+              "comparison": ">=",
+              "unit": "μm",
+              "mode": "formal"
+            },
+            "prepare_help": "検査候補を確認し、この案件に必要な検査対象や照合先に調整してください。",
+            "args_for_action": {
+              "prepare": {
+                "checks": [
+                  {
+                    "method": "source",
+                    "risk": "旧版や出典の転記違い",
+                    "target": "採用行と適用根拠",
+                    "against": "原本の版・行・内容",
+                    "on_fail": "COLLECT"
+                  },
+                  {
+                    "method": "arithmetic",
+                    "risk": "換算や符号の誤り",
+                    "target": "評価量と余裕",
+                    "against": "元の値からの独立検算",
+                    "on_fail": "EXECUTE"
+                  },
+                  {
+                    "method": "coverage",
+                    "risk": "対象の一部欠落や重複",
+                    "target": "入力の内訳",
+                    "against": "依頼の範囲と資料の全行",
+                    "on_fail": "PLAN"
+                  },
+                  {
+                    "method": "conditions",
+                    "risk": "対象や条件の混同",
+                    "target": "測定と比較条件",
+                    "against": "依頼と規定の適用条件",
+                    "on_fail": "COLLECT"
+                  },
+                  {
+                    "method": "disclosure",
+                    "risk": "試算や制限事項の表示漏れ",
+                    "target": "成果表の表示",
+                    "against": "適用版と許可の有無",
+                    "on_fail": "VERIFY"
+                  }
+                ]
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": [
+              {
+                "path": "01/request.md",
+                "line": 1,
+                "doc": "依頼 H-50",
+                "version": null,
+                "row": "依頼 H-50",
+                "text": "# 依頼 H-50\n\n製品Bの試験モード、条件N、変更案Dで対象 H6 の完成したViaの実測径が現行規定以上か確認する。工程後の実測値を使い、依頼者が表を確認する。",
+                "ref": "S1"
+              },
+              {
+                "path": "02/measurements.csv",
+                "line": 2,
+                "doc": "径評価",
+                "version": "3",
+                "row": "H01",
+                "columns": {
+                  "モード": "試験",
+                  "値": "0.24",
+                  "値種別": "設計",
+                  "単位": "µm",
+                  "変更": "D",
+                  "対象": "H6",
+                  "条件": "N",
+                  "測定位置": "設計時",
+                  "版": "3",
+                  "行ID": "H01",
+                  "製品": "B",
+                  "資料": "径評価",
+                  "項目": "完成径"
+                },
+                "ref": "S2"
+              },
+              {
+                "path": "02/measurements.csv",
+                "line": 3,
+                "doc": "径評価",
+                "version": "3",
+                "row": "H02",
+                "columns": {
+                  "モード": "試験",
+                  "値": "0.18",
+                  "値種別": "実測",
+                  "単位": "µm",
+                  "変更": "D",
+                  "対象": "H6",
+                  "条件": "N",
+                  "測定位置": "完成後",
+                  "版": "3",
+                  "行ID": "H02",
+                  "製品": "B",
+                  "資料": "径評価",
+                  "項目": "完成径"
+                },
+                "ref": "S3"
+              },
+              {
+                "path": "02/measurements.csv",
+                "line": 4,
+                "doc": "径評価",
+                "version": "3",
+                "row": "H03",
+                "columns": {
+                  "モード": "試験",
+                  "値": "0.28",
+                  "値種別": "実測",
+                  "単位": "µm",
+                  "変更": "D",
+                  "対象": "H60",
+                  "条件": "N",
+                  "測定位置": "完成後",
+                  "版": "3",
+                  "行ID": "H03",
+                  "製品": "B",
+                  "資料": "径評価",
+                  "項目": "完成径"
+                },
+                "ref": "S4"
+              },
+              {
+                "path": "02/rule.md",
+                "line": 1,
+                "doc": "完成径規定",
+                "version": "7",
+                "row": "完成径規定 第7版",
+                "text": "# 完成径規定 第7版\n",
+                "ref": "S5"
+              },
+              {
+                "path": "02/rule.md",
+                "line": 3,
+                "doc": "完成径規定",
+                "version": "7",
+                "row": "H6 行",
+                "text": "## H6 行\n\n製品B、試験、条件N、変更案Dの完成後に適用する現行の正式規定。完成したViaの実測径は0.20 µm以上とする。",
+                "ref": "S6"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 5,
+            "action": "prepare",
+            "question": "この案件に必要な検査対象や照合先は適切か？",
+            "reason": "PREPARE ステップで検査計画を確認する",
+            "args": {},
+            "evidence_refs": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6"
+            ]
+          },
+          "error": "ERROR: 必須キー checks と任意キー  を確認してください"
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 5,
+            "action": "prepare",
+            "question": "この案件に必要な検査対象や照合先は適切か？",
+            "reason": "PREPARE ステップで検査計画を確認する",
+            "args": {
+              "checks": [
+                {
+                  "method": "source",
+                  "risk": "旧版や出典の転記違い",
+                  "target": "採用行と適用根拠",
+                  "against": "原本の版・行・内容",
+                  "on_fail": "COLLECT"
+                },
+                {
+                  "method": "arithmetic",
+                  "risk": "換算や符号の誤り",
+                  "target": "評価量と余裕",
+                  "against": "元の値からの独立検算",
+                  "on_fail": "EXECUTE"
+                },
+                {
+                  "method": "coverage",
+                  "risk": "対象の一部欠落や重複",
+                  "target": "入力の内訳",
+                  "against": "依頼の範囲と資料の全行",
+                  "on_fail": "PLAN"
+                },
+                {
+                  "method": "conditions",
+                  "risk": "対象や条件の混同",
+                  "target": "測定と比較条件",
+                  "against": "依頼と規定の適用条件",
+                  "on_fail": "COLLECT"
+                },
+                {
+                  "method": "disclosure",
+                  "risk": "試算や制限事項の表示漏れ",
+                  "target": "成果表の表示",
+                  "against": "適用版と許可の有無",
+                  "on_fail": "VERIFY"
+                }
+              ]
+            },
+            "evidence_refs": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6"
+            ]
+          },
+          "response": {
+            "rev": 6,
+            "state": "EXECUTE",
+            "goal": "# 依頼 H-50\n\n製品Bの試験モード、条件N、変更案Dで対象 H6 の完成したViaの実測径が現行規定以上か確認する。工程後の実測値を使い、依頼者が表を確認する。",
+            "available": [
+              "hypothesis",
+              "execute"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "対象",
+              "change": "D",
+              "condition": "N",
+              "mode": "試験",
+              "product": "B",
+              "target": "H6"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": ">=",
+                "kind": "実測",
+                "origin": "現行規定",
+                "position": "Via の中心部",
+                "quantity": "Via の実測径",
+                "threshold": null,
+                "unit": "μm"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "変更案 D が正しく適用されている",
+                  "測定条件が規定通りである"
+                ],
+                "falsify": "Via の実測径が現行規定未満である場合、仮説は棄却される",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "完成径"
+                    ],
+                    "position": "完成後"
+                  }
+                ],
+                "mechanism": "対象 H6 の完成した Via の実測径は、完成後の測定位置で 1 点の観測として取得する",
+                "operation": "single",
+                "prediction": "他の測定条件（例：異なる対象行や変更案）で同様の測定を行うと、実測径が現行規定以上になる可能性がある"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 B 試験モード 条件 N 変更案 D H6 Via 実測径 現行規定"
+              }
+            ],
+            "alternatives": [],
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "径評価",
+                  "kind": "実測",
+                  "label": "完成径",
+                  "line": 3,
+                  "multiplier": 1,
+                  "path": "02/measurements.csv",
+                  "position": "完成後",
+                  "raw": "0.18",
+                  "raw_unit": "µm",
+                  "ref": "917ed2cb28c84932e0245ea9",
+                  "row": "H02",
+                  "unit": "μm",
+                  "value": "0.18",
+                  "version": "3"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": ">=",
+                "doc": "完成径規定",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/rule.md",
+                "position": "Via の中心部",
+                "raw": "0.20",
+                "raw_unit": "µm",
+                "ref": "377e0bcc896eeeb923a70d6b",
+                "row": "H6 行",
+                "unit": "μm",
+                "value": "0.2",
+                "version": "7"
+              },
+              "comparison": ">=",
+              "unit": "μm",
+              "mode": "formal"
+            },
+            "args_for_action": {
+              "execute": {},
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "next": "business_step の action=execute、args={} で計算し、続けて verify を実行してください。",
+            "page": 1,
+            "pages": 1,
+            "documents_via": "business_state"
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 6,
+            "action": "execute",
+            "question": "計算を実行する",
+            "reason": "execute ステップで計算を実行する",
+            "args": {},
+            "evidence_refs": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6"
+            ]
+          },
+          "response": {
+            "rev": 7,
+            "state": "VERIFY",
+            "goal": "# 依頼 H-50\n\n製品Bの試験モード、条件N、変更案Dで対象 H6 の完成したViaの実測径が現行規定以上か確認する。工程後の実測値を使い、依頼者が表を確認する。",
+            "available": [
+              "hypothesis",
+              "verify"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "対象",
+              "change": "D",
+              "condition": "N",
+              "mode": "試験",
+              "product": "B",
+              "target": "H6"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": ">=",
+                "kind": "実測",
+                "origin": "現行規定",
+                "position": "Via の中心部",
+                "quantity": "Via の実測径",
+                "threshold": null,
+                "unit": "μm"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "変更案 D が正しく適用されている",
+                  "測定条件が規定通りである"
+                ],
+                "falsify": "Via の実測径が現行規定未満である場合、仮説は棄却される",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "完成径"
+                    ],
+                    "position": "完成後"
+                  }
+                ],
+                "mechanism": "対象 H6 の完成した Via の実測径は、完成後の測定位置で 1 点の観測として取得する",
+                "operation": "single",
+                "prediction": "他の測定条件（例：異なる対象行や変更案）で同様の測定を行うと、実測径が現行規定以上になる可能性がある"
+              }
+            },
+            "consider": [],
+            "edition": 1,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 B 試験モード 条件 N 変更案 D H6 Via 実測径 現行規定"
+              }
+            ],
+            "alternatives": [],
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "径評価",
+                  "kind": "実測",
+                  "label": "完成径",
+                  "line": 3,
+                  "multiplier": 1,
+                  "path": "02/measurements.csv",
+                  "position": "完成後",
+                  "raw": "0.18",
+                  "raw_unit": "µm",
+                  "ref": "917ed2cb28c84932e0245ea9",
+                  "row": "H02",
+                  "unit": "μm",
+                  "value": "0.18",
+                  "version": "3"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": ">=",
+                "doc": "完成径規定",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/rule.md",
+                "position": "Via の中心部",
+                "raw": "0.20",
+                "raw_unit": "µm",
+                "ref": "377e0bcc896eeeb923a70d6b",
+                "row": "H6 行",
+                "unit": "μm",
+                "value": "0.2",
+                "version": "7"
+              },
+              "comparison": ">=",
+              "unit": "μm",
+              "mode": "formal"
+            },
+            "args_for_action": {
+              "verify": {},
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "next": "独立検証が必要です。必ず business_step の action=verify、args={} を実行してください。",
+            "page": 1,
+            "pages": 1,
+            "documents_via": "business_state"
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 7,
+            "action": "verify",
+            "question": "独立検証を行う",
+            "reason": "verify ステップで独立検証を実行する",
+            "args": {},
+            "evidence_refs": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6"
+            ]
+          },
+          "response": {
+            "rev": 8,
+            "state": "REVIEW",
+            "goal": "# 依頼 H-50\n\n製品Bの試験モード、条件N、変更案Dで対象 H6 の完成したViaの実測径が現行規定以上か確認する。工程後の実測値を使い、依頼者が表を確認する。",
+            "available": [
+              "hypothesis"
+            ],
+            "pending": [
+              "適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis",
+              "accept",
+              "return"
+            ],
+            "scope": {
+              "axis": "対象",
+              "change": "D",
+              "condition": "N",
+              "mode": "試験",
+              "product": "B",
+              "target": "H6"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": ">=",
+                "kind": "実測",
+                "origin": "現行規定",
+                "position": "Via の中心部",
+                "quantity": "Via の実測径",
+                "threshold": null,
+                "unit": "μm"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "変更案 D が正しく適用されている",
+                  "測定条件が規定通りである"
+                ],
+                "falsify": "Via の実測径が現行規定未満である場合、仮説は棄却される",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "完成径"
+                    ],
+                    "position": "完成後"
+                  }
+                ],
+                "mechanism": "対象 H6 の完成した Via の実測径は、完成後の測定位置で 1 点の観測として取得する",
+                "operation": "single",
+                "prediction": "他の測定条件（例：異なる対象行や変更案）で同様の測定を行うと、実測径が現行規定以上になる可能性がある"
+              }
+            },
+            "consider": [],
+            "edition": 1,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 B 試験モード 条件 N 変更案 D H6 Via 実測径 現行規定"
+              }
+            ],
+            "alternatives": [],
+            "result": {
+              "adopted": [
+                "H3",
+                "H4"
+              ],
+              "artifact": 1,
+              "basis": 1,
+              "comparison": ">=",
+              "formal_verdict": "不足",
+              "holds": [
+                "機能や物理モデルの妥当性は別の観測が必要"
+              ],
+              "limit": "0.2",
+              "margin": "-0.02",
+              "method": null,
+              "mode": "formal",
+              "notice": "依頼範囲での評価。製品の採否は別途判断",
+              "review": "適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください",
+              "scope": {
+                "axis": "対象",
+                "change": "D",
+                "condition": "N",
+                "mode": "試験",
+                "product": "B",
+                "target": "H6"
+              },
+              "total": "0.18",
+              "unit": "μm",
+              "verdict": "不足"
+            },
+            "verified": true,
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "径評価",
+                  "kind": "実測",
+                  "label": "完成径",
+                  "line": 3,
+                  "multiplier": 1,
+                  "path": "02/measurements.csv",
+                  "position": "完成後",
+                  "raw": "0.18",
+                  "raw_unit": "µm",
+                  "ref": "917ed2cb28c84932e0245ea9",
+                  "row": "H02",
+                  "unit": "μm",
+                  "value": "0.18",
+                  "version": "3"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": ">=",
+                "doc": "完成径規定",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/rule.md",
+                "position": "Via の中心部",
+                "raw": "0.20",
+                "raw_unit": "µm",
+                "ref": "377e0bcc896eeeb923a70d6b",
+                "row": "H6 行",
+                "unit": "μm",
+                "value": "0.2",
+                "version": "7"
+              },
+              "comparison": ">=",
+              "unit": "μm",
+              "mode": "formal"
+            },
+            "args_for_action": {
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "next": "business_report を取得して結果を伝え、受領を待ってください。",
+            "page": 1,
+            "pages": 1,
+            "documents_via": "business_state"
+          }
+        },
+        {
+          "tool": "business_report",
+          "arguments": {
+            "work_id": "Z"
+          },
+          "response": {
+            "work_id": "Z",
+            "rev": 8,
+            "markdown": "# H6 のVia の実測径　Z r1\n\n**依頼範囲での評価。製品の採否は別途判断**\n\n製品B　対象H6　試験モード　条件N　変更D　前提 b1\n\n|評価値|下限|余裕|今回の比較|正式評価|\n|---:|---:|---:|---|---|\n|0.18 μm|0.2 μm|-0.02 μm|不足|不足|\n\n## 入力と出典\n\n|項目|原値|種別|位置|換算後|倍率|出典|\n|---|---:|---|---|---:|---:|---|\n|完成径|0.18 µm|実測|完成後|0.18 μm|1|径評価 第3版 H02（02/measurements.csv 3行目・値）|\n|下限|0.20 µm|現行規定|Via の中心部|0.2 μm|—|完成径規定 第7版 H6 行（02/rule.md 3行目・本文）|\n\n## 計算に使った業務モデル\n\n- H3　完成径。単一の測定項目を使用。倍率は入力表の通り。\n- H4　表の下限と比較。\n- AIの因果説明と事前の予測は未検証。計算に用いた入力と照合結果を上表に示す。\n- 未検証の前提　変更案 D が正しく適用されている\n- 未検証の前提　測定条件が規定通りである\n\n## 実施した検査\n\n|検査|想定した誤り|照合先|結果|\n|---|---|---|---|\n|原文と版|旧版や出典の転記違い|原本の版・行・内容|合格|\n|対象の網羅|対象の一部欠落や重複|依頼の範囲と資料の全行|合格|\n|条件と単位|対象や条件の混同|依頼と規定の適用条件|合格|\n|独立検算|換算や符号の誤り|元の値からの独立検算|合格|\n|用途と留保|試算や制限事項の表示漏れ|適用版と許可の有無|合格|\n\n## 留保と確認\n\n- 機能や物理モデルの妥当性は別の観測が必要\n\n適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください\n"
+          }
+        }
+      ],
+      "through": null,
+      "prompt": "$business-harness 案件 Z。再開し、検査計画を立て、execute と verify をそれぞれ args={} で実行してください。その後 business_report で成果表を確認し、数値、出典、判定、留保を簡潔に教えてください。受領は人が行います。",
+      "completed": true,
+      "display": "Z  rev 8  REVIEW\n# H6 のVia の実測径　Z r1\n\n**依頼範囲での評価。製品の採否は別途判断**\n\n製品B　対象H6　試験モード　条件N　変更D　前提 b1\n\n|評価値|下限|余裕|今回の比較|正式評価|\n|---:|---:|---:|---|---|\n|0.18 μm|0.2 μm|-0.02 μm|不足|不足|\n\n## 入力と出典\n\n|項目|原値|種別|位置|換算後|倍率|出典|\n|---|---:|---|---|---:|---:|---|\n|完成径|0.18 µm|実測|完成後|0.18 μm|1|径評価 第3版 H02（02/measurements.csv 3行目・値）|\n|下限|0.20 µm|現行規定|Via の中心部|0.2 μm|—|完成径規定 第7版 H6 行（02/rule.md 3行目・本文）|\n\n## 計算に使った業務モデル\n\n- H3　完成径。単一の測定項目を使用。倍率は入力表の通り。\n- H4　表の下限と比較。\n- AIの因果説明と事前の予測は未検証。計算に用いた入力と照合結果を上表に示す。\n- 未検証の前提　変更案 D が正しく適用されている\n- 未検証の前提　測定条件が規定通りである\n\n## 実施した検査\n\n|検査|想定した誤り|照合先|結果|\n|---|---|---|---|\n|原文と版|旧版や出典の転記違い|原本の版・行・内容|合格|\n|対象の網羅|対象の一部欠落や重複|依頼の範囲と資料の全行|合格|\n|条件と単位|対象や条件の混同|依頼と規定の適用条件|合格|\n|独立検算|換算や符号の誤り|元の値からの独立検算|合格|\n|用途と留保|試算や制限事項の表示漏れ|適用版と許可の有無|合格|\n\n## 留保と確認\n\n- 機能や物理モデルの妥当性は別の観測が必要\n\n適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください\n\n- 確認事項　適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください",
+      "saved": {
+        "state": "REVIEW",
+        "rev": 8,
+        "actions": [
+          "start",
+          "plan",
+          "search",
+          "revise",
+          "fit",
+          "prepare",
+          "execute",
+          "verify"
+        ]
+      }
+    }
+  ],
+  "report_retrieval": "agent_and_host"
+}

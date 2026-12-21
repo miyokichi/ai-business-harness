@@ -1,0 +1,476 @@
+[
+  {
+    "rev": 1,
+    "actor": "ai",
+    "event": {
+      "action": "start",
+      "provider": "little_agent",
+      "request": "# 組立後の点検依頼\n\n製品Jの連続モード、条件T。変更案Sを単独実施した試作で、区間 U9 の給電電圧降下が現行の単独評価の上限以下か確認したい。定常電流での組立後の実測を使うこと。区間の途中には中継点が一つある。適用根拠、単位と余裕を示し担当者に表を返してほしい。",
+      "source": {
+        "path": "01/request.md",
+        "sha256": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0"
+      }
+    }
+  },
+  {
+    "rev": 2,
+    "actor": "ai",
+    "event": {
+      "action": "plan",
+      "args": {
+        "criterion": {
+          "authority": "rule",
+          "comparison": "<=",
+          "kind": "実測",
+          "origin": "現行の単独評価の上限",
+          "position": "区間U9の途中（中継点を含む）",
+          "quantity": "給電電圧降下",
+          "threshold": null,
+          "unit": "V"
+        },
+        "model": {
+          "assumptions": [
+            "定常電流条件",
+            "変更案Sの単独実施",
+            "中継点の影響を考慮"
+          ],
+          "falsify": "定常電流での組立後実測で、区間U9の給電電圧降下が現行の単独評価の上限を超える",
+          "inputs": [],
+          "mechanism": "変更案Sを単独実施すると、定常電流での給電電圧降下が減少する",
+          "prediction": "定常電流での組立後実測で、区間U9の給電電圧降下が現行の単独評価の上限以下になる"
+        },
+        "purpose": {
+          "change": "S",
+          "completion": "原資料の照合と独立検算を経て担当者が対象版の表を受領する",
+          "deliverable": "依頼範囲の根拠、比較結果、未決点を示す表",
+          "failure": "電圧降下超過による製品不具合",
+          "fixed": [
+            "定常電流条件",
+            "変更案Sの単独実施",
+            "中継点の影響を考慮"
+          ],
+          "function": "給電電圧降下の制御・安定化"
+        },
+        "questions": [
+          {
+            "cost": 1,
+            "distinguishes": 10,
+            "impact": 10,
+            "query": "製品J 連続モード 条件T 変更案S 区間U9 給電電圧降下",
+            "question": "組立後の点検依頼で確認すべき因果仮説、予測、反証条件は何か"
+          }
+        ],
+        "scope": {
+          "axis": "区間",
+          "change": "S",
+          "condition": "T",
+          "mode": "連続",
+          "product": "J",
+          "target": "U9"
+        }
+      },
+      "editions": {},
+      "evidence_refs": [],
+      "expected_rev": 1,
+      "provider": "little_agent",
+      "question": "組立後の点検依頼で確認すべき因果仮説、予測、反証条件は何か",
+      "reason": "依頼から抽出した scope を基に、物理的な因果関係と検証可能な観測を定義するため",
+      "work_id": "K1"
+    }
+  },
+  {
+    "rev": 3,
+    "actor": "ai",
+    "event": {
+      "action": "search",
+      "args": {
+        "query": "給電電圧降下 区間U9 変更案S 現行の単独評価",
+        "via": "catalog"
+      },
+      "editions": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "dfa98981fb93d7ba05789fd07baa03bdeb3976323d0f12f9fe5a621fd24ee16d"
+      },
+      "evidence_refs": [],
+      "expected_rev": 2,
+      "provider": "little_agent",
+      "question": "仮説検証に必要な資料をすべて取得したか",
+      "reason": "全資料を調査して測定行の選定を行うため",
+      "work_id": "K1"
+    }
+  },
+  {
+    "rev": 4,
+    "actor": "ai",
+    "event": {
+      "action": "revise",
+      "args": {
+        "criterion": {
+          "authority": "rule",
+          "comparison": "<=",
+          "kind": "実測",
+          "origin": "現行の単独評価の上限",
+          "position": "区間U9の途中（中継点を含む）",
+          "quantity": "給電電圧降下",
+          "threshold": null,
+          "unit": "V"
+        },
+        "model": {
+          "assumptions": [
+            "定常電流条件",
+            "変更案Sの単独実施",
+            "中継点の影響を2測定で網羅"
+          ],
+          "falsify": "定常電流での組立後実測で、区間U9全体の給電電圧降下が現行の単独評価の上限を超える",
+          "inputs": [
+            {
+              "coverage": "direct",
+              "key": "term1",
+              "kind": "実測",
+              "labels": [
+                "中継後"
+              ],
+              "position": "中継点から受電端"
+            },
+            {
+              "coverage": "direct",
+              "key": "term2",
+              "kind": "実測",
+              "labels": [
+                "中継前"
+              ],
+              "position": "給電端から中継点"
+            }
+          ],
+          "mechanism": "区間U9の給電電圧降下は、給電端から中継点までの降下（S6）と中継点から受電端までの降下（S4）を合計して求める。中継点の影響を両測定で網羅する。",
+          "operation": "sum",
+          "prediction": "定常電流での組立後実測で、区間U9全体の給電電圧降下が現行の単独評価上限以下になる"
+        },
+        "purpose": {
+          "change": "S",
+          "completion": "原資料の照合と独立検算を経て担当者が対象版の表を受領する",
+          "deliverable": "依頼範囲の根拠、比較結果、未決点を示す表",
+          "failure": "電圧降下超過による製品不具合",
+          "fixed": [
+            "定常電流条件",
+            "変更案Sの単独実施",
+            "中継点の影響を考慮"
+          ],
+          "function": "給電電圧降下の制御・安定化"
+        },
+        "questions": [
+          {
+            "cost": 1,
+            "distinguishes": 10,
+            "impact": 10,
+            "query": "製品J 連続モード 条件T 変更案S 区間U9 給電電圧降下",
+            "question": "組立後の点検依頼で確認すべき因果仮説、予測、反証条件は何か"
+          }
+        ],
+        "scope": {
+          "axis": "区間",
+          "change": "S",
+          "condition": "T",
+          "mode": "連続",
+          "product": "J",
+          "target": "U9"
+        }
+      },
+      "editions": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "dfa98981fb93d7ba05789fd07baa03bdeb3976323d0f12f9fe5a621fd24ee16d"
+      },
+      "evidence_refs": [
+        "b81dbb99afca5006897a1678",
+        "0153b72a84b1f8dfd3450175"
+      ],
+      "expected_rev": 3,
+      "provider": "little_agent",
+      "question": "採用する測定行を特定し、測定範囲と仮説を更新したか",
+      "reason": "全資料から同一条件の測定行（モード:連続、区間:U9、変更:S、条件:T、値種別:実測）を特定。A13(S4)とA42(S6)の2行を採用。合計で区間U9全体を覆う。",
+      "work_id": "K1"
+    }
+  },
+  {
+    "rev": 5,
+    "actor": "ai",
+    "event": {
+      "action": "fit",
+      "args": {},
+      "editions": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "dfa98981fb93d7ba05789fd07baa03bdeb3976323d0f12f9fe5a621fd24ee16d"
+      },
+      "evidence_refs": [
+        "b81dbb99afca5006897a1678",
+        "0153b72a84b1f8dfd3450175",
+        "377bb3f34479a4dd12ca9758"
+      ],
+      "expected_rev": 4,
+      "provider": "little_agent",
+      "question": "測定値の合計で仮説と照合したか",
+      "reason": "S4(0.029V)とS6(0.038V)の合計を計算し、現行単独評価上限(0.065V)と比較して仮説を検証",
+      "work_id": "K1"
+    }
+  },
+  {
+    "rev": 6,
+    "actor": "ai",
+    "event": {
+      "action": "prepare",
+      "args": {
+        "checks": [
+          {
+            "against": "原本の版・行・内容",
+            "method": "source",
+            "on_fail": "COLLECT",
+            "risk": "旧版や出典の転記違い",
+            "target": "採用行と適用根拠"
+          },
+          {
+            "against": "元の値からの独立検算",
+            "method": "arithmetic",
+            "on_fail": "EXECUTE",
+            "risk": "換算や符号の誤り",
+            "target": "評価量と余裕"
+          },
+          {
+            "against": "依頼の範囲と資料の全行",
+            "method": "coverage",
+            "on_fail": "PLAN",
+            "risk": "対象の一部欠落や重複",
+            "target": "入力の内訳"
+          },
+          {
+            "against": "依頼と規定の適用条件",
+            "method": "conditions",
+            "on_fail": "COLLECT",
+            "risk": "対象や条件の混同",
+            "target": "測定と比較条件"
+          },
+          {
+            "against": "適用版と許可の有無",
+            "method": "disclosure",
+            "on_fail": "VERIFY",
+            "risk": "試算や制限事項の表示漏れ",
+            "target": "成果表の表示"
+          }
+        ]
+      },
+      "editions": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "dfa98981fb93d7ba05789fd07baa03bdeb3976323d0f12f9fe5a621fd24ee16d"
+      },
+      "evidence_refs": [],
+      "expected_rev": 5,
+      "provider": "little_agent",
+      "question": "この案件に必要な検査候補を確認し、対象や照合先に調整する",
+      "reason": "PREPARE ステージで全検査の checks を提案するため",
+      "work_id": "K1"
+    }
+  },
+  {
+    "rev": 7,
+    "actor": "ai",
+    "event": {
+      "action": "execute",
+      "args": {},
+      "editions": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "dfa98981fb93d7ba05789fd07baa03bdeb3976323d0f12f9fe5a621fd24ee16d"
+      },
+      "evidence_refs": [],
+      "expected_rev": 6,
+      "provider": "little_agent",
+      "question": "計算を実行する",
+      "reason": "EXECUTE ステージで計算を実行するため",
+      "work_id": "K1"
+    }
+  },
+  {
+    "rev": 8,
+    "actor": "ai",
+    "event": {
+      "action": "verify",
+      "args": {},
+      "editions": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "dfa98981fb93d7ba05789fd07baa03bdeb3976323d0f12f9fe5a621fd24ee16d"
+      },
+      "evidence_refs": [],
+      "expected_rev": 7,
+      "provider": "little_agent",
+      "question": "計算結果を検証する",
+      "reason": "VERIFY ステージで計算結果を検証するため",
+      "work_id": "K1"
+    }
+  },
+  {
+    "rev": 9,
+    "actor": "human",
+    "event": {
+      "action": "accept",
+      "args": {
+        "artifact": 1,
+        "note": "練習用の合成例で出典と評価結果を確認し模擬受領"
+      },
+      "editions": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "dfa98981fb93d7ba05789fd07baa03bdeb3976323d0f12f9fe5a621fd24ee16d"
+      },
+      "evidence_refs": [],
+      "expected_rev": 8,
+      "provider": "terminal",
+      "question": "担当者の判断",
+      "reason": "練習用の合成例で出典と評価結果を確認し模擬受領",
+      "work_id": "K1"
+    }
+  },
+  {
+    "rev": 10,
+    "actor": "ai",
+    "event": {
+      "action": "search",
+      "args": {
+        "query": "訂正 修正 変更 履歴",
+        "via": "catalog"
+      },
+      "editions": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "8ebbec8d15ef1b9094ba6db1708589b0a1fa05381641ce4e39e31e60964ce45f"
+      },
+      "evidence_refs": [],
+      "expected_rev": 9,
+      "provider": "little_agent",
+      "question": "訂正された資料や修正履歴があるか確認する",
+      "reason": "ユーザーが訂正された資料を探しているため、検索で関連資料を確認する",
+      "work_id": "K1"
+    }
+  },
+  {
+    "rev": 11,
+    "actor": "ai",
+    "event": {
+      "action": "fit",
+      "args": {},
+      "editions": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "8ebbec8d15ef1b9094ba6db1708589b0a1fa05381641ce4e39e31e60964ce45f"
+      },
+      "evidence_refs": [
+        "327b61ff02e401e78ce8734e",
+        "0e5dfb717015e802479bec74",
+        "f6d7ceefd697778678a13037"
+      ],
+      "expected_rev": 10,
+      "provider": "little_agent",
+      "question": "訂正された資料を用いた計算結果を確認する",
+      "reason": "voltages.csv が version 13 に更新され、測定値が変更されているため、計算結果を再確認する",
+      "work_id": "K1"
+    }
+  },
+  {
+    "rev": 12,
+    "actor": "ai",
+    "event": {
+      "action": "prepare",
+      "args": {
+        "checks": [
+          {
+            "against": "原本の版・行・内容",
+            "method": "source",
+            "on_fail": "COLLECT",
+            "risk": "旧版や出典の転記違い",
+            "target": "採用行と適用根拠"
+          },
+          {
+            "against": "元の値からの独立検算",
+            "method": "arithmetic",
+            "on_fail": "EXECUTE",
+            "risk": "換算や符号の誤り",
+            "target": "評価量と余裕"
+          },
+          {
+            "against": "依頼の範囲と資料の全行",
+            "method": "coverage",
+            "on_fail": "PLAN",
+            "risk": "対象の一部欠落や重複",
+            "target": "入力の内訳"
+          },
+          {
+            "against": "依頼と規定の適用条件",
+            "method": "conditions",
+            "on_fail": "COLLECT",
+            "risk": "対象や条件の混同",
+            "target": "測定と比較条件"
+          },
+          {
+            "against": "適用版と許可の有無",
+            "method": "disclosure",
+            "on_fail": "VERIFY",
+            "risk": "試算や制限事項の表示漏れ",
+            "target": "成果表の表示"
+          }
+        ]
+      },
+      "editions": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "8ebbec8d15ef1b9094ba6db1708589b0a1fa05381641ce4e39e31e60964ce45f"
+      },
+      "evidence_refs": [],
+      "expected_rev": 11,
+      "provider": "little_agent",
+      "question": "検査計画を立てる",
+      "reason": "現在の工程から検査計画を立てる",
+      "work_id": "K1"
+    }
+  },
+  {
+    "rev": 13,
+    "actor": "ai",
+    "event": {
+      "action": "execute",
+      "args": {},
+      "editions": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "8ebbec8d15ef1b9094ba6db1708589b0a1fa05381641ce4e39e31e60964ce45f"
+      },
+      "evidence_refs": [],
+      "expected_rev": 12,
+      "provider": "little_agent",
+      "question": "計算を実行する",
+      "reason": "計算を実行する",
+      "work_id": "K1"
+    }
+  },
+  {
+    "rev": 14,
+    "actor": "ai",
+    "event": {
+      "action": "verify",
+      "args": {},
+      "editions": {
+        "01/request.md": "0a43d909451a5b34fef1641c69fa96b5682fb0be16f436e98af46b7ce38c81c0",
+        "02/standard.md": "07249d00095c3f92a22ed22cf9aba81fa4d81432d58fa7b2b6d8107c218cc586",
+        "02/voltages.csv": "8ebbec8d15ef1b9094ba6db1708589b0a1fa05381641ce4e39e31e60964ce45f"
+      },
+      "evidence_refs": [],
+      "expected_rev": 13,
+      "provider": "little_agent",
+      "question": "検証を実行する",
+      "reason": "検証を実行する",
+      "work_id": "K1"
+    }
+  }
+]

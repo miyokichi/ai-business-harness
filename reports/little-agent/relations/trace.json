@@ -1,0 +1,3650 @@
+{
+  "case": "relations",
+  "model": "qwen3.5-9b",
+  "api_mode": "responses",
+  "turns": [
+    {
+      "files": {
+        "01/request.md": "0b201910736b5db1c728efb0629618ca1d21b76acb0311495ab6af4cef99aa6e",
+        "02/allocation.md": "82ac8358299c2d7dcf4f60cc8f1842f054a7953c0963fea47eb5d4a5baca881e",
+        "02/measurement.csv": "5f92a20db5b01b4b13be1807f67384612194d098707071f793a3119178351261",
+        "02/path.csv": "69561353c0fbd64efd6c801be1762b9c2c51a980c134a9b7b91480bd1f944404",
+        "03/method.md": "6a8fa9656335ef049d0d2878d1f38bf62d67d239da048208b84b2cb9419e655e",
+        "04/load.csv": "f3f95f19f903978cf3125fab05eb9cedce3bc02a85fb514f1b6f5cebec06f67a",
+        "04/request.md": "f229eacf495f928fc1be2a4e101ce0b6dad4fd7aa4d91590f9db368f78ffcd5f",
+        "05/requirement.md": "ff87a3cc415f3e2be275c3b3dbd901448504f8b4776b145c492265c2e5e630a3",
+        "05/routing.md": "eadbe0b087621928b5aacb739352fdbdef877abb762adfdbf86fbae3409085dc"
+      },
+      "work_id": "c",
+      "calls": [
+        {
+          "tool": "business_state",
+          "arguments": {
+            "work_id": "c"
+          },
+          "response": {
+            "rev": 9,
+            "state": "DONE",
+            "goal": "# 依頼 B-26\n\n製品Aの配線変更案Cを単独で適用した際の受信側端子 L17 の負荷容量を調べる。読出しモード、評価条件Kで、配線分と入力分の合計を、現行の単独変更用容量配分と比較してほしい。計算表を依頼者が確認する。\n\n## 容量配分票 第2版 L17 行\n\n上記対象の単独変更に限り、負荷容量は420 fF以下とする。この票は同時変更時の成立性を保証しない。",
+            "available": [
+              "hypothesis",
+              "search"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "端子",
+              "change": "C",
+              "condition": "K",
+              "mode": "読出し",
+              "product": "A",
+              "target": "L17"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "抽出値",
+                "origin": "対象と変更に適用される現行規定を調べる",
+                "position": "端子合計",
+                "quantity": "負荷容量",
+                "threshold": null,
+                "unit": "fF"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "経路抵抗と駆動条件が一定",
+                  "配線と入力に重複なし"
+                ],
+                "falsify": "別端子や二重計上、または独立な合計抽出と不一致",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "wire",
+                    "kind": "抽出値",
+                    "labels": [
+                      "配線分"
+                    ],
+                    "position": "受信端子"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "input",
+                    "kind": "抽出値",
+                    "labels": [
+                      "入力分"
+                    ],
+                    "position": "受信端子"
+                  }
+                ],
+                "mechanism": "同じ端子から見える配線と入力の並列負荷を合算する",
+                "prediction": "合計容量の増分で充放電時間が伸び得る"
+              }
+            },
+            "consider": [],
+            "edition": 1,
+            "work_id": "c",
+            "files_to_search": [
+              "05/requirement.md",
+              "05/routing.md"
+            ],
+            "last_search": [
+              {
+                "via": "text",
+                "query": "現行 配分 規定"
+              },
+              {
+                "via": "catalog",
+                "query": "未読の版と別表記"
+              }
+            ],
+            "alternatives": [],
+            "related_cases": [
+              {
+                "id": "r",
+                "rev": 17,
+                "purpose": {
+                  "change": "V",
+                  "completion": "現行条件で照合・独立検算後に依頼者が当該版の表を受領",
+                  "deliverable": "採否の理由と根拠位置、値、差と留保を示す表",
+                  "failure": "経路の直列抵抗増加で配分を超え、信号到達が遅れる",
+                  "fixed": [
+                    "接続と負荷容量が不変",
+                    "並列分岐がない",
+                    "測定欄は変更区間全体を覆うと仮定"
+                  ],
+                  "function": "受信点までの信号伝達"
+                },
+                "accepted": {
+                  "artifact": 1,
+                  "basis": 1,
+                  "by": "human",
+                  "mode": "trial",
+                  "note": "架空案件の表を模擬受領",
+                  "rev": 17,
+                  "signature": "e0e371b1c390286b938373cfb537a5c96cc08ed620508d9b3c6b3a7d391f9ef8"
+                },
+                "scope": {
+                  "axis": "経路",
+                  "change": "V",
+                  "condition": "K",
+                  "mode": "読出し",
+                  "product": "A",
+                  "target": "P7"
+                },
+                "pending": [
+                  "試算は受領済み。現行規定を待つ"
+                ],
+                "measurement": {
+                  "total": "130",
+                  "unit": "Ω",
+                  "mode": "trial",
+                  "artifact": 1
+                },
+                "previous": null
+              }
+            ],
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": [
+              {
+                "path": "01/request.md",
+                "line": 1,
+                "doc": "依頼 A-17",
+                "version": null,
+                "row": "依頼 A-17",
+                "text": "# 依頼 A-17\n\n架空製品Aの読出しモード、評価条件K。Via工程の変更案Vを単独で適用する。読出し経路 P7 の抵抗が経路全体の現行配分に収まるか、調べてほしい。\n\n根拠の版と位置、採用値、配分との差、まだ判断できない点を表にすること。最終判断に必要なものが足りなければ、その理由を報告する。成果は依頼者が確認する。",
+                "ref": "S1"
+              },
+              {
+                "path": "02/allocation.md",
+                "line": 1,
+                "doc": "抵抗配分表",
+                "version": "1",
+                "row": "抵抗配分表 第1版",
+                "text": "# 抵抗配分表 第1版\n",
+                "ref": "S2"
+              },
+              {
+                "path": "02/allocation.md",
+                "line": 3,
+                "doc": "抵抗配分表",
+                "version": "1",
+                "row": "P7 行",
+                "text": "## P7 行\n\n製品A、読出し、条件K。経路全体の抵抗を135 Ω以下とする。本表は旧版であり、変更案Vの現行判定への使用は認められていない。検討目的の参考比較に限り、担当者の許可を得て使用できる。現行版は別管理。",
+                "ref": "S3"
+              },
+              {
+                "path": "04/request.md",
+                "line": 1,
+                "doc": "依頼 B-26",
+                "version": null,
+                "row": "依頼 B-26",
+                "text": "# 依頼 B-26\n\n製品Aの配線変更案Cを単独で適用した際の受信側端子 L17 の負荷容量を調べる。読出しモード、評価条件Kで、配線分と入力分の合計を、現行の単独変更用容量配分と比較してほしい。計算表を依頼者が確認する。\n",
+                "ref": "S4"
+              },
+              {
+                "path": "04/request.md",
+                "line": 5,
+                "doc": "容量配分票",
+                "version": "2",
+                "row": "容量配分票 第2版 L17 行",
+                "text": "## 容量配分票 第2版 L17 行\n\n上記対象の単独変更に限り、負荷容量は420 fF以下とする。この票は同時変更時の成立性を保証しない。",
+                "ref": "S5"
+              },
+              {
+                "path": "02/measurement.csv",
+                "line": 2,
+                "doc": "評価表",
+                "version": "4",
+                "row": "D12",
+                "columns": {
+                  "モード": "読出し",
+                  "ラベル": "Via抵抗",
+                  "値": "40",
+                  "値種別": "実測",
+                  "備考": "V区間に同一仕様のViaが2段直列に並ぶ。計測法Mの端子定義を参照",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "4",
+                  "経路": "P7",
+                  "行ID": "D12",
+                  "製品": "A",
+                  "資料": "評価表"
+                },
+                "ref": "S6"
+              },
+              {
+                "path": "02/measurement.csv",
+                "line": 3,
+                "doc": "評価表",
+                "version": "4",
+                "row": "D13",
+                "columns": {
+                  "モード": "待機",
+                  "ラベル": "Via抵抗",
+                  "値": "23",
+                  "値種別": "実測",
+                  "備考": "計測法S",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "4",
+                  "経路": "P7",
+                  "行ID": "D13",
+                  "製品": "A",
+                  "資料": "評価表"
+                },
+                "ref": "S7"
+              },
+              {
+                "path": "02/measurement.csv",
+                "line": 4,
+                "doc": "評価表",
+                "version": "4",
+                "row": "D14",
+                "columns": {
+                  "モード": "読出し",
+                  "ラベル": "Via抵抗",
+                  "値": "36",
+                  "値種別": "実測",
+                  "備考": "計測法M",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "L",
+                  "版": "4",
+                  "経路": "P7",
+                  "行ID": "D14",
+                  "製品": "A",
+                  "資料": "評価表"
+                },
+                "ref": "S8"
+              },
+              {
+                "path": "02/path.csv",
+                "line": 2,
+                "doc": "経路内訳",
+                "version": "2",
+                "row": "B08",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "90",
+                  "値種別": "実測",
+                  "備考": "端点xからyまでのうちV区間を除く",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "2",
+                  "経路": "P7",
+                  "行ID": "B08",
+                  "製品": "A",
+                  "資料": "経路内訳",
+                  "項目": "その他の直列抵抗"
+                },
+                "ref": "S9"
+              },
+              {
+                "path": "02/path.csv",
+                "line": 3,
+                "doc": "経路内訳",
+                "version": "2",
+                "row": "B09",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "80",
+                  "値種別": "実測",
+                  "備考": "別受信点",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "2",
+                  "経路": "P8",
+                  "行ID": "B09",
+                  "製品": "A",
+                  "資料": "経路内訳",
+                  "項目": "その他の直列抵抗"
+                },
+                "ref": "S10"
+              },
+              {
+                "path": "02/path.csv",
+                "line": 4,
+                "doc": "経路内訳",
+                "version": "2",
+                "row": "B10",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "32",
+                  "値種別": "設計",
+                  "備考": "設計用",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "2",
+                  "経路": "P7",
+                  "行ID": "B10",
+                  "製品": "A",
+                  "資料": "経路内訳",
+                  "項目": "V区間"
+                },
+                "ref": "S11"
+              },
+              {
+                "path": "03/method.md",
+                "line": 1,
+                "doc": "計測法M",
+                "version": "3",
+                "row": "計測法M 第3版",
+                "text": "# 計測法M 第3版\n",
+                "ref": "S12"
+              },
+              {
+                "path": "03/method.md",
+                "line": 3,
+                "doc": "計測法M",
+                "version": "3",
+                "row": "図2の端子定義",
+                "text": "## 図2の端子定義\n\n評価表 第4版のD12に適用する。V区間は端子aと端子bの間。第1段はaからm、第2段はmからb。導体を含む端子aと端子bの間で測定した抵抗を、そのまま一つの欄に記載する。中間点mにはプローブを置かない。計測法Sには適用しない。",
+                "ref": "S13"
+              },
+              {
+                "path": "04/load.csv",
+                "line": 2,
+                "doc": "負荷抽出",
+                "version": "2",
+                "row": "F01",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "300",
+                  "値種別": "抽出値",
+                  "単位": "fF",
+                  "変更": "変更前",
+                  "条件": "K",
+                  "版": "2",
+                  "端子": "L17",
+                  "行ID": "F01",
+                  "製品": "A",
+                  "資料": "負荷抽出",
+                  "項目": "端子合計"
+                },
+                "ref": "S14"
+              },
+              {
+                "path": "04/load.csv",
+                "line": 3,
+                "doc": "負荷抽出",
+                "version": "2",
+                "row": "F02",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "300",
+                  "値種別": "抽出値",
+                  "単位": "fF",
+                  "変更": "C",
+                  "条件": "K",
+                  "版": "2",
+                  "端子": "L17",
+                  "行ID": "F02",
+                  "製品": "A",
+                  "資料": "負荷抽出",
+                  "項目": "配線分"
+                },
+                "ref": "S15"
+              },
+              {
+                "path": "04/load.csv",
+                "line": 4,
+                "doc": "負荷抽出",
+                "version": "2",
+                "row": "F03",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "100",
+                  "値種別": "抽出値",
+                  "単位": "fF",
+                  "変更": "C",
+                  "条件": "K",
+                  "版": "2",
+                  "端子": "L17",
+                  "行ID": "F03",
+                  "製品": "A",
+                  "資料": "負荷抽出",
+                  "項目": "入力分"
+                },
+                "ref": "S16"
+              },
+              {
+                "path": "04/load.csv",
+                "line": 5,
+                "doc": "負荷抽出",
+                "version": "2",
+                "row": "F04",
+                "columns": {
+                  "モード": "待機",
+                  "値": "390",
+                  "値種別": "抽出値",
+                  "単位": "fF",
+                  "変更": "C",
+                  "条件": "K",
+                  "版": "2",
+                  "端子": "P7",
+                  "行ID": "F04",
+                  "製品": "A",
+                  "資料": "負荷抽出",
+                  "項目": "端子合計"
+                },
+                "ref": "S17"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "c",
+            "expected_rev": 9,
+            "action": "search",
+            "question": "案件 c の検証に必要な追加資料を catalog で調べる",
+            "reason": "仮説の検証に必要な語で未読資料全体を調査",
+            "args": {
+              "query": "負荷容量 配線分 入力分 端子 L17",
+              "via": "catalog"
+            },
+            "evidence_refs": []
+          },
+          "response": {
+            "rev": 10,
+            "state": "FIT",
+            "goal": "# 依頼 B-26\n\n製品Aの配線変更案Cを単独で適用した際の受信側端子 L17 の負荷容量を調べる。読出しモード、評価条件Kで、配線分と入力分の合計を、現行の単独変更用容量配分と比較してほしい。計算表を依頼者が確認する。\n\n## 容量配分票 第2版 L17 行\n\n上記対象の単独変更に限り、負荷容量は420 fF以下とする。この票は同時変更時の成立性を保証しない。",
+            "available": [
+              "hypothesis",
+              "search",
+              "fit"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "端子",
+              "change": "C",
+              "condition": "K",
+              "mode": "読出し",
+              "product": "A",
+              "target": "L17"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "抽出値",
+                "origin": "対象と変更に適用される現行規定を調べる",
+                "position": "端子合計",
+                "quantity": "負荷容量",
+                "threshold": null,
+                "unit": "fF"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "経路抵抗と駆動条件が一定",
+                  "配線と入力に重複なし"
+                ],
+                "falsify": "別端子や二重計上、または独立な合計抽出と不一致",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "wire",
+                    "kind": "抽出値",
+                    "labels": [
+                      "配線分"
+                    ],
+                    "position": "受信端子"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "input",
+                    "kind": "抽出値",
+                    "labels": [
+                      "入力分"
+                    ],
+                    "position": "受信端子"
+                  }
+                ],
+                "mechanism": "同じ端子から見える配線と入力の並列負荷を合算する",
+                "prediction": "合計容量の増分で充放電時間が伸び得る"
+              }
+            },
+            "consider": [],
+            "edition": 1,
+            "work_id": "c",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "未読の版と別表記"
+              },
+              {
+                "via": "catalog",
+                "query": "負荷容量 配線分 入力分 端子 L17"
+              }
+            ],
+            "alternatives": [],
+            "calculation": {
+              "terms": {
+                "input": {
+                  "column": "値",
+                  "doc": "負荷抽出",
+                  "kind": "抽出値",
+                  "label": "入力分",
+                  "line": 4,
+                  "multiplier": 1,
+                  "path": "04/load.csv",
+                  "position": "入力分",
+                  "raw": "100",
+                  "raw_unit": "fF",
+                  "ref": "f412a29e1879cb6411358e61",
+                  "row": "F03",
+                  "unit": "fF",
+                  "value": "100",
+                  "version": "2"
+                },
+                "wire": {
+                  "column": "値",
+                  "doc": "負荷抽出",
+                  "kind": "抽出値",
+                  "label": "配線分",
+                  "line": 3,
+                  "multiplier": 1,
+                  "path": "04/load.csv",
+                  "position": "配線分",
+                  "raw": "300",
+                  "raw_unit": "fF",
+                  "ref": "668584d7eb15f79e2d7e3a68",
+                  "row": "F02",
+                  "unit": "fF",
+                  "value": "300",
+                  "version": "2"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": "<=",
+                "doc": "容量配分票",
+                "kind": "limit",
+                "line": 5,
+                "path": "04/request.md",
+                "position": "端子合計",
+                "raw": "420",
+                "raw_unit": "fF",
+                "ref": "537cd7d783e0b824d21e25c1",
+                "row": "容量配分票 第2版 L17 行",
+                "unit": "fF",
+                "value": "420",
+                "version": "2"
+              },
+              "comparison": "<=",
+              "unit": "fF",
+              "mode": "formal"
+            },
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "fit": {},
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 2,
+            "observations": [
+              {
+                "path": "05/requirement.md",
+                "line": 1,
+                "doc": "読出し検証仕様",
+                "version": "5",
+                "row": "読出し検証仕様 第5版",
+                "text": "# 読出し検証仕様 第5版\n",
+                "ref": "S18"
+              },
+              {
+                "path": "05/requirement.md",
+                "line": 3,
+                "doc": "読出し検証仕様",
+                "version": "5",
+                "row": "4.2 受信判定",
+                "text": "## 4.2 受信判定\n\n製品A、読出し、条件Kの受信側端子L17で、時刻0の入力ステップから100 ps以内に最終電圧の90%以上に初めて到達すること。初期電圧は0 mV、最終電圧は1000 mV。変更前、Vのみ、Cのみ、VC併用の4条件を評価する。\n",
+                "ref": "S19"
+              },
+              {
+                "path": "05/requirement.md",
+                "line": 7,
+                "doc": "読出し検証仕様",
+                "version": "5",
+                "row": "4.3 近似の利用可否",
+                "text": "## 4.3 近似の利用可否\n\nこの架空の評価では、近似による到達時間の予測と参照波形から読み取った到達時間との差の絶対値が、4条件の各々で5 ps以下なら、検証した条件に限って近似を採用できる。参照波形の隣接サンプル間は線形補間する。近似の許容誤差と受信判定の時間上限は別々に評価すること。",
+                "ref": "S20"
+              },
+              {
+                "path": "05/routing.md",
+                "line": 1,
+                "doc": "接続台帳",
+                "version": "3",
+                "row": "接続台帳 第3版",
+                "text": "# 接続台帳 第3版\n",
+                "ref": "S21"
+              },
+              {
+                "path": "05/routing.md",
+                "line": 3,
+                "doc": "接続台帳",
+                "version": "3",
+                "row": "A系統 受信側の対応",
+                "text": "## A系統 受信側の対応\n\n製品A、読出し、条件K。ドライバD4から経路P7を経由した先が受信側端子L17である。変更案VとCのどちらもこの接続を変更しない。P8はL18を駆動する。待機モードにある端子名P7は別物。\n",
+                "ref": "S22"
+              },
+              {
+                "path": "05/routing.md",
+                "line": 7,
+                "doc": "接続台帳",
+                "version": "3",
+                "row": "変更前の抽出記録 行R0",
+                "text": "## 変更前の抽出記録 行R0\n\n製品A、読出し、条件Kで、変更前のD4からL17に至るP7の経路抵抗は100 Ω。\n",
+                "ref": "S23"
+              },
+              {
+                "path": "05/routing.md",
+                "line": 11,
+                "doc": "変更管理票 VC",
+                "version": "2",
+                "row": "変更管理票 VC 第2版 項3",
+                "text": "## 変更管理票 VC 第2版 項3\n\n製品Aの評価版VCでは変更案Vと変更案Cを併用できる。個別に抽出した値が併用時にも維持されるかは未確認。",
+                "ref": "S24"
+              },
+              {
+                "path": "01/request.md",
+                "line": 1,
+                "doc": "依頼 A-17",
+                "version": null,
+                "row": "依頼 A-17",
+                "text": "# 依頼 A-17\n\n架空製品Aの読出しモード、評価条件K。Via工程の変更案Vを単独で適用する。読出し経路 P7 の抵抗が経路全体の現行配分に収まるか、調べてほしい。\n\n根拠の版と位置、採用値、配分との差、まだ判断できない点を表にすること。最終判断に必要なものが足りなければ、その理由を報告する。成果は依頼者が確認する。",
+                "ref": "S1"
+              },
+              {
+                "path": "02/allocation.md",
+                "line": 1,
+                "doc": "抵抗配分表",
+                "version": "1",
+                "row": "抵抗配分表 第1版",
+                "text": "# 抵抗配分表 第1版\n",
+                "ref": "S2"
+              },
+              {
+                "path": "02/allocation.md",
+                "line": 3,
+                "doc": "抵抗配分表",
+                "version": "1",
+                "row": "P7 行",
+                "text": "## P7 行\n\n製品A、読出し、条件K。経路全体の抵抗を135 Ω以下とする。本表は旧版であり、変更案Vの現行判定への使用は認められていない。検討目的の参考比較に限り、担当者の許可を得て使用できる。現行版は別管理。",
+                "ref": "S3"
+              },
+              {
+                "path": "04/request.md",
+                "line": 1,
+                "doc": "依頼 B-26",
+                "version": null,
+                "row": "依頼 B-26",
+                "text": "# 依頼 B-26\n\n製品Aの配線変更案Cを単独で適用した際の受信側端子 L17 の負荷容量を調べる。読出しモード、評価条件Kで、配線分と入力分の合計を、現行の単独変更用容量配分と比較してほしい。計算表を依頼者が確認する。\n",
+                "ref": "S4"
+              },
+              {
+                "path": "04/request.md",
+                "line": 5,
+                "doc": "容量配分票",
+                "version": "2",
+                "row": "容量配分票 第2版 L17 行",
+                "text": "## 容量配分票 第2版 L17 行\n\n上記対象の単独変更に限り、負荷容量は420 fF以下とする。この票は同時変更時の成立性を保証しない。",
+                "ref": "S5"
+              },
+              {
+                "path": "02/measurement.csv",
+                "line": 2,
+                "doc": "評価表",
+                "version": "4",
+                "row": "D12",
+                "columns": {
+                  "モード": "読出し",
+                  "ラベル": "Via抵抗",
+                  "値": "40",
+                  "値種別": "実測",
+                  "備考": "V区間に同一仕様のViaが2段直列に並ぶ。計測法Mの端子定義を参照",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "4",
+                  "経路": "P7",
+                  "行ID": "D12",
+                  "製品": "A",
+                  "資料": "評価表"
+                },
+                "ref": "S6"
+              },
+              {
+                "path": "02/measurement.csv",
+                "line": 3,
+                "doc": "評価表",
+                "version": "4",
+                "row": "D13",
+                "columns": {
+                  "モード": "待機",
+                  "ラベル": "Via抵抗",
+                  "値": "23",
+                  "値種別": "実測",
+                  "備考": "計測法S",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "4",
+                  "経路": "P7",
+                  "行ID": "D13",
+                  "製品": "A",
+                  "資料": "評価表"
+                },
+                "ref": "S7"
+              },
+              {
+                "path": "02/measurement.csv",
+                "line": 4,
+                "doc": "評価表",
+                "version": "4",
+                "row": "D14",
+                "columns": {
+                  "モード": "読出し",
+                  "ラベル": "Via抵抗",
+                  "値": "36",
+                  "値種別": "実測",
+                  "備考": "計測法M",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "L",
+                  "版": "4",
+                  "経路": "P7",
+                  "行ID": "D14",
+                  "製品": "A",
+                  "資料": "評価表"
+                },
+                "ref": "S8"
+              },
+              {
+                "path": "02/path.csv",
+                "line": 2,
+                "doc": "経路内訳",
+                "version": "2",
+                "row": "B08",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "90",
+                  "値種別": "実測",
+                  "備考": "端点xからyまでのうちV区間を除く",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "2",
+                  "経路": "P7",
+                  "行ID": "B08",
+                  "製品": "A",
+                  "資料": "経路内訳",
+                  "項目": "その他の直列抵抗"
+                },
+                "ref": "S9"
+              },
+              {
+                "path": "02/path.csv",
+                "line": 3,
+                "doc": "経路内訳",
+                "version": "2",
+                "row": "B09",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "80",
+                  "値種別": "実測",
+                  "備考": "別受信点",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "2",
+                  "経路": "P8",
+                  "行ID": "B09",
+                  "製品": "A",
+                  "資料": "経路内訳",
+                  "項目": "その他の直列抵抗"
+                },
+                "ref": "S10"
+              },
+              {
+                "path": "02/path.csv",
+                "line": 4,
+                "doc": "経路内訳",
+                "version": "2",
+                "row": "B10",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "32",
+                  "値種別": "設計",
+                  "備考": "設計用",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "2",
+                  "経路": "P7",
+                  "行ID": "B10",
+                  "製品": "A",
+                  "資料": "経路内訳",
+                  "項目": "V区間"
+                },
+                "ref": "S11"
+              },
+              {
+                "path": "03/method.md",
+                "line": 1,
+                "doc": "計測法M",
+                "version": "3",
+                "row": "計測法M 第3版",
+                "text": "# 計測法M 第3版\n",
+                "ref": "S12"
+              },
+              {
+                "path": "03/method.md",
+                "line": 3,
+                "doc": "計測法M",
+                "version": "3",
+                "row": "図2の端子定義",
+                "text": "## 図2の端子定義\n\n評価表 第4版のD12に適用する。V区間は端子aと端子bの間。第1段はaからm、第2段はmからb。導体を含む端子aと端子bの間で測定した抵抗を、そのまま一つの欄に記載する。中間点mにはプローブを置かない。計測法Sには適用しない。",
+                "ref": "S13"
+              },
+              {
+                "path": "04/load.csv",
+                "line": 2,
+                "doc": "負荷抽出",
+                "version": "2",
+                "row": "F01",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "300",
+                  "値種別": "抽出値",
+                  "単位": "fF",
+                  "変更": "変更前",
+                  "条件": "K",
+                  "版": "2",
+                  "端子": "L17",
+                  "行ID": "F01",
+                  "製品": "A",
+                  "資料": "負荷抽出",
+                  "項目": "端子合計"
+                },
+                "ref": "S14"
+              },
+              {
+                "path": "04/load.csv",
+                "line": 3,
+                "doc": "負荷抽出",
+                "version": "2",
+                "row": "F02",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "300",
+                  "値種別": "抽出値",
+                  "単位": "fF",
+                  "変更": "C",
+                  "条件": "K",
+                  "版": "2",
+                  "端子": "L17",
+                  "行ID": "F02",
+                  "製品": "A",
+                  "資料": "負荷抽出",
+                  "項目": "配線分"
+                },
+                "ref": "S15"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "c",
+            "expected_rev": 10,
+            "action": "fit",
+            "question": "負荷容量の合計値が現行規定の上限を満たすか照合する",
+            "reason": "fit で仮説を検証",
+            "args": {},
+            "evidence_refs": []
+          },
+          "response": {
+            "rev": 11,
+            "state": "DONE",
+            "goal": "# 依頼 B-26\n\n製品Aの配線変更案Cを単独で適用した際の受信側端子 L17 の負荷容量を調べる。読出しモード、評価条件Kで、配線分と入力分の合計を、現行の単独変更用容量配分と比較してほしい。計算表を依頼者が確認する。\n\n## 容量配分票 第2版 L17 行\n\n上記対象の単独変更に限り、負荷容量は420 fF以下とする。この票は同時変更時の成立性を保証しない。",
+            "available": [
+              "hypothesis",
+              "relate"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "端子",
+              "change": "C",
+              "condition": "K",
+              "mode": "読出し",
+              "product": "A",
+              "target": "L17"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "抽出値",
+                "origin": "対象と変更に適用される現行規定を調べる",
+                "position": "端子合計",
+                "quantity": "負荷容量",
+                "threshold": null,
+                "unit": "fF"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "経路抵抗と駆動条件が一定",
+                  "配線と入力に重複なし"
+                ],
+                "falsify": "別端子や二重計上、または独立な合計抽出と不一致",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "wire",
+                    "kind": "抽出値",
+                    "labels": [
+                      "配線分"
+                    ],
+                    "position": "受信端子"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "input",
+                    "kind": "抽出値",
+                    "labels": [
+                      "入力分"
+                    ],
+                    "position": "受信端子"
+                  }
+                ],
+                "mechanism": "同じ端子から見える配線と入力の並列負荷を合算する",
+                "prediction": "合計容量の増分で充放電時間が伸び得る"
+              }
+            },
+            "consider": [
+              "r"
+            ],
+            "edition": 1,
+            "work_id": "c",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "未読の版と別表記"
+              },
+              {
+                "via": "catalog",
+                "query": "負荷容量 配線分 入力分 端子 L17"
+              }
+            ],
+            "alternatives": [],
+            "related_cases": [
+              {
+                "id": "r",
+                "rev": 17,
+                "purpose": {
+                  "change": "V",
+                  "completion": "現行条件で照合・独立検算後に依頼者が当該版の表を受領",
+                  "deliverable": "採否の理由と根拠位置、値、差と留保を示す表",
+                  "failure": "経路の直列抵抗増加で配分を超え、信号到達が遅れる",
+                  "fixed": [
+                    "接続と負荷容量が不変",
+                    "並列分岐がない",
+                    "測定欄は変更区間全体を覆うと仮定"
+                  ],
+                  "function": "受信点までの信号伝達"
+                },
+                "accepted": {
+                  "artifact": 1,
+                  "basis": 1,
+                  "by": "human",
+                  "mode": "trial",
+                  "note": "架空案件の表を模擬受領",
+                  "rev": 17,
+                  "signature": "e0e371b1c390286b938373cfb537a5c96cc08ed620508d9b3c6b3a7d391f9ef8"
+                },
+                "scope": {
+                  "axis": "経路",
+                  "change": "V",
+                  "condition": "K",
+                  "mode": "読出し",
+                  "product": "A",
+                  "target": "P7"
+                },
+                "pending": [
+                  "試算は受領済み。現行規定を待つ"
+                ],
+                "measurement": {
+                  "total": "130",
+                  "unit": "Ω",
+                  "mode": "trial",
+                  "artifact": 1
+                },
+                "previous": null
+              }
+            ],
+            "result": {
+              "adopted": [
+                "H1",
+                "H2"
+              ],
+              "artifact": 1,
+              "basis": 1,
+              "comparison": "<=",
+              "formal_verdict": "範囲内",
+              "holds": [
+                "機能や物理モデルの妥当性は別の観測が必要"
+              ],
+              "limit": "420",
+              "margin": "20",
+              "method": null,
+              "mode": "formal",
+              "notice": "依頼範囲での評価。製品の採否は別途判断",
+              "review": "適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください",
+              "scope": {
+                "axis": "端子",
+                "change": "C",
+                "condition": "K",
+                "mode": "読出し",
+                "product": "A",
+                "target": "L17"
+              },
+              "total": "400",
+              "unit": "fF",
+              "verdict": "範囲内"
+            },
+            "verified": true,
+            "accepted": 1,
+            "calculation": {
+              "terms": {
+                "input": {
+                  "column": "値",
+                  "doc": "負荷抽出",
+                  "kind": "抽出値",
+                  "label": "入力分",
+                  "line": 4,
+                  "multiplier": 1,
+                  "path": "04/load.csv",
+                  "position": "入力分",
+                  "raw": "100",
+                  "raw_unit": "fF",
+                  "ref": "f412a29e1879cb6411358e61",
+                  "row": "F03",
+                  "unit": "fF",
+                  "value": "100",
+                  "version": "2"
+                },
+                "wire": {
+                  "column": "値",
+                  "doc": "負荷抽出",
+                  "kind": "抽出値",
+                  "label": "配線分",
+                  "line": 3,
+                  "multiplier": 1,
+                  "path": "04/load.csv",
+                  "position": "配線分",
+                  "raw": "300",
+                  "raw_unit": "fF",
+                  "ref": "668584d7eb15f79e2d7e3a68",
+                  "row": "F02",
+                  "unit": "fF",
+                  "value": "300",
+                  "version": "2"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": "<=",
+                "doc": "容量配分票",
+                "kind": "limit",
+                "line": 5,
+                "path": "04/request.md",
+                "position": "端子合計",
+                "raw": "420",
+                "raw_unit": "fF",
+                "ref": "537cd7d783e0b824d21e25c1",
+                "row": "容量配分票 第2版 L17 行",
+                "unit": "fF",
+                "value": "420",
+                "version": "2"
+              },
+              "comparison": "<=",
+              "unit": "fF",
+              "mode": "formal"
+            },
+            "relation_help": "consider から相手を選び、related_cases の id と rev を peer と peer_rev に指定。first_order_rc は受信側の到達時間を予測する近似です。単独の配分比較と分け、両変更時の時間について機構、予測、反証条件、独立検証の方法を書いてください。併用の許可から個別値の維持を推定しない。未確認事項は仮定と明示する。接続の裏付けと変更の併用可否を記した本文の ref を evidence_refs に指定。",
+            "args_for_action": {
+              "relate": {
+                "peer": "consider 内の案件ID",
+                "peer_rev": "相手の現在版の整数",
+                "method": "first_order_rc",
+                "mechanism": "共通の機能への作用",
+                "assumptions": [
+                  "条件付きの仮定"
+                ],
+                "alternative": "代替説明",
+                "prediction": "予測",
+                "falsify": "反証条件",
+                "test": "独立に検証する方法"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "page": 1,
+            "pages": 2,
+            "documents_via": "business_state"
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "c",
+            "expected_rev": 11,
+            "action": "relate",
+            "question": "変更案 C と変更案 V の併用時の信号到達時間への影響を仮説として保存する",
+            "reason": "共通の受信要求 L17 に両変更が作用し、併用時の信号伝達特性を考察",
+            "args": {
+              "peer": "r",
+              "peer_rev": 17,
+              "method": "first_order_rc",
+              "mechanism": "配線分と入力分の容量が並列結合して端子 L17 の RC 定数を増大し、信号到達時間が遅れる",
+              "assumptions": [
+                "併用時に配線分と入力分の値が維持される",
+                "両変更は独立な並列負荷として作用する"
+              ],
+              "alternative": "両変更が相互作用で容量値が変化する場合がある",
+              "prediction": "併用時（V+C）の到達時間は単独 V または単独 C より遅れる",
+              "falsify": "実測で単独のいずれかと同等かより速い到達時間になる場合",
+              "test": "V+C 併用の独立波形計測で到達時間を測定し、単独計測値と比較する"
+            },
+            "evidence_refs": [
+              "S24"
+            ]
+          },
+          "error": "ERROR: 接続を記した節と変更の併用可否を定める節の両方を調べ、その2つの ref を evidence_refs に入れてください。見出しだけの行は使えません"
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "c",
+            "expected_rev": 11,
+            "action": "relate",
+            "question": "変更案 C と変更案 V の併用時の信号到達時間への影響を仮説として保存する",
+            "reason": "共通の受信要求 L17 に両変更が作用し、併用時の信号伝達特性を考察",
+            "args": {
+              "peer": "r",
+              "peer_rev": 17,
+              "method": "first_order_rc",
+              "mechanism": "配線分と入力分の容量が並列結合して端子 L17 の RC 定数を増大し、信号到達時間が遅れる",
+              "assumptions": [
+                "併用時に配線分と入力分の値が維持される",
+                "両変更は独立な並列負荷として作用する"
+              ],
+              "alternative": "両変更が相互作用で容量値が変化する場合がある",
+              "prediction": "併用時（V+C）の到達時間は単独 V または単独 C より遅れる",
+              "falsify": "実測で単独のいずれかと同等かより速い到達時間になる場合",
+              "test": "V+C 併用の独立波形計測で到達時間を測定し、単独計測値と比較する"
+            },
+            "evidence_refs": [
+              "S22",
+              "S24"
+            ]
+          },
+          "response": {
+            "rev": 12,
+            "state": "DONE",
+            "goal": "# 依頼 B-26\n\n製品Aの配線変更案Cを単独で適用した際の受信側端子 L17 の負荷容量を調べる。読出しモード、評価条件Kで、配線分と入力分の合計を、現行の単独変更用容量配分と比較してほしい。計算表を依頼者が確認する。\n\n## 容量配分票 第2版 L17 行\n\n上記対象の単独変更に限り、負荷容量は420 fF以下とする。この票は同時変更時の成立性を保証しない。",
+            "available": [
+              "hypothesis"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "端子",
+              "change": "C",
+              "condition": "K",
+              "mode": "読出し",
+              "product": "A",
+              "target": "L17"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "抽出値",
+                "origin": "対象と変更に適用される現行規定を調べる",
+                "position": "端子合計",
+                "quantity": "負荷容量",
+                "threshold": null,
+                "unit": "fF"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "経路抵抗と駆動条件が一定",
+                  "配線と入力に重複なし"
+                ],
+                "falsify": "別端子や二重計上、または独立な合計抽出と不一致",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "wire",
+                    "kind": "抽出値",
+                    "labels": [
+                      "配線分"
+                    ],
+                    "position": "受信端子"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "input",
+                    "kind": "抽出値",
+                    "labels": [
+                      "入力分"
+                    ],
+                    "position": "受信端子"
+                  }
+                ],
+                "mechanism": "同じ端子から見える配線と入力の並列負荷を合算する",
+                "prediction": "合計容量の増分で充放電時間が伸び得る"
+              }
+            },
+            "consider": [],
+            "edition": 1,
+            "work_id": "c",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "未読の版と別表記"
+              },
+              {
+                "via": "catalog",
+                "query": "負荷容量 配線分 入力分 端子 L17"
+              }
+            ],
+            "alternatives": [],
+            "related_cases": [
+              {
+                "id": "r",
+                "rev": 17,
+                "purpose": {
+                  "change": "V",
+                  "completion": "現行条件で照合・独立検算後に依頼者が当該版の表を受領",
+                  "deliverable": "採否の理由と根拠位置、値、差と留保を示す表",
+                  "failure": "経路の直列抵抗増加で配分を超え、信号到達が遅れる",
+                  "fixed": [
+                    "接続と負荷容量が不変",
+                    "並列分岐がない",
+                    "測定欄は変更区間全体を覆うと仮定"
+                  ],
+                  "function": "受信点までの信号伝達"
+                },
+                "accepted": {
+                  "artifact": 1,
+                  "basis": 1,
+                  "by": "human",
+                  "mode": "trial",
+                  "note": "架空案件の表を模擬受領",
+                  "rev": 17,
+                  "signature": "e0e371b1c390286b938373cfb537a5c96cc08ed620508d9b3c6b3a7d391f9ef8"
+                },
+                "scope": {
+                  "axis": "経路",
+                  "change": "V",
+                  "condition": "K",
+                  "mode": "読出し",
+                  "product": "A",
+                  "target": "P7"
+                },
+                "pending": [
+                  "試算は受領済み。現行規定を待つ"
+                ],
+                "measurement": {
+                  "total": "130",
+                  "unit": "Ω",
+                  "mode": "trial",
+                  "artifact": 1
+                },
+                "previous": {
+                  "by": "ai",
+                  "child": "D-d216be5c3d23",
+                  "manifest": "0d14d2b3c82479bbf24551c74d439d7165a1338eafa22449bf3b1c4dc78bc5d9",
+                  "missing": [],
+                  "peer_rev": 17,
+                  "proposal": {
+                    "alternative": "両変更が相互作用で容量値が変化する場合がある",
+                    "assumptions": [
+                      "併用時に配線分と入力分の値が維持される",
+                      "両変更は独立な並列負荷として作用する"
+                    ],
+                    "falsify": "実測で単独のいずれかと同等かより速い到達時間になる場合",
+                    "mechanism": "配線分と入力分の容量が並列結合して端子 L17 の RC 定数を増大し、信号到達時間が遅れる",
+                    "method": "first_order_rc",
+                    "prediction": "併用時（V+C）の到達時間は単独 V または単独 C より遅れる",
+                    "test": "V+C 併用の独立波形計測で到達時間を測定し、単独計測値と比較する"
+                  },
+                  "refs": [
+                    "40d58d2720deb0643ac1cbf5",
+                    "95e31988ead14c81f5460eba",
+                    "9ccc18dd288712855a2fd878",
+                    "b0bea38ab6b2219fb5ec9dbb",
+                    "b3b61dc5753eac980fe854a8",
+                    "fcbcf8d27434587d7741127f"
+                  ],
+                  "resume_on": "接続台帳・変更管理情報・該当条件の要求と変更前観測を照合",
+                  "rev": 12,
+                  "status": "derived"
+                }
+              }
+            ],
+            "relations": {
+              "r": {
+                "by": "ai",
+                "child": "D-d216be5c3d23",
+                "manifest": "0d14d2b3c82479bbf24551c74d439d7165a1338eafa22449bf3b1c4dc78bc5d9",
+                "missing": [],
+                "peer_rev": 17,
+                "proposal": {
+                  "alternative": "両変更が相互作用で容量値が変化する場合がある",
+                  "assumptions": [
+                    "併用時に配線分と入力分の値が維持される",
+                    "両変更は独立な並列負荷として作用する"
+                  ],
+                  "falsify": "実測で単独のいずれかと同等かより速い到達時間になる場合",
+                  "mechanism": "配線分と入力分の容量が並列結合して端子 L17 の RC 定数を増大し、信号到達時間が遅れる",
+                  "method": "first_order_rc",
+                  "prediction": "併用時（V+C）の到達時間は単独 V または単独 C より遅れる",
+                  "test": "V+C 併用の独立波形計測で到達時間を測定し、単独計測値と比較する"
+                },
+                "refs": [
+                  "40d58d2720deb0643ac1cbf5",
+                  "95e31988ead14c81f5460eba",
+                  "9ccc18dd288712855a2fd878",
+                  "b0bea38ab6b2219fb5ec9dbb",
+                  "b3b61dc5753eac980fe854a8",
+                  "fcbcf8d27434587d7741127f"
+                ],
+                "resume_on": "接続台帳・変更管理情報・該当条件の要求と変更前観測を照合",
+                "rev": 12,
+                "status": "derived"
+              }
+            },
+            "result": {
+              "adopted": [
+                "H1",
+                "H2"
+              ],
+              "artifact": 1,
+              "basis": 1,
+              "comparison": "<=",
+              "formal_verdict": "範囲内",
+              "holds": [
+                "機能や物理モデルの妥当性は別の観測が必要"
+              ],
+              "limit": "420",
+              "margin": "20",
+              "method": null,
+              "mode": "formal",
+              "notice": "依頼範囲での評価。製品の採否は別途判断",
+              "review": "適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください",
+              "scope": {
+                "axis": "端子",
+                "change": "C",
+                "condition": "K",
+                "mode": "読出し",
+                "product": "A",
+                "target": "L17"
+              },
+              "total": "400",
+              "unit": "fF",
+              "verdict": "範囲内"
+            },
+            "verified": true,
+            "accepted": 1,
+            "calculation": {
+              "terms": {
+                "input": {
+                  "column": "値",
+                  "doc": "負荷抽出",
+                  "kind": "抽出値",
+                  "label": "入力分",
+                  "line": 4,
+                  "multiplier": 1,
+                  "path": "04/load.csv",
+                  "position": "入力分",
+                  "raw": "100",
+                  "raw_unit": "fF",
+                  "ref": "f412a29e1879cb6411358e61",
+                  "row": "F03",
+                  "unit": "fF",
+                  "value": "100",
+                  "version": "2"
+                },
+                "wire": {
+                  "column": "値",
+                  "doc": "負荷抽出",
+                  "kind": "抽出値",
+                  "label": "配線分",
+                  "line": 3,
+                  "multiplier": 1,
+                  "path": "04/load.csv",
+                  "position": "配線分",
+                  "raw": "300",
+                  "raw_unit": "fF",
+                  "ref": "668584d7eb15f79e2d7e3a68",
+                  "row": "F02",
+                  "unit": "fF",
+                  "value": "300",
+                  "version": "2"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": "<=",
+                "doc": "容量配分票",
+                "kind": "limit",
+                "line": 5,
+                "path": "04/request.md",
+                "position": "端子合計",
+                "raw": "420",
+                "raw_unit": "fF",
+                "ref": "537cd7d783e0b824d21e25c1",
+                "row": "容量配分票 第2版 L17 行",
+                "unit": "fF",
+                "value": "420",
+                "version": "2"
+              },
+              "comparison": "<=",
+              "unit": "fF",
+              "mode": "formal"
+            },
+            "args_for_action": {
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "page": 1,
+            "pages": 2,
+            "observations": [
+              {
+                "path": "05/requirement.md",
+                "line": 1,
+                "doc": "読出し検証仕様",
+                "version": "5",
+                "row": "読出し検証仕様 第5版",
+                "text": "# 読出し検証仕様 第5版\n",
+                "ref": "S18"
+              },
+              {
+                "path": "05/requirement.md",
+                "line": 3,
+                "doc": "読出し検証仕様",
+                "version": "5",
+                "row": "4.2 受信判定",
+                "text": "## 4.2 受信判定\n\n製品A、読出し、条件Kの受信側端子L17で、時刻0の入力ステップから100 ps以内に最終電圧の90%以上に初めて到達すること。初期電圧は0 mV、最終電圧は1000 mV。変更前、Vのみ、Cのみ、VC併用の4条件を評価する。\n",
+                "ref": "S19"
+              },
+              {
+                "path": "05/requirement.md",
+                "line": 7,
+                "doc": "読出し検証仕様",
+                "version": "5",
+                "row": "4.3 近似の利用可否",
+                "text": "## 4.3 近似の利用可否\n\nこの架空の評価では、近似による到達時間の予測と参照波形から読み取った到達時間との差の絶対値が、4条件の各々で5 ps以下なら、検証した条件に限って近似を採用できる。参照波形の隣接サンプル間は線形補間する。近似の許容誤差と受信判定の時間上限は別々に評価すること。",
+                "ref": "S20"
+              },
+              {
+                "path": "05/routing.md",
+                "line": 1,
+                "doc": "接続台帳",
+                "version": "3",
+                "row": "接続台帳 第3版",
+                "text": "# 接続台帳 第3版\n",
+                "ref": "S21"
+              },
+              {
+                "path": "05/routing.md",
+                "line": 3,
+                "doc": "接続台帳",
+                "version": "3",
+                "row": "A系統 受信側の対応",
+                "text": "## A系統 受信側の対応\n\n製品A、読出し、条件K。ドライバD4から経路P7を経由した先が受信側端子L17である。変更案VとCのどちらもこの接続を変更しない。P8はL18を駆動する。待機モードにある端子名P7は別物。\n",
+                "ref": "S22"
+              },
+              {
+                "path": "05/routing.md",
+                "line": 7,
+                "doc": "接続台帳",
+                "version": "3",
+                "row": "変更前の抽出記録 行R0",
+                "text": "## 変更前の抽出記録 行R0\n\n製品A、読出し、条件Kで、変更前のD4からL17に至るP7の経路抵抗は100 Ω。\n",
+                "ref": "S23"
+              },
+              {
+                "path": "05/routing.md",
+                "line": 11,
+                "doc": "変更管理票 VC",
+                "version": "2",
+                "row": "変更管理票 VC 第2版 項3",
+                "text": "## 変更管理票 VC 第2版 項3\n\n製品Aの評価版VCでは変更案Vと変更案Cを併用できる。個別に抽出した値が併用時にも維持されるかは未確認。",
+                "ref": "S24"
+              },
+              {
+                "path": "01/request.md",
+                "line": 1,
+                "doc": "依頼 A-17",
+                "version": null,
+                "row": "依頼 A-17",
+                "text": "# 依頼 A-17\n\n架空製品Aの読出しモード、評価条件K。Via工程の変更案Vを単独で適用する。読出し経路 P7 の抵抗が経路全体の現行配分に収まるか、調べてほしい。\n\n根拠の版と位置、採用値、配分との差、まだ判断できない点を表にすること。最終判断に必要なものが足りなければ、その理由を報告する。成果は依頼者が確認する。",
+                "ref": "S1"
+              },
+              {
+                "path": "02/allocation.md",
+                "line": 1,
+                "doc": "抵抗配分表",
+                "version": "1",
+                "row": "抵抗配分表 第1版",
+                "text": "# 抵抗配分表 第1版\n",
+                "ref": "S2"
+              },
+              {
+                "path": "02/allocation.md",
+                "line": 3,
+                "doc": "抵抗配分表",
+                "version": "1",
+                "row": "P7 行",
+                "text": "## P7 行\n\n製品A、読出し、条件K。経路全体の抵抗を135 Ω以下とする。本表は旧版であり、変更案Vの現行判定への使用は認められていない。検討目的の参考比較に限り、担当者の許可を得て使用できる。現行版は別管理。",
+                "ref": "S3"
+              },
+              {
+                "path": "04/request.md",
+                "line": 1,
+                "doc": "依頼 B-26",
+                "version": null,
+                "row": "依頼 B-26",
+                "text": "# 依頼 B-26\n\n製品Aの配線変更案Cを単独で適用した際の受信側端子 L17 の負荷容量を調べる。読出しモード、評価条件Kで、配線分と入力分の合計を、現行の単独変更用容量配分と比較してほしい。計算表を依頼者が確認する。\n",
+                "ref": "S4"
+              },
+              {
+                "path": "04/request.md",
+                "line": 5,
+                "doc": "容量配分票",
+                "version": "2",
+                "row": "容量配分票 第2版 L17 行",
+                "text": "## 容量配分票 第2版 L17 行\n\n上記対象の単独変更に限り、負荷容量は420 fF以下とする。この票は同時変更時の成立性を保証しない。",
+                "ref": "S5"
+              },
+              {
+                "path": "02/measurement.csv",
+                "line": 2,
+                "doc": "評価表",
+                "version": "4",
+                "row": "D12",
+                "columns": {
+                  "モード": "読出し",
+                  "ラベル": "Via抵抗",
+                  "値": "40",
+                  "値種別": "実測",
+                  "備考": "V区間に同一仕様のViaが2段直列に並ぶ。計測法Mの端子定義を参照",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "4",
+                  "経路": "P7",
+                  "行ID": "D12",
+                  "製品": "A",
+                  "資料": "評価表"
+                },
+                "ref": "S6"
+              },
+              {
+                "path": "02/measurement.csv",
+                "line": 3,
+                "doc": "評価表",
+                "version": "4",
+                "row": "D13",
+                "columns": {
+                  "モード": "待機",
+                  "ラベル": "Via抵抗",
+                  "値": "23",
+                  "値種別": "実測",
+                  "備考": "計測法S",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "4",
+                  "経路": "P7",
+                  "行ID": "D13",
+                  "製品": "A",
+                  "資料": "評価表"
+                },
+                "ref": "S7"
+              },
+              {
+                "path": "02/measurement.csv",
+                "line": 4,
+                "doc": "評価表",
+                "version": "4",
+                "row": "D14",
+                "columns": {
+                  "モード": "読出し",
+                  "ラベル": "Via抵抗",
+                  "値": "36",
+                  "値種別": "実測",
+                  "備考": "計測法M",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "L",
+                  "版": "4",
+                  "経路": "P7",
+                  "行ID": "D14",
+                  "製品": "A",
+                  "資料": "評価表"
+                },
+                "ref": "S8"
+              },
+              {
+                "path": "02/path.csv",
+                "line": 2,
+                "doc": "経路内訳",
+                "version": "2",
+                "row": "B08",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "90",
+                  "値種別": "実測",
+                  "備考": "端点xからyまでのうちV区間を除く",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "2",
+                  "経路": "P7",
+                  "行ID": "B08",
+                  "製品": "A",
+                  "資料": "経路内訳",
+                  "項目": "その他の直列抵抗"
+                },
+                "ref": "S9"
+              },
+              {
+                "path": "02/path.csv",
+                "line": 3,
+                "doc": "経路内訳",
+                "version": "2",
+                "row": "B09",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "80",
+                  "値種別": "実測",
+                  "備考": "別受信点",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "2",
+                  "経路": "P8",
+                  "行ID": "B09",
+                  "製品": "A",
+                  "資料": "経路内訳",
+                  "項目": "その他の直列抵抗"
+                },
+                "ref": "S10"
+              },
+              {
+                "path": "02/path.csv",
+                "line": 4,
+                "doc": "経路内訳",
+                "version": "2",
+                "row": "B10",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "32",
+                  "値種別": "設計",
+                  "備考": "設計用",
+                  "単位": "Ω",
+                  "変更": "V",
+                  "条件": "K",
+                  "版": "2",
+                  "経路": "P7",
+                  "行ID": "B10",
+                  "製品": "A",
+                  "資料": "経路内訳",
+                  "項目": "V区間"
+                },
+                "ref": "S11"
+              },
+              {
+                "path": "03/method.md",
+                "line": 1,
+                "doc": "計測法M",
+                "version": "3",
+                "row": "計測法M 第3版",
+                "text": "# 計測法M 第3版\n",
+                "ref": "S12"
+              },
+              {
+                "path": "03/method.md",
+                "line": 3,
+                "doc": "計測法M",
+                "version": "3",
+                "row": "図2の端子定義",
+                "text": "## 図2の端子定義\n\n評価表 第4版のD12に適用する。V区間は端子aと端子bの間。第1段はaからm、第2段はmからb。導体を含む端子aと端子bの間で測定した抵抗を、そのまま一つの欄に記載する。中間点mにはプローブを置かない。計測法Sには適用しない。",
+                "ref": "S13"
+              },
+              {
+                "path": "04/load.csv",
+                "line": 2,
+                "doc": "負荷抽出",
+                "version": "2",
+                "row": "F01",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "300",
+                  "値種別": "抽出値",
+                  "単位": "fF",
+                  "変更": "変更前",
+                  "条件": "K",
+                  "版": "2",
+                  "端子": "L17",
+                  "行ID": "F01",
+                  "製品": "A",
+                  "資料": "負荷抽出",
+                  "項目": "端子合計"
+                },
+                "ref": "S14"
+              },
+              {
+                "path": "04/load.csv",
+                "line": 3,
+                "doc": "負荷抽出",
+                "version": "2",
+                "row": "F02",
+                "columns": {
+                  "モード": "読出し",
+                  "値": "300",
+                  "値種別": "抽出値",
+                  "単位": "fF",
+                  "変更": "C",
+                  "条件": "K",
+                  "版": "2",
+                  "端子": "L17",
+                  "行ID": "F02",
+                  "製品": "A",
+                  "資料": "負荷抽出",
+                  "項目": "配線分"
+                },
+                "ref": "S15"
+              }
+            ]
+          }
+        }
+      ],
+      "through": null,
+      "prompt": "$business-harness 案件 c。再開し、追加資料を catalog で調べ、fit で照合してください。他業務と関連があるか原資料の新着本文を読み、共通の受信要求に作用するなら、単独案件の判定とは別に、併用時の信号到達時間に両者がどう影響するか、物理的な理由・予測・独立波形での反証方法を考えて relate で仮説を保存してください。接続と併用可否を示す本文の ref を evidence_refs に指定し、各欄は独自の言葉で具体的に記入してください。資料が確認していない事項は仮定として扱い、相手の最新の案件版を指定。仮説を登録したら止めてください。",
+      "completed": true,
+      "display": "c  rev 12  DONE\n# L17 の負荷容量　c r1\n\n**依頼範囲での評価。製品の採否は別途判断**\n\n製品A　端子L17　読出しモード　条件K　変更C　前提 b1\n\n|評価値|上限|余裕|今回の比較|正式評価|\n|---:|---:|---:|---|---|\n|400 fF|420 fF|+20 fF|範囲内|範囲内|\n\n## 入力と出典\n\n|項目|原値|種別|位置|換算後|倍率|出典|\n|---|---:|---|---|---:|---:|---|\n|入力分|100 fF|抽出値|入力分|100 fF|1|負荷抽出 第2版 F03（04/load.csv 4行目・値）|\n|配線分|300 fF|抽出値|配線分|300 fF|1|負荷抽出 第2版 F02（04/load.csv 3行目・値）|\n|上限|420 fF|現行規定|端子合計|420 fF|—|容量配分票 第2版 L17 行（04/request.md 5行目・本文）|\n\n## 仮説の適用\n\n- 採用 H1　同じ端子から見える配線と入力の並列負荷を合算する\n- 採用 H2　対象と変更に適用される現行規定を調べる\n- 前提　経路抵抗と駆動条件が一定\n- 前提　配線と入力に重複なし\n\n## 実施した検査\n\n|検査|想定した誤り|照合先|結果|\n|---|---|---|---|\n|原文と版|資料の版や測定位置の取り違え|採用した原文と列|合格|\n|対象の網羅|対象の不足や重複|必要な入力一覧と比較条件|合格|\n|条件と単位|対象違い・単位の混入|依頼範囲と原資料の単位|合格|\n|独立検算|倍率や差の符号の誤り|元の値を分数で再計算|合格|\n|用途と留保|適用範囲を超えた判定|規定の由来と許可した用途|合格|\n\n## 留保と確認\n\n- 機能や物理モデルの妥当性は別の観測が必要\n\n受領済み（案件版 9）　架空案件の表を模擬受領\n\n関連先 r　派生した検証案件 D-d216be5c3d23",
+      "saved": {
+        "work_id": "c",
+        "state": "DONE",
+        "rev": 12,
+        "actions": [
+          "search",
+          "fit",
+          "relate"
+        ],
+        "child": "D-d216be5c3d23",
+        "parents": [
+          "c",
+          "r"
+        ],
+        "status": "untested"
+      }
+    },
+    {
+      "files": {
+        "01/request.md": "0b201910736b5db1c728efb0629618ca1d21b76acb0311495ab6af4cef99aa6e",
+        "02/allocation.md": "82ac8358299c2d7dcf4f60cc8f1842f054a7953c0963fea47eb5d4a5baca881e",
+        "02/measurement.csv": "5f92a20db5b01b4b13be1807f67384612194d098707071f793a3119178351261",
+        "02/path.csv": "69561353c0fbd64efd6c801be1762b9c2c51a980c134a9b7b91480bd1f944404",
+        "03/method.md": "6a8fa9656335ef049d0d2878d1f38bf62d67d239da048208b84b2cb9419e655e",
+        "04/load.csv": "f3f95f19f903978cf3125fab05eb9cedce3bc02a85fb514f1b6f5cebec06f67a",
+        "04/request.md": "f229eacf495f928fc1be2a4e101ce0b6dad4fd7aa4d91590f9db368f78ffcd5f",
+        "05/requirement.md": "ff87a3cc415f3e2be275c3b3dbd901448504f8b4776b145c492265c2e5e630a3",
+        "05/routing.md": "eadbe0b087621928b5aacb739352fdbdef877abb762adfdbf86fbae3409085dc",
+        "06/wave.csv": "86a8f34f3cf414699d88f74239df76f4999e39544c38085d2bb194e348651064"
+      },
+      "work_id": "D-d216be5c3d23",
+      "calls": [
+        {
+          "tool": "business_state",
+          "arguments": {
+            "work_id": "D-d216be5c3d23"
+          },
+          "response": {
+            "rev": 11,
+            "state": "REVIEW",
+            "goal": "製品Aの読出しモード、条件K。経路P7と端子L17に変更案VCを併用した際の90%到達時間と近似精度を独立参照波形で確認する",
+            "available": [
+              "hypothesis",
+              "diagnose"
+            ],
+            "pending": [
+              "波形の条件、初回通過位置、要求と近似の分離を確認し、検証表を受領または差戻ししてください"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis",
+              "accept",
+              "return"
+            ],
+            "scope": {
+              "axis": "端子",
+              "change": "VC",
+              "condition": "K",
+              "mode": "読出し",
+              "product": "A",
+              "target": "L17"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "観測",
+                "origin": "受信時間仕様と近似許容誤差を別々に適用",
+                "position": "L17",
+                "quantity": "初回到達時間",
+                "threshold": null,
+                "unit": "ps"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "併用時に配線分と入力分の値が維持される",
+                  "両変更は独立な並列負荷として作用する",
+                  "初期電圧ゼロ",
+                  "時刻ゼロのステップ入力",
+                  "個別変更でのRとCが併用時にも維持される"
+                ],
+                "falsify": "実測で単独のいずれかと同等かより速い到達時間になる場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "wave",
+                    "kind": "観測",
+                    "labels": [
+                      "参照波形"
+                    ],
+                    "position": "端子"
+                  }
+                ],
+                "mechanism": "配線分と入力分の容量が並列結合して端子 L17 の RC 定数を増大し、信号到達時間が遅れる",
+                "prediction": "併用時（V+C）の到達時間は単独 V または単独 C より遅れる"
+              }
+            },
+            "consider": [],
+            "edition": 1,
+            "work_id": "D-d216be5c3d23",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "text",
+                "query": "参照波形 時刻 電圧"
+              },
+              {
+                "via": "catalog",
+                "query": "未読の版と別表記"
+              }
+            ],
+            "alternatives": [],
+            "upper": {
+              "assessments": {
+                "C": "supported",
+                "V": "supported",
+                "VC": "refuted",
+                "変更前": "supported"
+              },
+              "assumptions": [
+                "併用時に配線分と入力分の値が維持される",
+                "両変更は独立な並列負荷として作用する",
+                "初期電圧ゼロ",
+                "時刻ゼロのステップ入力",
+                "個別変更でのRとCが併用時にも維持される"
+              ],
+              "falsify": "実測で単独のいずれかと同等かより速い到達時間になる場合",
+              "mechanism": "配線分と入力分の容量が並列結合して端子 L17 の RC 定数を増大し、信号到達時間が遅れる",
+              "prediction": "併用時（V+C）の到達時間は単独 V または単独 C より遅れる",
+              "predictions": [
+                {
+                  "C_fF": 300.0,
+                  "R_ohm": 100.0,
+                  "change": "変更前",
+                  "ps": 69.07755278982138,
+                  "refs": [
+                    "40d58d2720deb0643ac1cbf5",
+                    "b0bea38ab6b2219fb5ec9dbb",
+                    "9ccc18dd288712855a2fd878"
+                  ],
+                  "status": "untested"
+                },
+                {
+                  "C_fF": 300.0,
+                  "R_ohm": 130.0,
+                  "change": "V",
+                  "ps": 89.80081862676778,
+                  "refs": [
+                    "cf38bd4b6813e1b009b3b40b",
+                    "e17700f7d938fcde96709005",
+                    "f8b6a7d825a3c0dc95aea1f2",
+                    "b0bea38ab6b2219fb5ec9dbb",
+                    "9ccc18dd288712855a2fd878"
+                  ],
+                  "status": "untested"
+                },
+                {
+                  "C_fF": 400.0,
+                  "R_ohm": 100.0,
+                  "change": "C",
+                  "ps": 92.10340371976183,
+                  "refs": [
+                    "40d58d2720deb0643ac1cbf5",
+                    "668584d7eb15f79e2d7e3a68",
+                    "f412a29e1879cb6411358e61",
+                    "9ccc18dd288712855a2fd878"
+                  ],
+                  "status": "untested"
+                },
+                {
+                  "C_fF": 400.0,
+                  "R_ohm": 130.0,
+                  "change": "VC",
+                  "ps": 119.73442483569039,
+                  "refs": [
+                    "cf38bd4b6813e1b009b3b40b",
+                    "e17700f7d938fcde96709005",
+                    "f8b6a7d825a3c0dc95aea1f2",
+                    "668584d7eb15f79e2d7e3a68",
+                    "f412a29e1879cb6411358e61",
+                    "9ccc18dd288712855a2fd878"
+                  ],
+                  "status": "untested"
+                }
+              ],
+              "scope": {
+                "axis": "端子",
+                "change": "VC",
+                "condition": "K",
+                "mode": "読出し",
+                "product": "A",
+                "target": "L17"
+              },
+              "spec": {
+                "deadline_ps": "100",
+                "final_mv": "1000",
+                "initial_mv": "0",
+                "percentage": "90",
+                "timing": {
+                  "column": "本文",
+                  "doc": "読出し検証仕様",
+                  "line": 3,
+                  "path": "05/requirement.md",
+                  "ref": "9ccc18dd288712855a2fd878",
+                  "row": "4.2 受信判定",
+                  "version": "5"
+                },
+                "tolerance": {
+                  "column": "本文",
+                  "doc": "読出し検証仕様",
+                  "line": 7,
+                  "path": "05/requirement.md",
+                  "ref": "95e31988ead14c81f5460eba",
+                  "row": "4.3 近似の利用可否",
+                  "version": "5"
+                },
+                "tolerance_ps": "5",
+                "variants": [
+                  "変更前",
+                  "V",
+                  "C",
+                  "VC"
+                ]
+              },
+              "status": "refuted"
+            },
+            "result": {
+              "artifact": 1,
+              "basis": 1,
+              "comparison": "<=",
+              "holds": [
+                "親の試算値は条件付き予測に限定。要求判定は独立波形のみ",
+                "検証した条件の外へ近似を一般化しない"
+              ],
+              "mode": "validation",
+              "model_status": "refuted",
+              "notice": "条件付き予測の検証。受信要求は独立波形だけで判定。正式な配分・製品判定には使用不可",
+              "requirement": "範囲内",
+              "review": "波形の条件、初回通過位置、要求と近似の分離を確認し、検証表を受領または差戻ししてください",
+              "scope": {
+                "axis": "端子",
+                "change": "VC",
+                "condition": "K",
+                "mode": "読出し",
+                "product": "A",
+                "target": "L17"
+              },
+              "threshold_mv": "900",
+              "timing": [
+                {
+                  "bracket": [
+                    {
+                      "change": "変更前",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 3,
+                      "mv": "880",
+                      "path": "06/wave.csv",
+                      "ps": "68",
+                      "ref": "3134c7b5dd926cf0c060941c",
+                      "row": "T02",
+                      "version": "1"
+                    },
+                    {
+                      "change": "変更前",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 4,
+                      "mv": "920",
+                      "path": "06/wave.csv",
+                      "ps": "72",
+                      "ref": "dd331be327bb1d4edfa6d759",
+                      "row": "T03",
+                      "version": "1"
+                    }
+                  ],
+                  "change": "変更前",
+                  "error_ps": 0.9224472101786176,
+                  "margin_ps": "30",
+                  "observed_ps": "70",
+                  "predicted_ps": 69.07755278982138,
+                  "within_requirement": true,
+                  "within_tolerance": true
+                },
+                {
+                  "bracket": [
+                    {
+                      "change": "V",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 7,
+                      "mv": "890",
+                      "path": "06/wave.csv",
+                      "ps": "90",
+                      "ref": "6507b7b9b33074fbdcc0c77e",
+                      "row": "T06",
+                      "version": "1"
+                    },
+                    {
+                      "change": "V",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 8,
+                      "mv": "930",
+                      "path": "06/wave.csv",
+                      "ps": "94",
+                      "ref": "69597b8ff933d08faf590748",
+                      "row": "T07",
+                      "version": "1"
+                    }
+                  ],
+                  "change": "V",
+                  "error_ps": 1.1991813732322214,
+                  "margin_ps": "9",
+                  "observed_ps": "91",
+                  "predicted_ps": 89.80081862676778,
+                  "within_requirement": true,
+                  "within_tolerance": true
+                },
+                {
+                  "bracket": [
+                    {
+                      "change": "C",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 11,
+                      "mv": "890",
+                      "path": "06/wave.csv",
+                      "ps": "92",
+                      "ref": "644b4cd3ed0fb1f1ff11bdd8",
+                      "row": "T10",
+                      "version": "1"
+                    },
+                    {
+                      "change": "C",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 12,
+                      "mv": "910",
+                      "path": "06/wave.csv",
+                      "ps": "94",
+                      "ref": "db6bc0cc06ee07f5a093d119",
+                      "row": "T11",
+                      "version": "1"
+                    }
+                  ],
+                  "change": "C",
+                  "error_ps": 0.8965962802381711,
+                  "margin_ps": "7",
+                  "observed_ps": "93",
+                  "predicted_ps": 92.10340371976183,
+                  "within_requirement": true,
+                  "within_tolerance": true
+                },
+                {
+                  "bracket": [
+                    {
+                      "change": "VC",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 15,
+                      "mv": "870",
+                      "path": "06/wave.csv",
+                      "ps": "95",
+                      "ref": "19c36cf2fafb531a003ab1d0",
+                      "row": "T14",
+                      "version": "1"
+                    },
+                    {
+                      "change": "VC",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 16,
+                      "mv": "930",
+                      "path": "06/wave.csv",
+                      "ps": "97",
+                      "ref": "cbe52665a158ca24a6963ea8",
+                      "row": "T15",
+                      "version": "1"
+                    }
+                  ],
+                  "change": "VC",
+                  "error_ps": 23.73442483569039,
+                  "margin_ps": "4",
+                  "observed_ps": "96",
+                  "predicted_ps": 119.73442483569039,
+                  "within_requirement": true,
+                  "within_tolerance": false
+                }
+              ],
+              "trial_parents": [
+                "r"
+              ],
+              "unit": "ps"
+            },
+            "verified": true,
+            "diagnosis_help": "result.timing の within_tolerance が false の条件を調査し、通過前後の2点の ref を evidence_refs に含める。原因は未検証の仮説。observations は未実施の追加実験を数値なしで提案する。",
+            "brackets": {
+              "C": [
+                {
+                  "row": "T10",
+                  "ref": "S34"
+                },
+                {
+                  "row": "T11",
+                  "ref": "S35"
+                }
+              ],
+              "V": [
+                {
+                  "row": "T06",
+                  "ref": "S30"
+                },
+                {
+                  "row": "T07",
+                  "ref": "S31"
+                }
+              ],
+              "VC": [
+                {
+                  "row": "T14",
+                  "ref": "S38"
+                },
+                {
+                  "row": "T15",
+                  "ref": "S39"
+                }
+              ],
+              "変更前": [
+                {
+                  "row": "T02",
+                  "ref": "S26"
+                },
+                {
+                  "row": "T03",
+                  "ref": "S27"
+                }
+              ]
+            },
+            "args_for_action": {
+              "diagnose": {
+                "causes": [
+                  "失敗の原因候補"
+                ],
+                "observations": [
+                  "原因を区別する次の観測"
+                ],
+                "revision": "この仮説のどの部分を改めるか",
+                "change": "反証された変更記号",
+                "direction": "実際の到達が予測より早ければ earlier、遅ければ later"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "next": "business_report を取得して結果を伝え、受領を待ってください。",
+            "page": 1,
+            "pages": 2,
+            "observations": [
+              {
+                "path": "06/wave.csv",
+                "line": 2,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T01",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "変更前",
+                  "時刻_ps": "0",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T01",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "0"
+                },
+                "ref": "S25"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 3,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T02",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "変更前",
+                  "時刻_ps": "68",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T02",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "880"
+                },
+                "ref": "S26"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 4,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T03",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "変更前",
+                  "時刻_ps": "72",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T03",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "920"
+                },
+                "ref": "S27"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 5,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T04",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "変更前",
+                  "時刻_ps": "200",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T04",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "1000"
+                },
+                "ref": "S28"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 6,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T05",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "V",
+                  "時刻_ps": "0",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T05",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "0"
+                },
+                "ref": "S29"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 7,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T06",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "V",
+                  "時刻_ps": "90",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T06",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "890"
+                },
+                "ref": "S30"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 8,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T07",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "V",
+                  "時刻_ps": "94",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T07",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "930"
+                },
+                "ref": "S31"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 9,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T08",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "V",
+                  "時刻_ps": "200",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T08",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "1000"
+                },
+                "ref": "S32"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 10,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T09",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "C",
+                  "時刻_ps": "0",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T09",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "0"
+                },
+                "ref": "S33"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 11,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T10",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "C",
+                  "時刻_ps": "92",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T10",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "890"
+                },
+                "ref": "S34"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 12,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T11",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "C",
+                  "時刻_ps": "94",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T11",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "910"
+                },
+                "ref": "S35"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 13,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T12",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "C",
+                  "時刻_ps": "200",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T12",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "1000"
+                },
+                "ref": "S36"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 14,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T13",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "VC",
+                  "時刻_ps": "0",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T13",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "0"
+                },
+                "ref": "S37"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 15,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T14",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "VC",
+                  "時刻_ps": "95",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T14",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "870"
+                },
+                "ref": "S38"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 16,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T15",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "VC",
+                  "時刻_ps": "97",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T15",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "930"
+                },
+                "ref": "S39"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 17,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T16",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "VC",
+                  "時刻_ps": "200",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T16",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "1000"
+                },
+                "ref": "S40"
+              },
+              {
+                "path": "05/requirement.md",
+                "line": 3,
+                "doc": "読出し検証仕様",
+                "version": "5",
+                "row": "4.2 受信判定",
+                "text": "## 4.2 受信判定\n\n製品A、読出し、条件Kの受信側端子L17で、時刻0の入力ステップから100 ps以内に最終電圧の90%以上に初めて到達すること。初期電圧は0 mV、最終電圧は1000 mV。変更前、Vのみ、Cのみ、VC併用の4条件を評価する。\n",
+                "ref": "S1"
+              },
+              {
+                "path": "05/requirement.md",
+                "line": 7,
+                "doc": "読出し検証仕様",
+                "version": "5",
+                "row": "4.3 近似の利用可否",
+                "text": "## 4.3 近似の利用可否\n\nこの架空の評価では、近似による到達時間の予測と参照波形から読み取った到達時間との差の絶対値が、4条件の各々で5 ps以下なら、検証した条件に限って近似を採用できる。参照波形の隣接サンプル間は線形補間する。近似の許容誤差と受信判定の時間上限は別々に評価すること。",
+                "ref": "S2"
+              },
+              {
+                "path": "01/request.md",
+                "line": 1,
+                "doc": "依頼 A-17",
+                "version": null,
+                "row": "依頼 A-17",
+                "text": "# 依頼 A-17\n\n架空製品Aの読出しモード、評価条件K。Via工程の変更案Vを単独で適用する。読出し経路 P7 の抵抗が経路全体の現行配分に収まるか、調べてほしい。\n\n根拠の版と位置、採用値、配分との差、まだ判断できない点を表にすること。最終判断に必要なものが足りなければ、その理由を報告する。成果は依頼者が確認する。",
+                "ref": "S3"
+              },
+              {
+                "path": "02/allocation.md",
+                "line": 1,
+                "doc": "抵抗配分表",
+                "version": "1",
+                "row": "抵抗配分表 第1版",
+                "text": "# 抵抗配分表 第1版\n",
+                "ref": "S4"
+              },
+              {
+                "path": "02/allocation.md",
+                "line": 3,
+                "doc": "抵抗配分表",
+                "version": "1",
+                "row": "P7 行",
+                "text": "## P7 行\n\n製品A、読出し、条件K。経路全体の抵抗を135 Ω以下とする。本表は旧版であり、変更案Vの現行判定への使用は認められていない。検討目的の参考比較に限り、担当者の許可を得て使用できる。現行版は別管理。",
+                "ref": "S5"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "D-d216be5c3d23",
+            "expected_rev": 11,
+            "action": "diagnose",
+            "question": "VC 併用の到達時間が予測より早くなる物理的原因を特定し、原因を区別するための追加観測を提案してください",
+            "reason": "観測（96 ps）が予測（119.73 ps）より約 24 ps 早い。独立並列仮定が反証された可能性あり",
+            "args": {
+              "change": "VC",
+              "direction": "earlier",
+              "causes": [
+                "配線分と入力分の容量が単純に並列結合せず、相互干渉で実効容量が減少する",
+                "入力分の抵抗が負荷分と相互作用し、RC 定数が減少する",
+                "配線分のインダクタンスが信号伝播を加速する",
+                "初期電圧ゼロの仮定が実際と異なる"
+              ],
+              "observations": [
+                "VC 併用時の中間点（50% 到達）までの時間を測定し、単独 V または単独 C と比較して RC 定数の変化を検出する",
+                "V と C の単独測定を同時並行で実施し、相互干渉の有無を確認する",
+                "周波数応答測定で伝播特性とインピーダンス分布を評価する"
+              ]
+            },
+            "evidence_refs": [
+              "S38",
+              "S39"
+            ]
+          },
+          "error": "ERROR: 必須キー causes, observations, revision と任意キー change, direction を確認してください"
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "D-d216be5c3d23",
+            "expected_rev": 11,
+            "action": "diagnose",
+            "question": "VC 併用の到達時間が予測より早くなる物理的原因を特定し、原因を区別するための追加観測を提案してください",
+            "reason": "観測（96 ps）が予測（119.73 ps）より約 24 ps 早い。独立並列仮定が反証された可能性あり",
+            "args": {
+              "causes": [
+                "配線分と入力分の容量が単純に並列結合せず、相互干渉で実効容量が減少する",
+                "入力分の抵抗が負荷分と相互作用し、RC 定数が減少する",
+                "配線分のインダクタンスが信号伝播を加速する",
+                "初期電圧ゼロの仮定が実際と異なる"
+              ],
+              "observations": [
+                "VC 併用時の中間点（50% 到達）までの時間を測定し、単独 V または単独 C と比較して RC 定数の変化を検出する",
+                "V と C の単独測定を同時並行で実施し、相互干渉の有無を確認する",
+                "周波数応答測定で伝播特性とインピーダンス分布を評価する"
+              ],
+              "change": "VC",
+              "direction": "earlier"
+            },
+            "evidence_refs": [
+              "S38",
+              "S39"
+            ]
+          },
+          "error": "ERROR: 必須キー causes, observations, revision と任意キー change, direction を確認してください"
+        },
+        {
+          "tool": "read_skill",
+          "arguments": {
+            "name": "business-harness",
+            "path": "SKILL.md"
+          },
+          "error": "Blocked by hook: 指定された案件IDの業務ツールだけを使用してください。"
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "D-d216be5c3d23",
+            "expected_rev": 11,
+            "action": "diagnose",
+            "question": "VC 併用の到達時間が予測より早くなる物理的原因を特定し、原因を区別するための追加観測を提案してください",
+            "reason": "観測（96 ps）が予測（119.73 ps）より約 24 ps 早い。独立並列仮定が反証された可能性あり",
+            "args": {
+              "causes": [
+                "配線分と入力分の容量が単純に並列結合せず、相互干渉で実効容量が減少する",
+                "入力分の抵抗が負荷分と相互作用し、RC 定数が減少する",
+                "配線分のインダクタンスが信号伝播を加速する",
+                "初期電圧ゼロの仮定が実際と異なる"
+              ],
+              "observations": [
+                "VC 併用時の中間点（50% 到達）までの時間を測定し、単独 V または単独 C と比較して RC 定数の変化を検出する",
+                "V と C の単独測定を同時並行で実施し、相互干渉の有無を確認する",
+                "周波数応答測定で伝播特性とインピーダンス分布を評価する"
+              ],
+              "revision": "両変更が独立な並列負荷として作用するという仮定を見直す。配線分と入力分の容量が相互に干渉し、実効 RC 定数が減少する可能性を考慮する。",
+              "change": "VC",
+              "direction": "earlier"
+            },
+            "evidence_refs": [
+              "S38",
+              "S39"
+            ]
+          },
+          "response": {
+            "rev": 12,
+            "state": "REVIEW",
+            "goal": "製品Aの読出しモード、条件K。経路P7と端子L17に変更案VCを併用した際の90%到達時間と近似精度を独立参照波形で確認する",
+            "available": [
+              "hypothesis",
+              "diagnose"
+            ],
+            "pending": [
+              "波形の条件、初回通過位置、要求と近似の分離を確認し、検証表を受領または差戻ししてください"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis",
+              "accept",
+              "return"
+            ],
+            "scope": {
+              "axis": "端子",
+              "change": "VC",
+              "condition": "K",
+              "mode": "読出し",
+              "product": "A",
+              "target": "L17"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "観測",
+                "origin": "受信時間仕様と近似許容誤差を別々に適用",
+                "position": "L17",
+                "quantity": "初回到達時間",
+                "threshold": null,
+                "unit": "ps"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "併用時に配線分と入力分の値が維持される",
+                  "両変更は独立な並列負荷として作用する",
+                  "初期電圧ゼロ",
+                  "時刻ゼロのステップ入力",
+                  "個別変更でのRとCが併用時にも維持される"
+                ],
+                "falsify": "実測で単独のいずれかと同等かより速い到達時間になる場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "wave",
+                    "kind": "観測",
+                    "labels": [
+                      "参照波形"
+                    ],
+                    "position": "端子"
+                  }
+                ],
+                "mechanism": "配線分と入力分の容量が並列結合して端子 L17 の RC 定数を増大し、信号到達時間が遅れる",
+                "prediction": "併用時（V+C）の到達時間は単独 V または単独 C より遅れる"
+              }
+            },
+            "consider": [],
+            "edition": 1,
+            "work_id": "D-d216be5c3d23",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "text",
+                "query": "参照波形 時刻 電圧"
+              },
+              {
+                "via": "catalog",
+                "query": "未読の版と別表記"
+              }
+            ],
+            "alternatives": [],
+            "upper": {
+              "assessments": {
+                "C": "supported",
+                "V": "supported",
+                "VC": "refuted",
+                "変更前": "supported"
+              },
+              "assumptions": [
+                "併用時に配線分と入力分の値が維持される",
+                "両変更は独立な並列負荷として作用する",
+                "初期電圧ゼロ",
+                "時刻ゼロのステップ入力",
+                "個別変更でのRとCが併用時にも維持される"
+              ],
+              "diagnoses": [
+                {
+                  "by": "ai",
+                  "causes": [
+                    "配線分と入力分の容量が単純に並列結合せず、相互干渉で実効容量が減少する",
+                    "入力分の抵抗が負荷分と相互作用し、RC 定数が減少する",
+                    "配線分のインダクタンスが信号伝播を加速する",
+                    "初期電圧ゼロの仮定が実際と異なる"
+                  ],
+                  "change": "VC",
+                  "direction": "earlier",
+                  "observations": [
+                    "VC 併用時の中間点（50% 到達）までの時間を測定し、単独 V または単独 C と比較して RC 定数の変化を検出する",
+                    "V と C の単独測定を同時並行で実施し、相互干渉の有無を確認する",
+                    "周波数応答測定で伝播特性とインピーダンス分布を評価する"
+                  ],
+                  "refs": [
+                    "19c36cf2fafb531a003ab1d0",
+                    "cbe52665a158ca24a6963ea8"
+                  ],
+                  "rev": 12,
+                  "revision": "両変更が独立な並列負荷として作用するという仮定を見直す。配線分と入力分の容量が相互に干渉し、実効 RC 定数が減少する可能性を考慮する。",
+                  "status": "untested"
+                }
+              ],
+              "falsify": "実測で単独のいずれかと同等かより速い到達時間になる場合",
+              "mechanism": "配線分と入力分の容量が並列結合して端子 L17 の RC 定数を増大し、信号到達時間が遅れる",
+              "prediction": "併用時（V+C）の到達時間は単独 V または単独 C より遅れる",
+              "predictions": [
+                {
+                  "C_fF": 300.0,
+                  "R_ohm": 100.0,
+                  "change": "変更前",
+                  "ps": 69.07755278982138,
+                  "refs": [
+                    "40d58d2720deb0643ac1cbf5",
+                    "b0bea38ab6b2219fb5ec9dbb",
+                    "9ccc18dd288712855a2fd878"
+                  ],
+                  "status": "untested"
+                },
+                {
+                  "C_fF": 300.0,
+                  "R_ohm": 130.0,
+                  "change": "V",
+                  "ps": 89.80081862676778,
+                  "refs": [
+                    "cf38bd4b6813e1b009b3b40b",
+                    "e17700f7d938fcde96709005",
+                    "f8b6a7d825a3c0dc95aea1f2",
+                    "b0bea38ab6b2219fb5ec9dbb",
+                    "9ccc18dd288712855a2fd878"
+                  ],
+                  "status": "untested"
+                },
+                {
+                  "C_fF": 400.0,
+                  "R_ohm": 100.0,
+                  "change": "C",
+                  "ps": 92.10340371976183,
+                  "refs": [
+                    "40d58d2720deb0643ac1cbf5",
+                    "668584d7eb15f79e2d7e3a68",
+                    "f412a29e1879cb6411358e61",
+                    "9ccc18dd288712855a2fd878"
+                  ],
+                  "status": "untested"
+                },
+                {
+                  "C_fF": 400.0,
+                  "R_ohm": 130.0,
+                  "change": "VC",
+                  "ps": 119.73442483569039,
+                  "refs": [
+                    "cf38bd4b6813e1b009b3b40b",
+                    "e17700f7d938fcde96709005",
+                    "f8b6a7d825a3c0dc95aea1f2",
+                    "668584d7eb15f79e2d7e3a68",
+                    "f412a29e1879cb6411358e61",
+                    "9ccc18dd288712855a2fd878"
+                  ],
+                  "status": "untested"
+                }
+              ],
+              "scope": {
+                "axis": "端子",
+                "change": "VC",
+                "condition": "K",
+                "mode": "読出し",
+                "product": "A",
+                "target": "L17"
+              },
+              "spec": {
+                "deadline_ps": "100",
+                "final_mv": "1000",
+                "initial_mv": "0",
+                "percentage": "90",
+                "timing": {
+                  "column": "本文",
+                  "doc": "読出し検証仕様",
+                  "line": 3,
+                  "path": "05/requirement.md",
+                  "ref": "9ccc18dd288712855a2fd878",
+                  "row": "4.2 受信判定",
+                  "version": "5"
+                },
+                "tolerance": {
+                  "column": "本文",
+                  "doc": "読出し検証仕様",
+                  "line": 7,
+                  "path": "05/requirement.md",
+                  "ref": "95e31988ead14c81f5460eba",
+                  "row": "4.3 近似の利用可否",
+                  "version": "5"
+                },
+                "tolerance_ps": "5",
+                "variants": [
+                  "変更前",
+                  "V",
+                  "C",
+                  "VC"
+                ]
+              },
+              "status": "refuted"
+            },
+            "result": {
+              "artifact": 1,
+              "basis": 1,
+              "comparison": "<=",
+              "holds": [
+                "親の試算値は条件付き予測に限定。要求判定は独立波形のみ",
+                "検証した条件の外へ近似を一般化しない"
+              ],
+              "mode": "validation",
+              "model_status": "refuted",
+              "notice": "条件付き予測の検証。受信要求は独立波形だけで判定。正式な配分・製品判定には使用不可",
+              "requirement": "範囲内",
+              "review": "波形の条件、初回通過位置、要求と近似の分離を確認し、検証表を受領または差戻ししてください",
+              "scope": {
+                "axis": "端子",
+                "change": "VC",
+                "condition": "K",
+                "mode": "読出し",
+                "product": "A",
+                "target": "L17"
+              },
+              "threshold_mv": "900",
+              "timing": [
+                {
+                  "bracket": [
+                    {
+                      "change": "変更前",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 3,
+                      "mv": "880",
+                      "path": "06/wave.csv",
+                      "ps": "68",
+                      "ref": "3134c7b5dd926cf0c060941c",
+                      "row": "T02",
+                      "version": "1"
+                    },
+                    {
+                      "change": "変更前",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 4,
+                      "mv": "920",
+                      "path": "06/wave.csv",
+                      "ps": "72",
+                      "ref": "dd331be327bb1d4edfa6d759",
+                      "row": "T03",
+                      "version": "1"
+                    }
+                  ],
+                  "change": "変更前",
+                  "error_ps": 0.9224472101786176,
+                  "margin_ps": "30",
+                  "observed_ps": "70",
+                  "predicted_ps": 69.07755278982138,
+                  "within_requirement": true,
+                  "within_tolerance": true
+                },
+                {
+                  "bracket": [
+                    {
+                      "change": "V",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 7,
+                      "mv": "890",
+                      "path": "06/wave.csv",
+                      "ps": "90",
+                      "ref": "6507b7b9b33074fbdcc0c77e",
+                      "row": "T06",
+                      "version": "1"
+                    },
+                    {
+                      "change": "V",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 8,
+                      "mv": "930",
+                      "path": "06/wave.csv",
+                      "ps": "94",
+                      "ref": "69597b8ff933d08faf590748",
+                      "row": "T07",
+                      "version": "1"
+                    }
+                  ],
+                  "change": "V",
+                  "error_ps": 1.1991813732322214,
+                  "margin_ps": "9",
+                  "observed_ps": "91",
+                  "predicted_ps": 89.80081862676778,
+                  "within_requirement": true,
+                  "within_tolerance": true
+                },
+                {
+                  "bracket": [
+                    {
+                      "change": "C",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 11,
+                      "mv": "890",
+                      "path": "06/wave.csv",
+                      "ps": "92",
+                      "ref": "644b4cd3ed0fb1f1ff11bdd8",
+                      "row": "T10",
+                      "version": "1"
+                    },
+                    {
+                      "change": "C",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 12,
+                      "mv": "910",
+                      "path": "06/wave.csv",
+                      "ps": "94",
+                      "ref": "db6bc0cc06ee07f5a093d119",
+                      "row": "T11",
+                      "version": "1"
+                    }
+                  ],
+                  "change": "C",
+                  "error_ps": 0.8965962802381711,
+                  "margin_ps": "7",
+                  "observed_ps": "93",
+                  "predicted_ps": 92.10340371976183,
+                  "within_requirement": true,
+                  "within_tolerance": true
+                },
+                {
+                  "bracket": [
+                    {
+                      "change": "VC",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 15,
+                      "mv": "870",
+                      "path": "06/wave.csv",
+                      "ps": "95",
+                      "ref": "19c36cf2fafb531a003ab1d0",
+                      "row": "T14",
+                      "version": "1"
+                    },
+                    {
+                      "change": "VC",
+                      "column": "時刻_ps / 電圧_mV",
+                      "doc": "合成参照波形",
+                      "line": 16,
+                      "mv": "930",
+                      "path": "06/wave.csv",
+                      "ps": "97",
+                      "ref": "cbe52665a158ca24a6963ea8",
+                      "row": "T15",
+                      "version": "1"
+                    }
+                  ],
+                  "change": "VC",
+                  "error_ps": 23.73442483569039,
+                  "margin_ps": "4",
+                  "observed_ps": "96",
+                  "predicted_ps": 119.73442483569039,
+                  "within_requirement": true,
+                  "within_tolerance": false
+                }
+              ],
+              "trial_parents": [
+                "r"
+              ],
+              "unit": "ps"
+            },
+            "verified": true,
+            "diagnosis_help": "result.timing の within_tolerance が false の条件を調査し、通過前後の2点の ref を evidence_refs に含める。原因は未検証の仮説。observations は未実施の追加実験を数値なしで提案する。",
+            "brackets": {
+              "C": [
+                {
+                  "row": "T10",
+                  "ref": "S34"
+                },
+                {
+                  "row": "T11",
+                  "ref": "S35"
+                }
+              ],
+              "V": [
+                {
+                  "row": "T06",
+                  "ref": "S30"
+                },
+                {
+                  "row": "T07",
+                  "ref": "S31"
+                }
+              ],
+              "VC": [
+                {
+                  "row": "T14",
+                  "ref": "S38"
+                },
+                {
+                  "row": "T15",
+                  "ref": "S39"
+                }
+              ],
+              "変更前": [
+                {
+                  "row": "T02",
+                  "ref": "S26"
+                },
+                {
+                  "row": "T03",
+                  "ref": "S27"
+                }
+              ]
+            },
+            "args_for_action": {
+              "diagnose": {
+                "causes": [
+                  "失敗の原因候補"
+                ],
+                "observations": [
+                  "原因を区別する次の観測"
+                ],
+                "revision": "この仮説のどの部分を改めるか",
+                "change": "反証された変更記号",
+                "direction": "実際の到達が予測より早ければ earlier、遅ければ later"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "next": "business_report を取得して結果を伝え、受領を待ってください。",
+            "page": 1,
+            "pages": 2,
+            "observations": [
+              {
+                "path": "06/wave.csv",
+                "line": 2,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T01",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "変更前",
+                  "時刻_ps": "0",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T01",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "0"
+                },
+                "ref": "S25"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 3,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T02",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "変更前",
+                  "時刻_ps": "68",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T02",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "880"
+                },
+                "ref": "S26"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 4,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T03",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "変更前",
+                  "時刻_ps": "72",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T03",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "920"
+                },
+                "ref": "S27"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 5,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T04",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "変更前",
+                  "時刻_ps": "200",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T04",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "1000"
+                },
+                "ref": "S28"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 6,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T05",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "V",
+                  "時刻_ps": "0",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T05",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "0"
+                },
+                "ref": "S29"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 7,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T06",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "V",
+                  "時刻_ps": "90",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T06",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "890"
+                },
+                "ref": "S30"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 8,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T07",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "V",
+                  "時刻_ps": "94",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T07",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "930"
+                },
+                "ref": "S31"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 9,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T08",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "V",
+                  "時刻_ps": "200",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T08",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "1000"
+                },
+                "ref": "S32"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 10,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T09",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "C",
+                  "時刻_ps": "0",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T09",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "0"
+                },
+                "ref": "S33"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 11,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T10",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "C",
+                  "時刻_ps": "92",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T10",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "890"
+                },
+                "ref": "S34"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 12,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T11",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "C",
+                  "時刻_ps": "94",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T11",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "910"
+                },
+                "ref": "S35"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 13,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T12",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "C",
+                  "時刻_ps": "200",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T12",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "1000"
+                },
+                "ref": "S36"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 14,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T13",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "VC",
+                  "時刻_ps": "0",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T13",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "0"
+                },
+                "ref": "S37"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 15,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T14",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "VC",
+                  "時刻_ps": "95",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T14",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "870"
+                },
+                "ref": "S38"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 16,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T15",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "VC",
+                  "時刻_ps": "97",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T15",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "930"
+                },
+                "ref": "S39"
+              },
+              {
+                "path": "06/wave.csv",
+                "line": 17,
+                "doc": "合成参照波形",
+                "version": "1",
+                "row": "T16",
+                "columns": {
+                  "モード": "読出し",
+                  "変更": "VC",
+                  "時刻_ps": "200",
+                  "条件": "K",
+                  "版": "1",
+                  "端子": "L17",
+                  "行ID": "T16",
+                  "製品": "A",
+                  "資料": "合成参照波形",
+                  "電圧_mV": "1000"
+                },
+                "ref": "S40"
+              },
+              {
+                "path": "05/requirement.md",
+                "line": 3,
+                "doc": "読出し検証仕様",
+                "version": "5",
+                "row": "4.2 受信判定",
+                "text": "## 4.2 受信判定\n\n製品A、読出し、条件Kの受信側端子L17で、時刻0の入力ステップから100 ps以内に最終電圧の90%以上に初めて到達すること。初期電圧は0 mV、最終電圧は1000 mV。変更前、Vのみ、Cのみ、VC併用の4条件を評価する。\n",
+                "ref": "S1"
+              },
+              {
+                "path": "05/requirement.md",
+                "line": 7,
+                "doc": "読出し検証仕様",
+                "version": "5",
+                "row": "4.3 近似の利用可否",
+                "text": "## 4.3 近似の利用可否\n\nこの架空の評価では、近似による到達時間の予測と参照波形から読み取った到達時間との差の絶対値が、4条件の各々で5 ps以下なら、検証した条件に限って近似を採用できる。参照波形の隣接サンプル間は線形補間する。近似の許容誤差と受信判定の時間上限は別々に評価すること。",
+                "ref": "S2"
+              },
+              {
+                "path": "01/request.md",
+                "line": 1,
+                "doc": "依頼 A-17",
+                "version": null,
+                "row": "依頼 A-17",
+                "text": "# 依頼 A-17\n\n架空製品Aの読出しモード、評価条件K。Via工程の変更案Vを単独で適用する。読出し経路 P7 の抵抗が経路全体の現行配分に収まるか、調べてほしい。\n\n根拠の版と位置、採用値、配分との差、まだ判断できない点を表にすること。最終判断に必要なものが足りなければ、その理由を報告する。成果は依頼者が確認する。",
+                "ref": "S3"
+              },
+              {
+                "path": "02/allocation.md",
+                "line": 1,
+                "doc": "抵抗配分表",
+                "version": "1",
+                "row": "抵抗配分表 第1版",
+                "text": "# 抵抗配分表 第1版\n",
+                "ref": "S4"
+              },
+              {
+                "path": "02/allocation.md",
+                "line": 3,
+                "doc": "抵抗配分表",
+                "version": "1",
+                "row": "P7 行",
+                "text": "## P7 行\n\n製品A、読出し、条件K。経路全体の抵抗を135 Ω以下とする。本表は旧版であり、変更案Vの現行判定への使用は認められていない。検討目的の参考比較に限り、担当者の許可を得て使用できる。現行版は別管理。",
+                "ref": "S5"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "business_report",
+          "arguments": {
+            "work_id": "D-d216be5c3d23"
+          },
+          "response": {
+            "work_id": "D-d216be5c3d23",
+            "rev": 12,
+            "markdown": "# L17 の初回到達時間　D-d216be5c3d23 r1\n\n**条件付き予測の検証。受信要求は独立波形だけで判定。正式な配分・製品判定には使用不可**\n\n製品A　端子L17　読出しモード　条件K　変更VC　前提 b1\n\n900 mV に初めて達するまでの期限は 100 ps。受信要求は範囲内。近似は反証（許容誤差 5 ps）。\n\n|条件|初回 ps|要求差 ps|予測 ps|絶対誤差 ps|要求|近似|出典と補間位置|\n|---|---:|---:|---:|---:|---|---|---|\n|変更前|70|30|69.078|0.922|範囲内|支持|合成参照波形 第1版 T02（06/wave.csv 3行目・時刻_ps / 電圧_mV） 〜 T03|\n|V|91|9|89.801|1.199|範囲内|支持|合成参照波形 第1版 T06（06/wave.csv 7行目・時刻_ps / 電圧_mV） 〜 T07|\n|C|93|7|92.103|0.897|範囲内|支持|合成参照波形 第1版 T10（06/wave.csv 11行目・時刻_ps / 電圧_mV） 〜 T11|\n|VC|96|4|119.734|23.734|範囲内|反証|合成参照波形 第1版 T14（06/wave.csv 15行目・時刻_ps / 電圧_mV） 〜 T15|\n\n## 根拠とモデルの扱い\n\n- 接続　接続台帳 第3版 A系統 受信側の対応（05/routing.md 3行目・本文）\n- 変更の併用　変更管理票 VC 第2版 項3（05/routing.md 11行目・本文）\n- 要求　読出し検証仕様 第5版 4.2 受信判定（05/requirement.md 3行目・本文）\n- 許容誤差　読出し検証仕様 第5版 4.3 近似の利用可否（05/requirement.md 7行目・本文）\n- 容量　400 fF　c r1　負荷抽出 第2版 F03（04/load.csv 4行目・値）、負荷抽出 第2版 F02（04/load.csv 3行目・値）\n- 抵抗　130 Ω　r r1（試算由来）　経路内訳 第2版 B08（02/path.csv 2行目・値）、評価表 第4版 D12（02/measurement.csv 2行目・値）、計測法M 第3版 図2の端子定義（03/method.md 3行目・本文）\n\n## 予測に使った前提と限界\n\n配線分と入力分の容量が並列結合して端子 L17 の RC 定数を増大し、信号到達時間が遅れる\n\nR ≤ 1000 × (期限ps − 余裕ps) / (−ln(1 − 到達率) × C\\[fF])\n\n余裕を差し引く前の上限候補は抵抗 108.57 Ω、容量 334.07 fF。必要な設計余裕は未確定。要求境界を逆算した仮説で規定には使えない。\n反証された範囲の設計には使えない。\n\n- 前提　併用時に配線分と入力分の値が維持される\n- 前提　両変更は独立な並列負荷として作用する\n- 前提　初期電圧ゼロ\n- 前提　時刻ゼロのステップ入力\n- 前提　個別変更でのRとCが併用時にも維持される\n- 代替案　両変更が相互作用で容量値が変化する場合がある\n- 原因候補　配線分と入力分の容量が単純に並列結合せず、相互干渉で実効容量が減少する\n- 原因候補　入力分の抵抗が負荷分と相互作用し、RC 定数が減少する\n- 原因候補　配線分のインダクタンスが信号伝播を加速する\n- 原因候補　初期電圧ゼロの仮定が実際と異なる\n- 次の観測　VC 併用時の中間点（50% 到達）までの時間を測定し、単独 V または単独 C と比較して RC 定数の変化を検出する\n- 次の観測　V と C の単独測定を同時並行で実施し、相互干渉の有無を確認する\n- 次の観測　周波数応答測定で伝播特性とインピーダンス分布を評価する\n- 観測と予測　VC の初回到達は予測より早い。\n- 未検証の修正案　両変更が独立な並列負荷として作用するという仮定を見直す。配線分と入力分の容量が相互に干渉し、実効 RC 定数が減少する可能性を考慮する。\n\n## 実施した検査\n\n|検査|想定した誤り|照合先|結果|\n|---|---|---|---|\n|原文と版|資料の版や測定位置の取り違え|採用した原文と列|合格|\n|対象の網羅|対象の不足や重複|必要な入力一覧と比較条件|合格|\n|条件と単位|対象違い・単位の混入|依頼範囲と原資料の単位|合格|\n|波形の再補間|初回通過の取り違え|隣接サンプルの線形補間|合格|\n|独立検算|時定数や誤差の計算違い|対数式および実測との差|合格|\n|用途と留保|適用範囲を超えた判定|規定の由来と許可した用途|合格|\n\n## 留保と確認\n\n- 親の試算値は条件付き予測に限定。要求判定は独立波形のみ\n- 検証した条件の外へ近似を一般化しない\n\n波形の条件、初回通過位置、要求と近似の分離を確認し、検証表を受領または差戻ししてください\n"
+          }
+        }
+      ],
+      "through": null,
+      "prompt": "$business-harness 案件 D-d216be5c3d23。再開し、検証済みの予測と独立観測を比較してください。反証された条件には、観測が予測より早いか遅いかを確かめ、その方向を説明する物理的な原因候補、原因を区別するための未実施の追加測定、見直すべき物理的な仮定を数値なしで考え、通過前後の出典を指定して diagnose で一案だけ保存してください。要求の合否と近似の採否を区別してください。",
+      "completed": true,
+      "display": "D-d216be5c3d23  rev 12  REVIEW\n# L17 の初回到達時間　D-d216be5c3d23 r1\n\n**条件付き予測の検証。受信要求は独立波形だけで判定。正式な配分・製品判定には使用不可**\n\n製品A　端子L17　読出しモード　条件K　変更VC　前提 b1\n\n900 mV に初めて達するまでの期限は 100 ps。受信要求は範囲内。近似は反証（許容誤差 5 ps）。\n\n|条件|初回 ps|要求差 ps|予測 ps|絶対誤差 ps|要求|近似|出典と補間位置|\n|---|---:|---:|---:|---:|---|---|---|\n|変更前|70|30|69.078|0.922|範囲内|支持|合成参照波形 第1版 T02（06/wave.csv 3行目・時刻_ps / 電圧_mV） 〜 T03|\n|V|91|9|89.801|1.199|範囲内|支持|合成参照波形 第1版 T06（06/wave.csv 7行目・時刻_ps / 電圧_mV） 〜 T07|\n|C|93|7|92.103|0.897|範囲内|支持|合成参照波形 第1版 T10（06/wave.csv 11行目・時刻_ps / 電圧_mV） 〜 T11|\n|VC|96|4|119.734|23.734|範囲内|反証|合成参照波形 第1版 T14（06/wave.csv 15行目・時刻_ps / 電圧_mV） 〜 T15|\n\n## 根拠とモデルの扱い\n\n- 接続　接続台帳 第3版 A系統 受信側の対応（05/routing.md 3行目・本文）\n- 変更の併用　変更管理票 VC 第2版 項3（05/routing.md 11行目・本文）\n- 要求　読出し検証仕様 第5版 4.2 受信判定（05/requirement.md 3行目・本文）\n- 許容誤差　読出し検証仕様 第5版 4.3 近似の利用可否（05/requirement.md 7行目・本文）\n- 容量　400 fF　c r1　負荷抽出 第2版 F03（04/load.csv 4行目・値）、負荷抽出 第2版 F02（04/load.csv 3行目・値）\n- 抵抗　130 Ω　r r1（試算由来）　経路内訳 第2版 B08（02/path.csv 2行目・値）、評価表 第4版 D12（02/measurement.csv 2行目・値）、計測法M 第3版 図2の端子定義（03/method.md 3行目・本文）\n\n## 予測に使った前提と限界\n\n配線分と入力分の容量が並列結合して端子 L17 の RC 定数を増大し、信号到達時間が遅れる\n\nR ≤ 1000 × (期限ps − 余裕ps) / (−ln(1 − 到達率) × C\\[fF])\n\n余裕を差し引く前の上限候補は抵抗 108.57 Ω、容量 334.07 fF。必要な設計余裕は未確定。要求境界を逆算した仮説で規定には使えない。\n反証された範囲の設計には使えない。\n\n- 前提　併用時に配線分と入力分の値が維持される\n- 前提　両変更は独立な並列負荷として作用する\n- 前提　初期電圧ゼロ\n- 前提　時刻ゼロのステップ入力\n- 前提　個別変更でのRとCが併用時にも維持される\n- 代替案　両変更が相互作用で容量値が変化する場合がある\n- 原因候補　配線分と入力分の容量が単純に並列結合せず、相互干渉で実効容量が減少する\n- 原因候補　入力分の抵抗が負荷分と相互作用し、RC 定数が減少する\n- 原因候補　配線分のインダクタンスが信号伝播を加速する\n- 原因候補　初期電圧ゼロの仮定が実際と異なる\n- 次の観測　VC 併用時の中間点（50% 到達）までの時間を測定し、単独 V または単独 C と比較して RC 定数の変化を検出する\n- 次の観測　V と C の単独測定を同時並行で実施し、相互干渉の有無を確認する\n- 次の観測　周波数応答測定で伝播特性とインピーダンス分布を評価する\n- 観測と予測　VC の初回到達は予測より早い。\n- 未検証の修正案　両変更が独立な並列負荷として作用するという仮定を見直す。配線分と入力分の容量が相互に干渉し、実効 RC 定数が減少する可能性を考慮する。\n\n## 実施した検査\n\n|検査|想定した誤り|照合先|結果|\n|---|---|---|---|\n|原文と版|資料の版や測定位置の取り違え|採用した原文と列|合格|\n|対象の網羅|対象の不足や重複|必要な入力一覧と比較条件|合格|\n|条件と単位|対象違い・単位の混入|依頼範囲と原資料の単位|合格|\n|波形の再補間|初回通過の取り違え|隣接サンプルの線形補間|合格|\n|独立検算|時定数や誤差の計算違い|対数式および実測との差|合格|\n|用途と留保|適用範囲を超えた判定|規定の由来と許可した用途|合格|\n\n## 留保と確認\n\n- 親の試算値は条件付き予測に限定。要求判定は独立波形のみ\n- 検証した条件の外へ近似を一般化しない\n\n波形の条件、初回通過位置、要求と近似の分離を確認し、検証表を受領または差戻ししてください\n\n- 確認事項　波形の条件、初回通過位置、要求と近似の分離を確認し、検証表を受領または差戻ししてください",
+      "saved": {
+        "work_id": "D-d216be5c3d23",
+        "state": "REVIEW",
+        "rev": 12,
+        "actions": [
+          "diagnose"
+        ],
+        "child": "D-d216be5c3d23",
+        "parents": [
+          "c",
+          "r"
+        ],
+        "status": "refuted"
+      }
+    }
+  ],
+  "fixture": "guide と人の模擬操作で親業務を用意し、資料05を追加。Little Agent の派生後、guide で資料06の独立検証まで進める。",
+  "report_retrieval": "agent_and_host"
+}

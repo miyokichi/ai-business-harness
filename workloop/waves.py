@@ -272,7 +272,7 @@ def verify(db, w):
 
 def diagnose(db, w, args, refs, actor):
     """A proposed repair is not another observation or a successful revalidation."""
-    planning.fields(args, ("causes", "observations", "revision"))
+    planning.fields(args, ("causes", "observations", "revision"), ("change", "direction"))
     planning.words(args["causes"], "原因候補")
     planning.words(args["observations"], "識別する観測")
     string(args, "revision")
@@ -281,6 +281,15 @@ def diagnose(db, w, args, refs, actor):
     failed = [{o["ref"] for o in w["observed"][label]["bracket"]}
               for label, status in u["assessments"].items() if status == "refuted"]
     require(any(pair <= set(refs) for pair in failed), "反証した波形の通過前後の2点を参照してください")
+    if "direction" in args or "change" in args:
+        label = string(args, "change")
+        require(u["assessments"].get(label) == "refuted" and
+                all(o["ref"] in refs for o in w["observed"][label]["bracket"]),
+                "反証された変更記号と対応する通過前後の2点を指定してください")
+        row = next(r for r in w["result"]["timing"] if r["change"] == label)
+        direction = "earlier" if float(row["observed_ps"]) < row["predicted_ps"] else "later"
+        require(args.get("direction") == direction,
+                "誤差の向きを再確認してください。観測時刻が予測より小さいなら earlier、大きいなら later")
     sources.originals(w, refs)
     require(not any(item["revision"] == args["revision"] for item in u.get("diagnoses", [])),
             "同じ修正案が登録済みです")

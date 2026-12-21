@@ -97,3 +97,21 @@ cases/drop の依頼だけで Codex が仮説を作成。次に資料を2件追�
 ### GitHub 公開（2026-12-21 UTC）
 
 公開先は [miyokichi/ai-business-harness](https://github.com/miyokichi/ai-business-harness) の `main`。新規リポジトリを作成し、ソース、試験、合成資料、AI試行記録、説明書を公開対象とした。資料のハッシュを再現するため `.gitattributes` で入力例と記録の改行変換を無効にした。練習フォルダ、作業用DB、仮想環境、環境変数ファイルは `.gitignore` で除外する。
+
+### Little Agent 連携（2026-12-21 02:06 UTC 開始）
+
+公開版 main から継続。Little Agent の共通 Agent.run、SkillLoader、ScriptSkillTool、プロファイル、構造化出力を照合した。目標は専用 Skill による仮説作成、資料検索、証拠に基づく業務モデルの修正、計算、検証までの実モデル試行。人の許可・受領は対象外。既存の推論サーバーが接続を拒否したため、検証用の Qwen3-4B-Instruct-2507 と llama.cpp CPU版を隔離して用意した。配布元の SHA-256 と照合済み。機密設定・DB・モデル本体は公開しない。次は Skill の権限と入出力を試験し、両リポジトリで動作確認する。
+
+02:15 UTC　専用 Skill の4ツール、短い提案形式から既存の検証・版管理への接続、AI起票の記録を実装。`python -m unittest -v test_little` の5件が合格。隔離作業先で本物の Little Agent が `business_start` を実行した。初回 plan は scope などが欠落し未保存。修正提案と次段階を追跡中。
+
+02:28 UTC　Little Agent に専用プロファイル生成機能を追加し、個人設定を保持したまま `business-harness` を導入した。通常環境の累計302試験は301合格、1スキップ。AI実行では仮説→検索→修正まで進んだが、一部の測定行だけを採用した案、転記の誤り、未検証なのに結論を述べる失敗があった。網羅性チェックを修正前にも適用し、AI仮説欄は定性的な記述と参照に分離。検証済みの表示経路と実試験の再実行が残る。検証は `verify_little_agent.py`、試験中の資料・DB・推論環境はGit管理外。
+
+02:48 UTC　専用コマンド `python -m little_agent.business_harness --case ID --ask "..."` でモデルの自由回答と保存状態を分離。ユーザー向けの表示には再読したDBと検証済みの表を使用する。Qwen3-4B-Instruct-2507（Responses、Vulkan）による実際の Little Agent が2件で仮説→検索→測定選択→モデル修正→照合→検査計画→実行→独立検証→成果表取得。U9 は両側を合算した 67 mV、上限 65 mV。完成径は実測 0.18 µm、下限 0.20 µm。いずれも REVIEW。補助試験では近似の誤差方向・出典の指定に失敗したため、修正案と波形の向き、接続と併用の両方の出典、見本文の残存を追加検査。準備段階の関連候補を取り除いた状態で再検証中。受領・試算許可を AI に与えていない。
+
+03:08 UTC　実際の Little Agent からローカル Qwen3.5-9B を Responses 方式で呼び出した。電圧降下・完成径・別の分岐電流の3件は依頼だけから初期仮説、後着資料から測定を選択して業務モデルを更新し、すべて `REVIEW` まで進んだ。4件目は親業務の準備と波形検算をガイド、人の判断を模擬とし、接続・併用根拠の調査、関連仮説、反証後の修正案は Little Agent が提案。予測119.734 ps、独立波形96 ps、要求内・併用近似は反証、原因候補は未検証。2親への反映を確認。[試行記録](reports/little-agent/)を保存し全4件を個別再生した。Little Agent の upstream の変更を取り込み、連携を `aff1c15` に記録。次は両リポジトリの新規チェックアウトで試験し、GitHub の main に反映する。
+
+03:19 UTC　Little Agent の新規チェックアウトに仮想環境を作り、`uv pip install -e .` と専用プロファイルの設定を確認。README の練習用 K1 を実モデルで段階実行。受領を人の操作として模擬した後、行順・行ID・測定値を変更した。照合後の PREPARE でいったん中断し、同じIDで再開して 67 mV の超過から 57 mV の範囲内に更新。訂正後に受領を要求し直す。[第2版と操作記録](reports/little-agent/correction/)を保存し、`python replay_little_agent.py --case correction` で再現。上限停止と旧結果を区別する表示、検査項目の案内を追加。次は最終版の試験、公開ファイルの精査と両方の main の照合。
+
+03:22 UTC　Little Agent は [999e596](https://github.com/miyokichi/little_agent/commit/999e596f7f60b3156cddf70b3d5fb602ecb154e9)。標準のテストは309件中308合格・1スキップ、pytest は415合格・2スキップ。対象IDの明示と検査計画の書式を補足した後も、実モデルが分岐電流で誤った参照・設計値・検証前の成果表取得を拒否され、正しい実測2行を選んで検証と報告に到達。最後の追試は開発中の確認で、公開4件の成績には加えていない。
+
+最終の公開用ファイルから空の場所に展開したハーネスで `python -m unittest discover -v` を再実行。3.12 と 3.15 は各129件合格。`python acceptance.py --out practice/stages` の8段階、`python mutation_test.py` の3種（保存済みJSONと内容一致）、`python replay_ai.py --strict` と `python replay_ai.py --case drop --strict`、`python replay_little_agent.py` の4試行と改訂試験、旧版デモが成功した。詳細は [検証報告](VERIFICATION.md)。GitHub に公開する2リポジトリの内容を照合し、モデル本体と検証用の一時ファイルは削除する。

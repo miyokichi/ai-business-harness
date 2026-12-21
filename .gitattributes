@@ -4,4 +4,6 @@
 cases/** -text
 examples/** -text
 reports/** -text
+# The recorded Windows correction was supplied with CRLF and is checked by SHA-256.
+reports/little-agent/correction/voltages.csv whitespace=cr-at-eol
 *.gz binary

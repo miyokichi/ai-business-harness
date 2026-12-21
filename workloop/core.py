@@ -30,7 +30,7 @@ def fresh(wid, request, root):
                 searches=[], bindings=[], documents={}, invalidations=[])
 
 
-def new_case(db, wid, request, inbox, *, request_file=None):
+def new_case(db, wid, request, inbox, *, request_file=None, provider=None):
     root = sources.directory(inbox)
     require(isinstance(wid, str) and re.fullmatch(r"[\w.-]{1,80}", wid), "案件IDが不正です")
     require((request is None) != (request_file is None), "依頼文か依頼ファイルのどちらかを指定してください")
@@ -44,7 +44,10 @@ def new_case(db, wid, request, inbox, *, request_file=None):
         require(not load(db, wid), "既存の案件IDです")
         w = fresh(wid, request.strip(), root)
         w["request_source"] = meta
-        save(db, w, dict(action="start", request=w["goal"], source=meta), "human")
+        event = dict(action="start", request=w["goal"], source=meta)
+        if provider is not None:
+            event["provider"] = provider
+        save(db, w, event, "ai" if provider is not None else "human")
         return w
 
 

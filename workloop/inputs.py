@@ -114,7 +114,11 @@ def limit(o, w):
     direction = {"<=": "以下", ">=": "以上"}.get(cond["comparison"])
     if not direction:
         return None
-    pattern = re.escape(cond["quantity"]) + r"\s*(?:を|は|が|の上限は|の下限は)\s*(" + NUMBER + \
+    # A proposer may surround a Latin term with spaces in Japanese text.
+    # Keep the actual wording and the original numeric columns intact.
+    words = re.split(r"[ \t　]+", cond["quantity"].strip())
+    quantity = r"[ \t　]*".join(map(re.escape, words))
+    pattern = quantity + r"\s*(?:を|は|が|の上限は|の下限は)\s*(" + NUMBER + \
         r")\s*(" + UNIT + r")\s*" + direction
     matches = re.findall(pattern, text)
     if len(matches) != 1:

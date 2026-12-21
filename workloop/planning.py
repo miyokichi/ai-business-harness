@@ -54,12 +54,15 @@ def plan(w, args, actor, refs=()):
         require(re.search(re.escape(scope["axis"]) + r"\s*" + re.escape(scope["target"])
                           + r"(?![A-Za-z0-9_])", source), "対象の列名と識別子を依頼で確認してください")
     model, criterion = args["model"], args["criterion"]
-    fields(model, ("mechanism", "inputs", "assumptions", "prediction", "falsify"))
+    fields(model, ("mechanism", "inputs", "assumptions", "prediction", "falsify"), ("operation",))
     for k in ("mechanism", "prediction", "falsify"):
         string(model, k)
     words(model["assumptions"], "assumptions", empty=True)
     inputs = model["inputs"]
     require(isinstance(inputs, list) and len(inputs) <= 64, "inputs は入力の配列です")
+    if "operation" in model:
+        require(inputs and model["operation"] == ("single" if len(inputs) == 1 else "sum"),
+                "計算方法と入力数を照合してください")
     keys = set()
     labels = set()
     for inp in inputs:

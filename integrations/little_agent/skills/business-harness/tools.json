@@ -1,0 +1,139 @@
+{
+  "tools": [
+    {
+      "name": "business_start",
+      "description": "新規の業務を開始する。request と request_file はどちらか一方だけ。",
+      "script": "scripts/bridge.py",
+      "requires_confirmation": true,
+      "timeout_seconds": 60,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "work_id": {
+            "type": "string",
+            "description": "案件ID。依頼で指定されたIDを使用"
+          },
+          "request": {
+            "type": "string",
+            "description": "依頼の原文"
+          },
+          "request_file": {
+            "type": "string",
+            "description": "inbox内の依頼ファイルの相対パス"
+          }
+        },
+        "required": [
+          "work_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "business_state",
+      "description": "既存案件の最新の版、次の操作、調査済み資料を読む。案件IDが指定された依頼では必ず work_id を渡す。引数なしの案件一覧は通常チャットで一覧を求められた場合だけ。",
+      "script": "scripts/bridge.py",
+      "requires_confirmation": false,
+      "timeout_seconds": 60,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "work_id": {
+            "type": "string",
+            "description": "案件ID。依頼で指定されたIDを使用"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "business_step",
+      "description": "現在の案件にAIの一手を提案し、更新後の状態を返す。args は直前の args_for_action に従う。",
+      "script": "scripts/bridge.py",
+      "requires_confirmation": true,
+      "timeout_seconds": 60,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "work_id": {
+            "type": "string",
+            "description": "案件ID。依頼で指定されたIDを使用"
+          },
+          "expected_rev": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "直前の応答のrev"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "plan",
+              "search",
+              "revise",
+              "fit",
+              "prepare",
+              "execute",
+              "verify",
+              "hypothesis",
+              "relate",
+              "diagnose",
+              "reassess"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "description": "今確認する問い"
+          },
+          "reason": {
+            "type": "string",
+            "description": "この操作を選ぶ短い根拠"
+          },
+          "args": {
+            "type": "object",
+            "description": "直前の args_for_action から該当する操作の引数だけを送る。prepare には必ず checks 配列を含め、各検査の危険・対象・照合先を具体化する。execute と verify は空オブジェクト。"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "取得済みの資料のref。未取得なら空配列"
+          }
+        },
+        "required": [
+          "work_id",
+          "expected_rev",
+          "action",
+          "question",
+          "reason",
+          "args"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "business_report",
+      "description": "現行の検証済み成果表を表示。受領は人が行う。",
+      "script": "scripts/bridge.py",
+      "requires_confirmation": false,
+      "timeout_seconds": 60,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "work_id": {
+            "type": "string",
+            "description": "案件ID。依頼で指定されたIDを使用"
+          }
+        },
+        "required": [
+          "work_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

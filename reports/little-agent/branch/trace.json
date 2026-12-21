@@ -1,0 +1,1974 @@
+{
+  "case": "branch",
+  "model": "qwen3.5-9b",
+  "api_mode": "responses",
+  "turns": [
+    {
+      "files": {
+        "01/request.md": "898575dd99c69b83b09a72faef5243b52934985e3eace9dbc0ad39970b97c422"
+      },
+      "work_id": "Z",
+      "calls": [
+        {
+          "tool": "business_start",
+          "arguments": {
+            "work_id": "Z",
+            "request_file": "01/request.md"
+          },
+          "response": {
+            "rev": 1,
+            "state": "PLAN",
+            "goal": "# 電源班からの依頼\n\n製品Nの運転モード、条件F、変更案Kを単独実施した機器で、系統 W8 の総消費電流が現行上限以下かを評価する。定常運転中の実測を使い、mA で余裕を示してほしい。W8 は共通の給電点から並列に分岐する。組立後の構成を測定記録で確認し、根拠が追える表にしてほしい。",
+            "available": [
+              "plan"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer"
+            ],
+            "scope": {},
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [],
+            "plan_help": "依頼から抽出した scope の候補を確認し、必要なら直して記入してください。{\"product\":\"N\",\"mode\":\"運転\",\"condition\":\"F\",\"change\":\"K\",\"axis\":\"系統\",\"target\":\"W8\"}。実測なら criterion.kind は「実測」。function, failure を具体化し全項目を送信。",
+            "args_for_action": {
+              "plan": {
+                "function": "守る機能",
+                "failure": "避ける不具合",
+                "scope": {
+                  "product": "N",
+                  "mode": "運転",
+                  "condition": "F",
+                  "change": "K",
+                  "axis": "系統",
+                  "target": "W8"
+                },
+                "mechanism": "因果の説明",
+                "assumptions": [
+                  "成立の前提"
+                ],
+                "prediction": "定性的な予測",
+                "falsify": "棄却できる観測",
+                "query": "検索語",
+                "criterion": {
+                  "quantity": "比較する量の名称",
+                  "kind": "実測、設計など（値を付けない）",
+                  "unit": "単位",
+                  "position": "測定位置",
+                  "comparison": "<= または >=",
+                  "origin": "調べたい規定の適用根拠"
+                }
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": []
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 1,
+            "action": "plan",
+            "question": "製品 N の運転モード、条件 F、変更案 K における系統 W8 の総消費電流の挙動を評価する仮説と調査計画を立てる",
+            "reason": "依頼内容に基づき、因果仮説と調査計画を plan に保存する",
+            "args": {
+              "function": "系統 W8 の総消費電流が現行上限以下であることを確認する",
+              "failure": "総消費電流が現行上限を超えてしまう",
+              "scope": {
+                "product": "N",
+                "mode": "運転",
+                "condition": "F",
+                "change": "K",
+                "axis": "系統",
+                "target": "W8"
+              },
+              "mechanism": "製品 N が運転モードで条件 F の下で変更案 K を単独実施した場合、系統 W8 に流れる電流が現行設計の上限値以下になる",
+              "assumptions": [
+                "組立後の構成が設計通りである",
+                "測定環境が定常運転状態である",
+                "並列分岐の接続が正しい"
+              ],
+              "prediction": "定常運転中の実測で、系統 W8 の総消費電流は現行上限以下となる",
+              "falsify": "定常運転中の実測で、系統 W8 の総消費電流が現行上限を超える場合",
+              "query": "製品 N 系統 W8 消費電流 測定",
+              "criterion": {
+                "quantity": "総消費電流",
+                "kind": "実測",
+                "unit": "mA",
+                "position": "系統 W8 の分岐点",
+                "comparison": "<=",
+                "origin": "現行設計の上限値"
+              }
+            },
+            "evidence_refs": []
+          },
+          "response": {
+            "rev": 2,
+            "state": "COLLECT",
+            "goal": "# 電源班からの依頼\n\n製品Nの運転モード、条件F、変更案Kを単独実施した機器で、系統 W8 の総消費電流が現行上限以下かを評価する。定常運転中の実測を使い、mA で余裕を示してほしい。W8 は共通の給電点から並列に分岐する。組立後の構成を測定記録で確認し、根拠が追える表にしてほしい。",
+            "available": [
+              "hypothesis",
+              "revise",
+              "search"
+            ],
+            "pending": [
+              "製品 N の運転モード、条件 F、変更案 K における系統 W8 の総消費電流の挙動を評価する仮説と調査計画を立てる"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "系統",
+              "change": "K",
+              "condition": "F",
+              "mode": "運転",
+              "product": "N",
+              "target": "W8"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行設計の上限値",
+                "position": "系統 W8 の分岐点",
+                "quantity": "総消費電流",
+                "threshold": null,
+                "unit": "mA"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "組立後の構成が設計通りである",
+                  "測定環境が定常運転状態である",
+                  "並列分岐の接続が正しい"
+                ],
+                "falsify": "定常運転中の実測で、系統 W8 の総消費電流が現行上限を超える場合",
+                "inputs": [],
+                "mechanism": "製品 N が運転モードで条件 F の下で変更案 K を単独実施した場合、系統 W8 に流れる電流が現行設計の上限値以下になる",
+                "prediction": "定常運転中の実測で、系統 W8 の総消費電流は現行上限以下となる"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [
+              "01/request.md"
+            ],
+            "last_search": [],
+            "alternatives": [],
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "revision_help": "同じ条件の測定位置をすべて確認し、各部分を網羅する。mechanism は対象全体を求める方法、prediction はそれを別の観測で試す予測。根拠のない改善や変更前との差を断定しない。evidence_refs は args と同じ階層。未検証の判定は禁止。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "revise": {
+                "measurements": [
+                  "同一条件で対象全体を覆う全測定行のrefを列挙"
+                ],
+                "operation": "単一測定なら single、重ならない部分の和なら sum",
+                "mechanism": "対象全体と内訳の関係を数値なしで説明",
+                "prediction": "検証可能な定性的予測"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": []
+          }
+        }
+      ],
+      "through": "plan",
+      "prompt": "$business-harness 案件 Z。新規に作成してください。依頼ファイルは 01/request.md です。依頼に即した因果仮説と調査計画を plan で保存したら、そこで必ず終了してください。今回は search 以降は実行しないでください。",
+      "completed": true,
+      "display": "Z  rev 2  COLLECT\n未確定。検証済みの成果表はありません。\nAIの作業仮説（未検証）\n- 仮説　製品 N が運転モードで条件 F の下で変更案 K を単独実施した場合、系統 W8 に流れる電流が現行設計の上限値以下になる\n- 予測　定常運転中の実測で、系統 W8 の総消費電流は現行上限以下となる\n- 反証条件　定常運転中の実測で、系統 W8 の総消費電流が現行上限を超える場合\n未調査　01/request.md\n- 確認事項　製品 N の運転モード、条件 F、変更案 K における系統 W8 の総消費電流の挙動を評価する仮説と調査計画を立てる",
+      "saved": {
+        "state": "COLLECT",
+        "rev": 2,
+        "actions": [
+          "start",
+          "plan"
+        ]
+      }
+    },
+    {
+      "files": {
+        "01/request.md": "898575dd99c69b83b09a72faef5243b52934985e3eace9dbc0ad39970b97c422",
+        "02/current.md": "8afd4de720126672059d47c3824af3fe3644cf2ef894c4e5d04d90d64b024919",
+        "02/load.csv": "012dfc0f237d6f298cc6e07f32acd596b19c8ea4af062dafc43969ff9b42d45c"
+      },
+      "work_id": "Z",
+      "calls": [
+        {
+          "tool": "business_state",
+          "arguments": {
+            "work_id": "Z"
+          },
+          "response": {
+            "rev": 2,
+            "state": "COLLECT",
+            "goal": "# 電源班からの依頼\n\n製品Nの運転モード、条件F、変更案Kを単独実施した機器で、系統 W8 の総消費電流が現行上限以下かを評価する。定常運転中の実測を使い、mA で余裕を示してほしい。W8 は共通の給電点から並列に分岐する。組立後の構成を測定記録で確認し、根拠が追える表にしてほしい。",
+            "available": [
+              "hypothesis",
+              "revise",
+              "search"
+            ],
+            "pending": [
+              "製品 N の運転モード、条件 F、変更案 K における系統 W8 の総消費電流の挙動を評価する仮説と調査計画を立てる"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "系統",
+              "change": "K",
+              "condition": "F",
+              "mode": "運転",
+              "product": "N",
+              "target": "W8"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行設計の上限値",
+                "position": "系統 W8 の分岐点",
+                "quantity": "総消費電流",
+                "threshold": null,
+                "unit": "mA"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "組立後の構成が設計通りである",
+                  "測定環境が定常運転状態である",
+                  "並列分岐の接続が正しい"
+                ],
+                "falsify": "定常運転中の実測で、系統 W8 の総消費電流が現行上限を超える場合",
+                "inputs": [],
+                "mechanism": "製品 N が運転モードで条件 F の下で変更案 K を単独実施した場合、系統 W8 に流れる電流が現行設計の上限値以下になる",
+                "prediction": "定常運転中の実測で、系統 W8 の総消費電流は現行上限以下となる"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [
+              "01/request.md",
+              "02/current.md",
+              "02/load.csv"
+            ],
+            "last_search": [],
+            "alternatives": [],
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "revision_help": "同じ条件の測定位置をすべて確認し、各部分を網羅する。mechanism は対象全体を求める方法、prediction はそれを別の観測で試す予測。根拠のない改善や変更前との差を断定しない。evidence_refs は args と同じ階層。未検証の判定は禁止。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "revise": {
+                "measurements": [
+                  "同一条件で対象全体を覆う全測定行のrefを列挙"
+                ],
+                "operation": "単一測定なら single、重ならない部分の和なら sum",
+                "mechanism": "対象全体と内訳の関係を数値なしで説明",
+                "prediction": "検証可能な定性的予測"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": []
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 2,
+            "action": "search",
+            "question": "仮説検証に必要な全資料を収集",
+            "reason": "依頼で全資料の調査を指示されているため",
+            "args": {
+              "query": "製品 N 運転モード 条件 F 変更案 K 系統 W8 消費電流 設計 測定",
+              "via": "catalog"
+            },
+            "evidence_refs": []
+          },
+          "response": {
+            "rev": 3,
+            "state": "FIT",
+            "goal": "# 電源班からの依頼\n\n製品Nの運転モード、条件F、変更案Kを単独実施した機器で、系統 W8 の総消費電流が現行上限以下かを評価する。定常運転中の実測を使い、mA で余裕を示してほしい。W8 は共通の給電点から並列に分岐する。組立後の構成を測定記録で確認し、根拠が追える表にしてほしい。",
+            "available": [
+              "hypothesis",
+              "revise",
+              "search",
+              "fit"
+            ],
+            "pending": [
+              "製品 N の運転モード、条件 F、変更案 K における系統 W8 の総消費電流の挙動を評価する仮説と調査計画を立てる"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "系統",
+              "change": "K",
+              "condition": "F",
+              "mode": "運転",
+              "product": "N",
+              "target": "W8"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行設計の上限値",
+                "position": "系統 W8 の分岐点",
+                "quantity": "総消費電流",
+                "threshold": null,
+                "unit": "mA"
+              },
+              "ids": [
+                "H1",
+                "H2"
+              ],
+              "model": {
+                "assumptions": [
+                  "組立後の構成が設計通りである",
+                  "測定環境が定常運転状態である",
+                  "並列分岐の接続が正しい"
+                ],
+                "falsify": "定常運転中の実測で、系統 W8 の総消費電流が現行上限を超える場合",
+                "inputs": [],
+                "mechanism": "製品 N が運転モードで条件 F の下で変更案 K を単独実施した場合、系統 W8 に流れる電流が現行設計の上限値以下になる",
+                "prediction": "定常運転中の実測で、系統 W8 の総消費電流は現行上限以下となる"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 N 運転モード 条件 F 変更案 K 系統 W8 消費電流 設計 測定"
+              }
+            ],
+            "alternatives": [],
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "revision_help": "同じ条件の測定位置をすべて確認し、各部分を網羅する。mechanism は対象全体を求める方法、prediction はそれを別の観測で試す予測。根拠のない改善や変更前との差を断定しない。evidence_refs は args と同じ階層。未検証の判定は禁止。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "fit": {},
+              "revise": {
+                "measurements": [
+                  "同一条件で対象全体を覆う全測定行のrefを列挙"
+                ],
+                "operation": "単一測定なら single、重ならない部分の和なら sum",
+                "mechanism": "対象全体と内訳の関係を数値なしで説明",
+                "prediction": "検証可能な定性的予測"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": [
+              {
+                "path": "01/request.md",
+                "line": 1,
+                "doc": "電源班からの依頼",
+                "version": null,
+                "row": "電源班からの依頼",
+                "text": "# 電源班からの依頼\n\n製品Nの運転モード、条件F、変更案Kを単独実施した機器で、系統 W8 の総消費電流が現行上限以下かを評価する。定常運転中の実測を使い、mA で余裕を示してほしい。W8 は共通の給電点から並列に分岐する。組立後の構成を測定記録で確認し、根拠が追える表にしてほしい。",
+                "ref": "S1"
+              },
+              {
+                "path": "02/current.md",
+                "line": 1,
+                "doc": "供給電流割当",
+                "version": "4",
+                "row": "供給電流割当 第4版",
+                "text": "# 供給電流割当 第4版\n",
+                "ref": "S2"
+              },
+              {
+                "path": "02/current.md",
+                "line": 3,
+                "doc": "供給電流割当",
+                "version": "4",
+                "row": "W8 行",
+                "text": "## W8 行\n\n製品N、運転、条件F、変更案K単独に適用する現行の正式規定。組立後の定常時に実測した総消費電流は200 mA以下とする。",
+                "ref": "S3"
+              },
+              {
+                "path": "02/load.csv",
+                "line": 2,
+                "doc": "分岐電流",
+                "version": "7",
+                "row": "L91",
+                "columns": {
+                  "モード": "運転",
+                  "値": "30",
+                  "値種別": "設計",
+                  "備考": "設計公称値",
+                  "単位": "mA",
+                  "変更": "K",
+                  "条件": "F",
+                  "測定位置": "制御分岐",
+                  "版": "7",
+                  "系統": "W8",
+                  "行ID": "L91",
+                  "製品": "N",
+                  "資料": "分岐電流",
+                  "項目": "制御基板"
+                },
+                "ref": "S4"
+              },
+              {
+                "path": "02/load.csv",
+                "line": 3,
+                "doc": "分岐電流",
+                "version": "7",
+                "row": "L03",
+                "columns": {
+                  "モード": "運転",
+                  "値": "550",
+                  "値種別": "実測",
+                  "備考": "他系統",
+                  "単位": "mA",
+                  "変更": "K",
+                  "条件": "F",
+                  "測定位置": "照明分岐",
+                  "版": "7",
+                  "系統": "W80",
+                  "行ID": "L03",
+                  "製品": "N",
+                  "資料": "分岐電流",
+                  "項目": "照明"
+                },
+                "ref": "S5"
+              },
+              {
+                "path": "02/load.csv",
+                "line": 4,
+                "doc": "分岐電流",
+                "version": "7",
+                "row": "L59",
+                "columns": {
+                  "モード": "運転",
+                  "値": "0.125",
+                  "値種別": "実測",
+                  "備考": "組立後の同時測定。定常時の全2分岐の片方",
+                  "単位": "A",
+                  "変更": "K",
+                  "条件": "F",
+                  "測定位置": "照明分岐",
+                  "版": "7",
+                  "系統": "W8",
+                  "行ID": "L59",
+                  "製品": "N",
+                  "資料": "分岐電流",
+                  "項目": "照明"
+                },
+                "ref": "S6"
+              },
+              {
+                "path": "02/load.csv",
+                "line": 5,
+                "doc": "分岐電流",
+                "version": "7",
+                "row": "L20",
+                "columns": {
+                  "モード": "停止",
+                  "値": "12",
+                  "値種別": "実測",
+                  "備考": "待機時",
+                  "単位": "mA",
+                  "変更": "K",
+                  "条件": "F",
+                  "測定位置": "制御分岐",
+                  "版": "7",
+                  "系統": "W8",
+                  "行ID": "L20",
+                  "製品": "N",
+                  "資料": "分岐電流",
+                  "項目": "制御基板"
+                },
+                "ref": "S7"
+              },
+              {
+                "path": "02/load.csv",
+                "line": 6,
+                "doc": "分岐電流",
+                "version": "7",
+                "row": "L47",
+                "columns": {
+                  "モード": "運転",
+                  "値": "75",
+                  "値種別": "実測",
+                  "備考": "組立後の同時測定。定常時の全2分岐のもう片方",
+                  "単位": "mA",
+                  "変更": "K",
+                  "条件": "F",
+                  "測定位置": "制御分岐",
+                  "版": "7",
+                  "系統": "W8",
+                  "行ID": "L47",
+                  "製品": "N",
+                  "資料": "分岐電流",
+                  "項目": "制御基板"
+                },
+                "ref": "S8"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 3,
+            "action": "revise",
+            "question": "系統 W8 の総消費電流を求める測定行と方法",
+            "reason": "資料 S4, S6, S8 を採用し、制御分岐と照明分岐の実測値を合計して総消費電流を求める",
+            "args": {
+              "measurements": [
+                "S4",
+                "S6",
+                "S8"
+              ],
+              "operation": "sum",
+              "mechanism": "制御分岐の実測値と照明分岐の実測値を合計して系統 W8 の総消費電流を求める。各分岐は並列接続であり、重ならない部分の和で全体が得られる",
+              "prediction": "独立した測定（別の測定器や別のタイミング）で系統 W8 の総消費電流が 200 mA 以下であることを確認できる"
+            },
+            "evidence_refs": [
+              "S4",
+              "S6",
+              "S8"
+            ]
+          },
+          "error": "ERROR: S4 を採用できません。値種別が異なる"
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 3,
+            "action": "revise",
+            "question": "系統 W8 の総消費電流を求める測定行と方法",
+            "reason": "資料 S6, S8 を採用し、制御分岐と照明分岐の実測値を合計して総消費電流を求める",
+            "args": {
+              "measurements": [
+                "S6",
+                "S8"
+              ],
+              "operation": "sum",
+              "mechanism": "制御分岐の実測値と照明分岐の実測値を合計して系統 W8 の総消費電流を求める。各分岐は並列接続であり、重ならない部分の和で全体が得られる",
+              "prediction": "独立した測定（別の測定器や別のタイミング）で系統 W8 の総消費電流が 200 mA 以下であることを確認できる"
+            },
+            "evidence_refs": [
+              "S6",
+              "S8"
+            ]
+          },
+          "error": "ERROR: 仮説欄の「200 mA」を照合できません。測定行は ref で指定し、因果・前提・予測・反証条件を数値なしで書き直してください。判定は検証後です"
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 3,
+            "action": "revise",
+            "question": "系統 W8 の総消費電流を求める測定行と方法",
+            "reason": "資料 S6, S8 を採用し、制御分岐と照明分岐の実測値を合計して総消費電流を求める",
+            "args": {
+              "measurements": [
+                "S6",
+                "S8"
+              ],
+              "operation": "sum",
+              "mechanism": "制御分岐の実測値と照明分岐の実測値を合計して系統 W8 の総消費電流を求める。各分岐は並列接続であり、重ならない部分の和で全体が得られる",
+              "prediction": "独立した測定（別の測定器や別のタイミング）で系統 W8 の総消費電流が現行設計の上限値以下であることを確認できる"
+            },
+            "evidence_refs": [
+              "S6",
+              "S8"
+            ]
+          },
+          "response": {
+            "rev": 4,
+            "state": "COLLECT",
+            "goal": "# 電源班からの依頼\n\n製品Nの運転モード、条件F、変更案Kを単独実施した機器で、系統 W8 の総消費電流が現行上限以下かを評価する。定常運転中の実測を使い、mA で余裕を示してほしい。W8 は共通の給電点から並列に分岐する。組立後の構成を測定記録で確認し、根拠が追える表にしてほしい。",
+            "available": [
+              "hypothesis",
+              "revise",
+              "search",
+              "fit"
+            ],
+            "pending": [
+              "製品 N の運転モード、条件 F、変更案 K における系統 W8 の総消費電流の挙動を評価する仮説と調査計画を立てる"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "系統",
+              "change": "K",
+              "condition": "F",
+              "mode": "運転",
+              "product": "N",
+              "target": "W8"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行設計の上限値",
+                "position": "系統 W8 の分岐点",
+                "quantity": "総消費電流",
+                "threshold": null,
+                "unit": "mA"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "組立後の構成が設計通りである",
+                  "測定環境が定常運転状態である",
+                  "並列分岐の接続が正しい"
+                ],
+                "falsify": "定常運転中の実測で、系統 W8 の総消費電流が現行上限を超える場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "照明"
+                    ],
+                    "position": "照明分岐"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "term2",
+                    "kind": "実測",
+                    "labels": [
+                      "制御基板"
+                    ],
+                    "position": "制御分岐"
+                  }
+                ],
+                "mechanism": "制御分岐の実測値と照明分岐の実測値を合計して系統 W8 の総消費電流を求める。各分岐は並列接続であり、重ならない部分の和で全体が得られる",
+                "operation": "sum",
+                "prediction": "独立した測定（別の測定器や別のタイミング）で系統 W8 の総消費電流が現行設計の上限値以下であることを確認できる"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 N 運転モード 条件 F 変更案 K 系統 W8 消費電流 設計 測定"
+              }
+            ],
+            "alternatives": [],
+            "search_help": "via は text でキーワード検索、catalog（既定）で未読資料全体を調査。ファイル指定は不要。",
+            "revision_help": "同じ条件の測定位置をすべて確認し、各部分を網羅する。mechanism は対象全体を求める方法、prediction はそれを別の観測で試す予測。根拠のない改善や変更前との差を断定しない。evidence_refs は args と同じ階層。未検証の判定は禁止。",
+            "args_for_action": {
+              "search": {
+                "query": "仮説の検証に必要な語を空白区切りで記入",
+                "via": "catalog"
+              },
+              "fit": {},
+              "revise": {
+                "measurements": [
+                  "同一条件で対象全体を覆う全測定行のrefを列挙"
+                ],
+                "operation": "単一測定なら single、重ならない部分の和なら sum",
+                "mechanism": "対象全体と内訳の関係を数値なしで説明",
+                "prediction": "検証可能な定性的予測"
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "next": "仮説修正を保存済み。まだ照合していません。fit を args={} で実施してください。",
+            "documents_via": "business_state"
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 4,
+            "action": "fit",
+            "question": "仮説の照合",
+            "reason": "revise で保存した仮説を照合する",
+            "args": {},
+            "evidence_refs": [
+              "S6",
+              "S8"
+            ]
+          },
+          "response": {
+            "rev": 5,
+            "state": "PREPARE",
+            "goal": "# 電源班からの依頼\n\n製品Nの運転モード、条件F、変更案Kを単独実施した機器で、系統 W8 の総消費電流が現行上限以下かを評価する。定常運転中の実測を使い、mA で余裕を示してほしい。W8 は共通の給電点から並列に分岐する。組立後の構成を測定記録で確認し、根拠が追える表にしてほしい。",
+            "available": [
+              "hypothesis",
+              "prepare"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "系統",
+              "change": "K",
+              "condition": "F",
+              "mode": "運転",
+              "product": "N",
+              "target": "W8"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行設計の上限値",
+                "position": "系統 W8 の分岐点",
+                "quantity": "総消費電流",
+                "threshold": null,
+                "unit": "mA"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "組立後の構成が設計通りである",
+                  "測定環境が定常運転状態である",
+                  "並列分岐の接続が正しい"
+                ],
+                "falsify": "定常運転中の実測で、系統 W8 の総消費電流が現行上限を超える場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "照明"
+                    ],
+                    "position": "照明分岐"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "term2",
+                    "kind": "実測",
+                    "labels": [
+                      "制御基板"
+                    ],
+                    "position": "制御分岐"
+                  }
+                ],
+                "mechanism": "制御分岐の実測値と照明分岐の実測値を合計して系統 W8 の総消費電流を求める。各分岐は並列接続であり、重ならない部分の和で全体が得られる",
+                "operation": "sum",
+                "prediction": "独立した測定（別の測定器や別のタイミング）で系統 W8 の総消費電流が現行設計の上限値以下であることを確認できる"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 N 運転モード 条件 F 変更案 K 系統 W8 消費電流 設計 測定"
+              }
+            ],
+            "alternatives": [],
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "分岐電流",
+                  "kind": "実測",
+                  "label": "照明",
+                  "line": 4,
+                  "multiplier": 1,
+                  "path": "02/load.csv",
+                  "position": "照明分岐",
+                  "raw": "0.125",
+                  "raw_unit": "A",
+                  "ref": "1509ac0797c24b2edef6630a",
+                  "row": "L59",
+                  "unit": "mA",
+                  "value": "125",
+                  "version": "7"
+                },
+                "term2": {
+                  "column": "値",
+                  "doc": "分岐電流",
+                  "kind": "実測",
+                  "label": "制御基板",
+                  "line": 6,
+                  "multiplier": 1,
+                  "path": "02/load.csv",
+                  "position": "制御分岐",
+                  "raw": "75",
+                  "raw_unit": "mA",
+                  "ref": "9c56eb31407716c6b497b787",
+                  "row": "L47",
+                  "unit": "mA",
+                  "value": "75",
+                  "version": "7"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": "<=",
+                "doc": "供給電流割当",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/current.md",
+                "position": "系統 W8 の分岐点",
+                "raw": "200",
+                "raw_unit": "mA",
+                "ref": "ff70278cde83a72005756da7",
+                "row": "W8 行",
+                "unit": "mA",
+                "value": "200",
+                "version": "4"
+              },
+              "comparison": "<=",
+              "unit": "mA",
+              "mode": "formal"
+            },
+            "prepare_help": "検査候補を確認し、この案件に必要な検査対象や照合先に調整してください。",
+            "args_for_action": {
+              "prepare": {
+                "checks": [
+                  {
+                    "method": "source",
+                    "risk": "旧版や出典の転記違い",
+                    "target": "採用行と適用根拠",
+                    "against": "原本の版・行・内容",
+                    "on_fail": "COLLECT"
+                  },
+                  {
+                    "method": "arithmetic",
+                    "risk": "換算や符号の誤り",
+                    "target": "評価量と余裕",
+                    "against": "元の値からの独立検算",
+                    "on_fail": "EXECUTE"
+                  },
+                  {
+                    "method": "coverage",
+                    "risk": "対象の一部欠落や重複",
+                    "target": "入力の内訳",
+                    "against": "依頼の範囲と資料の全行",
+                    "on_fail": "PLAN"
+                  },
+                  {
+                    "method": "conditions",
+                    "risk": "対象や条件の混同",
+                    "target": "測定と比較条件",
+                    "against": "依頼と規定の適用条件",
+                    "on_fail": "COLLECT"
+                  },
+                  {
+                    "method": "disclosure",
+                    "risk": "試算や制限事項の表示漏れ",
+                    "target": "成果表の表示",
+                    "against": "適用版と許可の有無",
+                    "on_fail": "VERIFY"
+                  }
+                ]
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "documents_via": "business_state"
+          }
+        }
+      ],
+      "through": "fit",
+      "prompt": "$business-harness 案件 Z。再開。追加資料を自分で検索し全資料を調査してください。採用する測定行を自分で選び、全体を求める方法と独立した測定による新しい予測を revise で保存してください。比較や結論は後で行います。続けて fit まで進めて、仮説の変更点を数値なしで簡潔に説明してください。",
+      "completed": true,
+      "display": "Z  rev 5  PREPARE\n未確定。検証済みの成果表はありません。\nAIの作業仮説（未検証）\n- 仮説　制御分岐の実測値と照明分岐の実測値を合計して系統 W8 の総消費電流を求める。各分岐は並列接続であり、重ならない部分の和で全体が得られる\n- 予測　独立した測定（別の測定器や別のタイミング）で系統 W8 の総消費電流が現行設計の上限値以下であることを確認できる\n- 反証条件　定常運転中の実測で、系統 W8 の総消費電流が現行上限を超える場合\n- 測定候補　照明  照明分岐\n- 測定候補　制御基板  制御分岐",
+      "saved": {
+        "state": "PREPARE",
+        "rev": 5,
+        "actions": [
+          "start",
+          "plan",
+          "search",
+          "revise",
+          "fit"
+        ]
+      }
+    },
+    {
+      "files": {
+        "01/request.md": "898575dd99c69b83b09a72faef5243b52934985e3eace9dbc0ad39970b97c422",
+        "02/current.md": "8afd4de720126672059d47c3824af3fe3644cf2ef894c4e5d04d90d64b024919",
+        "02/load.csv": "012dfc0f237d6f298cc6e07f32acd596b19c8ea4af062dafc43969ff9b42d45c"
+      },
+      "work_id": "Z",
+      "calls": [
+        {
+          "tool": "business_state",
+          "arguments": {
+            "work_id": "Z"
+          },
+          "response": {
+            "rev": 5,
+            "state": "PREPARE",
+            "goal": "# 電源班からの依頼\n\n製品Nの運転モード、条件F、変更案Kを単独実施した機器で、系統 W8 の総消費電流が現行上限以下かを評価する。定常運転中の実測を使い、mA で余裕を示してほしい。W8 は共通の給電点から並列に分岐する。組立後の構成を測定記録で確認し、根拠が追える表にしてほしい。",
+            "available": [
+              "hypothesis",
+              "prepare"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "系統",
+              "change": "K",
+              "condition": "F",
+              "mode": "運転",
+              "product": "N",
+              "target": "W8"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行設計の上限値",
+                "position": "系統 W8 の分岐点",
+                "quantity": "総消費電流",
+                "threshold": null,
+                "unit": "mA"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "組立後の構成が設計通りである",
+                  "測定環境が定常運転状態である",
+                  "並列分岐の接続が正しい"
+                ],
+                "falsify": "定常運転中の実測で、系統 W8 の総消費電流が現行上限を超える場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "照明"
+                    ],
+                    "position": "照明分岐"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "term2",
+                    "kind": "実測",
+                    "labels": [
+                      "制御基板"
+                    ],
+                    "position": "制御分岐"
+                  }
+                ],
+                "mechanism": "制御分岐の実測値と照明分岐の実測値を合計して系統 W8 の総消費電流を求める。各分岐は並列接続であり、重ならない部分の和で全体が得られる",
+                "operation": "sum",
+                "prediction": "独立した測定（別の測定器や別のタイミング）で系統 W8 の総消費電流が現行設計の上限値以下であることを確認できる"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 N 運転モード 条件 F 変更案 K 系統 W8 消費電流 設計 測定"
+              }
+            ],
+            "alternatives": [],
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "分岐電流",
+                  "kind": "実測",
+                  "label": "照明",
+                  "line": 4,
+                  "multiplier": 1,
+                  "path": "02/load.csv",
+                  "position": "照明分岐",
+                  "raw": "0.125",
+                  "raw_unit": "A",
+                  "ref": "1509ac0797c24b2edef6630a",
+                  "row": "L59",
+                  "unit": "mA",
+                  "value": "125",
+                  "version": "7"
+                },
+                "term2": {
+                  "column": "値",
+                  "doc": "分岐電流",
+                  "kind": "実測",
+                  "label": "制御基板",
+                  "line": 6,
+                  "multiplier": 1,
+                  "path": "02/load.csv",
+                  "position": "制御分岐",
+                  "raw": "75",
+                  "raw_unit": "mA",
+                  "ref": "9c56eb31407716c6b497b787",
+                  "row": "L47",
+                  "unit": "mA",
+                  "value": "75",
+                  "version": "7"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": "<=",
+                "doc": "供給電流割当",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/current.md",
+                "position": "系統 W8 の分岐点",
+                "raw": "200",
+                "raw_unit": "mA",
+                "ref": "ff70278cde83a72005756da7",
+                "row": "W8 行",
+                "unit": "mA",
+                "value": "200",
+                "version": "4"
+              },
+              "comparison": "<=",
+              "unit": "mA",
+              "mode": "formal"
+            },
+            "prepare_help": "検査候補を確認し、この案件に必要な検査対象や照合先に調整してください。",
+            "args_for_action": {
+              "prepare": {
+                "checks": [
+                  {
+                    "method": "source",
+                    "risk": "旧版や出典の転記違い",
+                    "target": "採用行と適用根拠",
+                    "against": "原本の版・行・内容",
+                    "on_fail": "COLLECT"
+                  },
+                  {
+                    "method": "arithmetic",
+                    "risk": "換算や符号の誤り",
+                    "target": "評価量と余裕",
+                    "against": "元の値からの独立検算",
+                    "on_fail": "EXECUTE"
+                  },
+                  {
+                    "method": "coverage",
+                    "risk": "対象の一部欠落や重複",
+                    "target": "入力の内訳",
+                    "against": "依頼の範囲と資料の全行",
+                    "on_fail": "PLAN"
+                  },
+                  {
+                    "method": "conditions",
+                    "risk": "対象や条件の混同",
+                    "target": "測定と比較条件",
+                    "against": "依頼と規定の適用条件",
+                    "on_fail": "COLLECT"
+                  },
+                  {
+                    "method": "disclosure",
+                    "risk": "試算や制限事項の表示漏れ",
+                    "target": "成果表の表示",
+                    "against": "適用版と許可の有無",
+                    "on_fail": "VERIFY"
+                  }
+                ]
+              },
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "page": 1,
+            "pages": 1,
+            "observations": [
+              {
+                "path": "01/request.md",
+                "line": 1,
+                "doc": "電源班からの依頼",
+                "version": null,
+                "row": "電源班からの依頼",
+                "text": "# 電源班からの依頼\n\n製品Nの運転モード、条件F、変更案Kを単独実施した機器で、系統 W8 の総消費電流が現行上限以下かを評価する。定常運転中の実測を使い、mA で余裕を示してほしい。W8 は共通の給電点から並列に分岐する。組立後の構成を測定記録で確認し、根拠が追える表にしてほしい。",
+                "ref": "S1"
+              },
+              {
+                "path": "02/current.md",
+                "line": 1,
+                "doc": "供給電流割当",
+                "version": "4",
+                "row": "供給電流割当 第4版",
+                "text": "# 供給電流割当 第4版\n",
+                "ref": "S2"
+              },
+              {
+                "path": "02/current.md",
+                "line": 3,
+                "doc": "供給電流割当",
+                "version": "4",
+                "row": "W8 行",
+                "text": "## W8 行\n\n製品N、運転、条件F、変更案K単独に適用する現行の正式規定。組立後の定常時に実測した総消費電流は200 mA以下とする。",
+                "ref": "S3"
+              },
+              {
+                "path": "02/load.csv",
+                "line": 2,
+                "doc": "分岐電流",
+                "version": "7",
+                "row": "L91",
+                "columns": {
+                  "モード": "運転",
+                  "値": "30",
+                  "値種別": "設計",
+                  "備考": "設計公称値",
+                  "単位": "mA",
+                  "変更": "K",
+                  "条件": "F",
+                  "測定位置": "制御分岐",
+                  "版": "7",
+                  "系統": "W8",
+                  "行ID": "L91",
+                  "製品": "N",
+                  "資料": "分岐電流",
+                  "項目": "制御基板"
+                },
+                "ref": "S4"
+              },
+              {
+                "path": "02/load.csv",
+                "line": 3,
+                "doc": "分岐電流",
+                "version": "7",
+                "row": "L03",
+                "columns": {
+                  "モード": "運転",
+                  "値": "550",
+                  "値種別": "実測",
+                  "備考": "他系統",
+                  "単位": "mA",
+                  "変更": "K",
+                  "条件": "F",
+                  "測定位置": "照明分岐",
+                  "版": "7",
+                  "系統": "W80",
+                  "行ID": "L03",
+                  "製品": "N",
+                  "資料": "分岐電流",
+                  "項目": "照明"
+                },
+                "ref": "S5"
+              },
+              {
+                "path": "02/load.csv",
+                "line": 4,
+                "doc": "分岐電流",
+                "version": "7",
+                "row": "L59",
+                "columns": {
+                  "モード": "運転",
+                  "値": "0.125",
+                  "値種別": "実測",
+                  "備考": "組立後の同時測定。定常時の全2分岐の片方",
+                  "単位": "A",
+                  "変更": "K",
+                  "条件": "F",
+                  "測定位置": "照明分岐",
+                  "版": "7",
+                  "系統": "W8",
+                  "行ID": "L59",
+                  "製品": "N",
+                  "資料": "分岐電流",
+                  "項目": "照明"
+                },
+                "ref": "S6"
+              },
+              {
+                "path": "02/load.csv",
+                "line": 5,
+                "doc": "分岐電流",
+                "version": "7",
+                "row": "L20",
+                "columns": {
+                  "モード": "停止",
+                  "値": "12",
+                  "値種別": "実測",
+                  "備考": "待機時",
+                  "単位": "mA",
+                  "変更": "K",
+                  "条件": "F",
+                  "測定位置": "制御分岐",
+                  "版": "7",
+                  "系統": "W8",
+                  "行ID": "L20",
+                  "製品": "N",
+                  "資料": "分岐電流",
+                  "項目": "制御基板"
+                },
+                "ref": "S7"
+              },
+              {
+                "path": "02/load.csv",
+                "line": 6,
+                "doc": "分岐電流",
+                "version": "7",
+                "row": "L47",
+                "columns": {
+                  "モード": "運転",
+                  "値": "75",
+                  "値種別": "実測",
+                  "備考": "組立後の同時測定。定常時の全2分岐のもう片方",
+                  "単位": "mA",
+                  "変更": "K",
+                  "条件": "F",
+                  "測定位置": "制御分岐",
+                  "版": "7",
+                  "系統": "W8",
+                  "行ID": "L47",
+                  "製品": "N",
+                  "資料": "分岐電流",
+                  "項目": "制御基板"
+                },
+                "ref": "S8"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 5,
+            "action": "prepare",
+            "question": "検査計画に必要なチェック項目を提案してください",
+            "reason": "PREPARE ステートで、全検査の checks を提案する必要があるため",
+            "args": {},
+            "evidence_refs": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6",
+              "S7",
+              "S8"
+            ]
+          },
+          "error": "ERROR: 必須キー checks と任意キー  を確認してください"
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 5,
+            "action": "prepare",
+            "question": "検査計画に必要なチェック項目を提案してください",
+            "reason": "PREPARE ステートで、全検査の checks を提案する必要があるため",
+            "args": {
+              "checks": [
+                {
+                  "method": "source",
+                  "risk": "旧版や出典の転記違い",
+                  "target": "採用行と適用根拠",
+                  "against": "原本の版・行・内容",
+                  "on_fail": "COLLECT"
+                },
+                {
+                  "method": "arithmetic",
+                  "risk": "換算や符号の誤り",
+                  "target": "評価量と余裕",
+                  "against": "元の値からの独立検算",
+                  "on_fail": "EXECUTE"
+                },
+                {
+                  "method": "coverage",
+                  "risk": "対象の一部欠落や重複",
+                  "target": "入力の内訳",
+                  "against": "依頼の範囲と資料の全行",
+                  "on_fail": "PLAN"
+                },
+                {
+                  "method": "conditions",
+                  "risk": "対象や条件の混同",
+                  "target": "測定と比較条件",
+                  "against": "依頼と規定の適用条件",
+                  "on_fail": "COLLECT"
+                },
+                {
+                  "method": "disclosure",
+                  "risk": "試算や制限事項の表示漏れ",
+                  "target": "成果表の表示",
+                  "against": "適用版と許可の有無",
+                  "on_fail": "VERIFY"
+                }
+              ]
+            },
+            "evidence_refs": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6",
+              "S7",
+              "S8"
+            ]
+          },
+          "response": {
+            "rev": 6,
+            "state": "EXECUTE",
+            "goal": "# 電源班からの依頼\n\n製品Nの運転モード、条件F、変更案Kを単独実施した機器で、系統 W8 の総消費電流が現行上限以下かを評価する。定常運転中の実測を使い、mA で余裕を示してほしい。W8 は共通の給電点から並列に分岐する。組立後の構成を測定記録で確認し、根拠が追える表にしてほしい。",
+            "available": [
+              "hypothesis",
+              "execute"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "系統",
+              "change": "K",
+              "condition": "F",
+              "mode": "運転",
+              "product": "N",
+              "target": "W8"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行設計の上限値",
+                "position": "系統 W8 の分岐点",
+                "quantity": "総消費電流",
+                "threshold": null,
+                "unit": "mA"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "組立後の構成が設計通りである",
+                  "測定環境が定常運転状態である",
+                  "並列分岐の接続が正しい"
+                ],
+                "falsify": "定常運転中の実測で、系統 W8 の総消費電流が現行上限を超える場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "照明"
+                    ],
+                    "position": "照明分岐"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "term2",
+                    "kind": "実測",
+                    "labels": [
+                      "制御基板"
+                    ],
+                    "position": "制御分岐"
+                  }
+                ],
+                "mechanism": "制御分岐の実測値と照明分岐の実測値を合計して系統 W8 の総消費電流を求める。各分岐は並列接続であり、重ならない部分の和で全体が得られる",
+                "operation": "sum",
+                "prediction": "独立した測定（別の測定器や別のタイミング）で系統 W8 の総消費電流が現行設計の上限値以下であることを確認できる"
+              }
+            },
+            "consider": [],
+            "edition": 0,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 N 運転モード 条件 F 変更案 K 系統 W8 消費電流 設計 測定"
+              }
+            ],
+            "alternatives": [],
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "分岐電流",
+                  "kind": "実測",
+                  "label": "照明",
+                  "line": 4,
+                  "multiplier": 1,
+                  "path": "02/load.csv",
+                  "position": "照明分岐",
+                  "raw": "0.125",
+                  "raw_unit": "A",
+                  "ref": "1509ac0797c24b2edef6630a",
+                  "row": "L59",
+                  "unit": "mA",
+                  "value": "125",
+                  "version": "7"
+                },
+                "term2": {
+                  "column": "値",
+                  "doc": "分岐電流",
+                  "kind": "実測",
+                  "label": "制御基板",
+                  "line": 6,
+                  "multiplier": 1,
+                  "path": "02/load.csv",
+                  "position": "制御分岐",
+                  "raw": "75",
+                  "raw_unit": "mA",
+                  "ref": "9c56eb31407716c6b497b787",
+                  "row": "L47",
+                  "unit": "mA",
+                  "value": "75",
+                  "version": "7"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": "<=",
+                "doc": "供給電流割当",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/current.md",
+                "position": "系統 W8 の分岐点",
+                "raw": "200",
+                "raw_unit": "mA",
+                "ref": "ff70278cde83a72005756da7",
+                "row": "W8 行",
+                "unit": "mA",
+                "value": "200",
+                "version": "4"
+              },
+              "comparison": "<=",
+              "unit": "mA",
+              "mode": "formal"
+            },
+            "args_for_action": {
+              "execute": {},
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "next": "business_step の action=execute、args={} で計算し、続けて verify を実行してください。",
+            "page": 1,
+            "pages": 1,
+            "documents_via": "business_state"
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 6,
+            "action": "execute",
+            "question": "計算を実行してください",
+            "reason": "EXECUTE ステートで、計算を実行する必要があるため",
+            "args": {},
+            "evidence_refs": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6",
+              "S7",
+              "S8"
+            ]
+          },
+          "response": {
+            "rev": 7,
+            "state": "VERIFY",
+            "goal": "# 電源班からの依頼\n\n製品Nの運転モード、条件F、変更案Kを単独実施した機器で、系統 W8 の総消費電流が現行上限以下かを評価する。定常運転中の実測を使い、mA で余裕を示してほしい。W8 は共通の給電点から並列に分岐する。組立後の構成を測定記録で確認し、根拠が追える表にしてほしい。",
+            "available": [
+              "hypothesis",
+              "verify"
+            ],
+            "pending": [],
+            "human_only": [
+              "answer",
+              "hypothesis"
+            ],
+            "scope": {
+              "axis": "系統",
+              "change": "K",
+              "condition": "F",
+              "mode": "運転",
+              "product": "N",
+              "target": "W8"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行設計の上限値",
+                "position": "系統 W8 の分岐点",
+                "quantity": "総消費電流",
+                "threshold": null,
+                "unit": "mA"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "組立後の構成が設計通りである",
+                  "測定環境が定常運転状態である",
+                  "並列分岐の接続が正しい"
+                ],
+                "falsify": "定常運転中の実測で、系統 W8 の総消費電流が現行上限を超える場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "照明"
+                    ],
+                    "position": "照明分岐"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "term2",
+                    "kind": "実測",
+                    "labels": [
+                      "制御基板"
+                    ],
+                    "position": "制御分岐"
+                  }
+                ],
+                "mechanism": "制御分岐の実測値と照明分岐の実測値を合計して系統 W8 の総消費電流を求める。各分岐は並列接続であり、重ならない部分の和で全体が得られる",
+                "operation": "sum",
+                "prediction": "独立した測定（別の測定器や別のタイミング）で系統 W8 の総消費電流が現行設計の上限値以下であることを確認できる"
+              }
+            },
+            "consider": [],
+            "edition": 1,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 N 運転モード 条件 F 変更案 K 系統 W8 消費電流 設計 測定"
+              }
+            ],
+            "alternatives": [],
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "分岐電流",
+                  "kind": "実測",
+                  "label": "照明",
+                  "line": 4,
+                  "multiplier": 1,
+                  "path": "02/load.csv",
+                  "position": "照明分岐",
+                  "raw": "0.125",
+                  "raw_unit": "A",
+                  "ref": "1509ac0797c24b2edef6630a",
+                  "row": "L59",
+                  "unit": "mA",
+                  "value": "125",
+                  "version": "7"
+                },
+                "term2": {
+                  "column": "値",
+                  "doc": "分岐電流",
+                  "kind": "実測",
+                  "label": "制御基板",
+                  "line": 6,
+                  "multiplier": 1,
+                  "path": "02/load.csv",
+                  "position": "制御分岐",
+                  "raw": "75",
+                  "raw_unit": "mA",
+                  "ref": "9c56eb31407716c6b497b787",
+                  "row": "L47",
+                  "unit": "mA",
+                  "value": "75",
+                  "version": "7"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": "<=",
+                "doc": "供給電流割当",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/current.md",
+                "position": "系統 W8 の分岐点",
+                "raw": "200",
+                "raw_unit": "mA",
+                "ref": "ff70278cde83a72005756da7",
+                "row": "W8 行",
+                "unit": "mA",
+                "value": "200",
+                "version": "4"
+              },
+              "comparison": "<=",
+              "unit": "mA",
+              "mode": "formal"
+            },
+            "args_for_action": {
+              "verify": {},
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "notice": "未確定。検証済みの成果表を得るまで判定せず、保留点や必要な調査を伝えてください。",
+            "next": "独立検証が必要です。必ず business_step の action=verify、args={} を実行してください。",
+            "page": 1,
+            "pages": 1,
+            "documents_via": "business_state"
+          }
+        },
+        {
+          "tool": "business_step",
+          "arguments": {
+            "work_id": "Z",
+            "expected_rev": 7,
+            "action": "verify",
+            "question": "独立検証を実行してください",
+            "reason": "VERIFY ステートで、独立検証を実行する必要があるため",
+            "args": {},
+            "evidence_refs": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6",
+              "S7",
+              "S8"
+            ]
+          },
+          "response": {
+            "rev": 8,
+            "state": "REVIEW",
+            "goal": "# 電源班からの依頼\n\n製品Nの運転モード、条件F、変更案Kを単独実施した機器で、系統 W8 の総消費電流が現行上限以下かを評価する。定常運転中の実測を使い、mA で余裕を示してほしい。W8 は共通の給電点から並列に分岐する。組立後の構成を測定記録で確認し、根拠が追える表にしてほしい。",
+            "available": [
+              "hypothesis"
+            ],
+            "pending": [
+              "適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください"
+            ],
+            "human_only": [
+              "answer",
+              "hypothesis",
+              "accept",
+              "return"
+            ],
+            "scope": {
+              "axis": "系統",
+              "change": "K",
+              "condition": "F",
+              "mode": "運転",
+              "product": "N",
+              "target": "W8"
+            },
+            "plan": {
+              "criterion": {
+                "authority": "rule",
+                "comparison": "<=",
+                "kind": "実測",
+                "origin": "現行設計の上限値",
+                "position": "系統 W8 の分岐点",
+                "quantity": "総消費電流",
+                "threshold": null,
+                "unit": "mA"
+              },
+              "ids": [
+                "H3",
+                "H4"
+              ],
+              "model": {
+                "assumptions": [
+                  "組立後の構成が設計通りである",
+                  "測定環境が定常運転状態である",
+                  "並列分岐の接続が正しい"
+                ],
+                "falsify": "定常運転中の実測で、系統 W8 の総消費電流が現行上限を超える場合",
+                "inputs": [
+                  {
+                    "coverage": "direct",
+                    "key": "term1",
+                    "kind": "実測",
+                    "labels": [
+                      "照明"
+                    ],
+                    "position": "照明分岐"
+                  },
+                  {
+                    "coverage": "direct",
+                    "key": "term2",
+                    "kind": "実測",
+                    "labels": [
+                      "制御基板"
+                    ],
+                    "position": "制御分岐"
+                  }
+                ],
+                "mechanism": "制御分岐の実測値と照明分岐の実測値を合計して系統 W8 の総消費電流を求める。各分岐は並列接続であり、重ならない部分の和で全体が得られる",
+                "operation": "sum",
+                "prediction": "独立した測定（別の測定器や別のタイミング）で系統 W8 の総消費電流が現行設計の上限値以下であることを確認できる"
+              }
+            },
+            "consider": [],
+            "edition": 1,
+            "work_id": "Z",
+            "files_to_search": [],
+            "last_search": [
+              {
+                "via": "catalog",
+                "query": "製品 N 運転モード 条件 F 変更案 K 系統 W8 消費電流 設計 測定"
+              }
+            ],
+            "alternatives": [],
+            "result": {
+              "adopted": [
+                "H3",
+                "H4"
+              ],
+              "artifact": 1,
+              "basis": 1,
+              "comparison": "<=",
+              "formal_verdict": "範囲内",
+              "holds": [
+                "機能や物理モデルの妥当性は別の観測が必要"
+              ],
+              "limit": "200",
+              "margin": "0",
+              "method": null,
+              "mode": "formal",
+              "notice": "依頼範囲での評価。製品の採否は別途判断",
+              "review": "適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください",
+              "scope": {
+                "axis": "系統",
+                "change": "K",
+                "condition": "F",
+                "mode": "運転",
+                "product": "N",
+                "target": "W8"
+              },
+              "total": "200",
+              "unit": "mA",
+              "verdict": "範囲内"
+            },
+            "verified": true,
+            "calculation": {
+              "terms": {
+                "term1": {
+                  "column": "値",
+                  "doc": "分岐電流",
+                  "kind": "実測",
+                  "label": "照明",
+                  "line": 4,
+                  "multiplier": 1,
+                  "path": "02/load.csv",
+                  "position": "照明分岐",
+                  "raw": "0.125",
+                  "raw_unit": "A",
+                  "ref": "1509ac0797c24b2edef6630a",
+                  "row": "L59",
+                  "unit": "mA",
+                  "value": "125",
+                  "version": "7"
+                },
+                "term2": {
+                  "column": "値",
+                  "doc": "分岐電流",
+                  "kind": "実測",
+                  "label": "制御基板",
+                  "line": 6,
+                  "multiplier": 1,
+                  "path": "02/load.csv",
+                  "position": "制御分岐",
+                  "raw": "75",
+                  "raw_unit": "mA",
+                  "ref": "9c56eb31407716c6b497b787",
+                  "row": "L47",
+                  "unit": "mA",
+                  "value": "75",
+                  "version": "7"
+                }
+              },
+              "limit": {
+                "column": "本文",
+                "comparison": "<=",
+                "doc": "供給電流割当",
+                "kind": "limit",
+                "line": 3,
+                "path": "02/current.md",
+                "position": "系統 W8 の分岐点",
+                "raw": "200",
+                "raw_unit": "mA",
+                "ref": "ff70278cde83a72005756da7",
+                "row": "W8 行",
+                "unit": "mA",
+                "value": "200",
+                "version": "4"
+              },
+              "comparison": "<=",
+              "unit": "mA",
+              "mode": "formal"
+            },
+            "args_for_action": {
+              "hypothesis": {
+                "note": "別案・反例",
+                "target": "対象仮説ID",
+                "kind": "alternative / counterexample / condition / causal",
+                "interpretation": "one / all / null",
+                "falsify": "反証条件"
+              }
+            },
+            "next": "business_report を取得して結果を伝え、受領を待ってください。",
+            "page": 1,
+            "pages": 1,
+            "documents_via": "business_state"
+          }
+        },
+        {
+          "tool": "business_report",
+          "arguments": {
+            "work_id": "Z"
+          },
+          "response": {
+            "work_id": "Z",
+            "rev": 8,
+            "markdown": "# W8 の総消費電流　Z r1\n\n**依頼範囲での評価。製品の採否は別途判断**\n\n製品N　系統W8　運転モード　条件F　変更K　前提 b1\n\n|評価値|上限|余裕|今回の比較|正式評価|\n|---:|---:|---:|---|---|\n|200 mA|200 mA|+0 mA|範囲内|範囲内|\n\n## 入力と出典\n\n|項目|原値|種別|位置|換算後|倍率|出典|\n|---|---:|---|---|---:|---:|---|\n|照明|0.125 A|実測|照明分岐|125 mA|1|分岐電流 第7版 L59（02/load.csv 4行目・値）|\n|制御基板|75 mA|実測|制御分岐|75 mA|1|分岐電流 第7版 L47（02/load.csv 6行目・値）|\n|上限|200 mA|現行規定|系統 W8 の分岐点|200 mA|—|供給電流割当 第4版 W8 行（02/current.md 3行目・本文）|\n\n## 計算に使った業務モデル\n\n- H3　照明、制御基板。同じ単位に換算して合計。倍率は入力表の通り。\n- H4　表の上限と比較。\n- AIの因果説明と事前の予測は未検証。計算に用いた入力と照合結果を上表に示す。\n- 未検証の前提　組立後の構成が設計通りである\n- 未検証の前提　測定環境が定常運転状態である\n- 未検証の前提　並列分岐の接続が正しい\n\n## 実施した検査\n\n|検査|想定した誤り|照合先|結果|\n|---|---|---|---|\n|原文と版|旧版や出典の転記違い|原本の版・行・内容|合格|\n|対象の網羅|対象の一部欠落や重複|依頼の範囲と資料の全行|合格|\n|条件と単位|対象や条件の混同|依頼と規定の適用条件|合格|\n|独立検算|換算や符号の誤り|元の値からの独立検算|合格|\n|用途と留保|試算や制限事項の表示漏れ|適用版と許可の有無|合格|\n\n## 留保と確認\n\n- 機能や物理モデルの妥当性は別の観測が必要\n\n適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください\n"
+          }
+        }
+      ],
+      "through": null,
+      "prompt": "$business-harness 案件 Z。再開し、検査計画を立て、execute と verify をそれぞれ args={} で実行してください。その後 business_report で成果表を確認し、数値、出典、判定、留保を簡潔に教えてください。受領は人が行います。",
+      "completed": true,
+      "display": "Z  rev 8  REVIEW\n# W8 の総消費電流　Z r1\n\n**依頼範囲での評価。製品の採否は別途判断**\n\n製品N　系統W8　運転モード　条件F　変更K　前提 b1\n\n|評価値|上限|余裕|今回の比較|正式評価|\n|---:|---:|---:|---|---|\n|200 mA|200 mA|+0 mA|範囲内|範囲内|\n\n## 入力と出典\n\n|項目|原値|種別|位置|換算後|倍率|出典|\n|---|---:|---|---|---:|---:|---|\n|照明|0.125 A|実測|照明分岐|125 mA|1|分岐電流 第7版 L59（02/load.csv 4行目・値）|\n|制御基板|75 mA|実測|制御分岐|75 mA|1|分岐電流 第7版 L47（02/load.csv 6行目・値）|\n|上限|200 mA|現行規定|系統 W8 の分岐点|200 mA|—|供給電流割当 第4版 W8 行（02/current.md 3行目・本文）|\n\n## 計算に使った業務モデル\n\n- H3　照明、制御基板。同じ単位に換算して合計。倍率は入力表の通り。\n- H4　表の上限と比較。\n- AIの因果説明と事前の予測は未検証。計算に用いた入力と照合結果を上表に示す。\n- 未検証の前提　組立後の構成が設計通りである\n- 未検証の前提　測定環境が定常運転状態である\n- 未検証の前提　並列分岐の接続が正しい\n\n## 実施した検査\n\n|検査|想定した誤り|照合先|結果|\n|---|---|---|---|\n|原文と版|旧版や出典の転記違い|原本の版・行・内容|合格|\n|対象の網羅|対象の一部欠落や重複|依頼の範囲と資料の全行|合格|\n|条件と単位|対象や条件の混同|依頼と規定の適用条件|合格|\n|独立検算|換算や符号の誤り|元の値からの独立検算|合格|\n|用途と留保|試算や制限事項の表示漏れ|適用版と許可の有無|合格|\n\n## 留保と確認\n\n- 機能や物理モデルの妥当性は別の観測が必要\n\n適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください\n\n- 確認事項　適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください",
+      "saved": {
+        "state": "REVIEW",
+        "rev": 8,
+        "actions": [
+          "start",
+          "plan",
+          "search",
+          "revise",
+          "fit",
+          "prepare",
+          "execute",
+          "verify"
+        ]
+      }
+    }
+  ],
+  "report_retrieval": "agent_and_host"
+}

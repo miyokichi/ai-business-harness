@@ -47,6 +47,19 @@ def validate_claims(w, args, refs, rows, candidate):
                 "原資料の値・単位・範囲・値種別・項目と一致しません")
 
 
+def uncovered(rows, scope, cond, terms):
+    """Same-scope quantities omitted by the proposed measurement model."""
+    labels = {label for inp in terms for label in inp["labels"]}
+    for o in rows:
+        cols = o["columns"]
+        label = cols.get("項目") or cols.get("ラベル")
+        if (inputs.csv_scope(cols, scope) and cols.get("値種別") == cond["kind"] and label
+                and label not in labels and cols.get("単位") in inputs.SCALES and
+                cond["unit"] in inputs.SCALES and
+                inputs.SCALES[cols["単位"]][0] == inputs.SCALES[cond["unit"]][0]):
+            yield label
+
+
 def analyze(w, rows):
     m, c = w["plan"]["ids"]
     cond = w["plan"]["criterion"]
@@ -96,15 +109,8 @@ def analyze(w, rows):
             conflicts.append(slot + " の同一範囲に複数の観測。版と採用対象の確認")
         else:
             used[slot] = options[0]
-    labels = {label for inp in model["inputs"] for label in inp["labels"]}
-    for o in rows:
-        cols = o["columns"]
-        label = cols.get("項目") or cols.get("ラベル")
-        if (inputs.csv_scope(cols, scope) and cols.get("値種別") == cond["kind"] and label
-                and label not in labels and cols.get("単位") in inputs.SCALES and
-                cond["unit"] in inputs.SCALES and
-                inputs.SCALES[cols["単位"]][0] == inputs.SCALES[cond["unit"]][0]):
-            missing.append(f"同一条件の {label} が入力一覧にない。仮説と内訳を再確認")
+    for label in uncovered(rows, scope, cond, model["inputs"]):
+        missing.append(f"同一条件の {label} が入力一覧にない。仮説と内訳を再確認")
     sensitivity = method = new_span = None
     assumptions = model["assumptions"]
     selected = m

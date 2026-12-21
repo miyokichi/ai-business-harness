@@ -52,16 +52,25 @@ def export(w):
                     f" の旧値 {cell(old['columns']['値'])} {cell(old['columns']['単位'])} を置換。"]
     if method := result.get("method"):
         out += ["", cell(method["reason"]) + "　" + cell(where(method))]
-    out.extend(["", "## 仮説の適用", ""])
-    for key in result["adopted"]:
-        body = next(h["body"] for h in w["hypotheses"] if h["id"] == key)
-        out.append(f"- 採用 {key}　" + cell(body.get("mechanism") or body.get("note") or body.get("origin")))
+    operation = w["plan"]["model"].get("operation")
+    if operation:
+        out.extend(["", "## 計算に使った業務モデル", ""])
+        terms = [cell(r["label"]) for r in result["rows"] if r.get("label")]
+        method = "同じ単位に換算して合計" if operation == "sum" else "単一の測定項目を使用"
+        out += [f"- {result['adopted'][0]}　{'、'.join(terms)}。{method}。倍率は入力表の通り。",
+                f"- {result['adopted'][1]}　表の{rule}と比較。",
+                "- AIの因果説明と事前の予測は未検証。計算に用いた入力と照合結果を上表に示す。"]
+    else:
+        out.extend(["", "## 仮説の適用", ""])
+        for key in result["adopted"]:
+            body = next(h["body"] for h in w["hypotheses"] if h["id"] == key)
+            out.append(f"- 採用 {key}　" + cell(body.get("mechanism") or body.get("note") or body.get("origin")))
     for b in result["rejected"]:
         old = next(h["body"] for h in w["hypotheses"] if h["id"] == b["hypothesis"])
         title = old.get("note") or old.get("prediction")
         out.append(f"- 棄却 {b['hypothesis']}「{cell(title)}」　{cell(b['reason'])}　{cell(where(b))}")
     for text in result["assumptions"]:
-        out.append("- 前提　" + cell(text))
+        out.append(("- 未検証の前提　" if operation else "- 前提　") + cell(text))
     return finish(w, out)
 
 
@@ -115,6 +124,9 @@ def timing(w, out):
                          ("原因候補", u["causes"]), ("次の観測", u["next_observations"])):
         out.extend(f"- {label}　{cell(t)}" for t in items)
     for item in u.get("diagnoses", []):
+        if "direction" in item:
+            direction = "早い" if item["direction"] == "earlier" else "遅い"
+            out.append(f"- 観測と予測　{cell(item['change'])} の初回到達は予測より{direction}。")
         out.append("- 未検証の修正案　" + cell(item["revision"]))
     for item in w.get("reassessments", []):
         timing = "既知の波形に対する事後比較" if item["after_observation"] else "波形取得前の修正"
