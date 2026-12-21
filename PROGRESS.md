@@ -115,3 +115,9 @@ cases/drop の依頼だけで Codex が仮説を作成。次に資料を2件追�
 03:22 UTC　Little Agent は [999e596](https://github.com/miyokichi/little_agent/commit/999e596f7f60b3156cddf70b3d5fb602ecb154e9)。標準のテストは309件中308合格・1スキップ、pytest は415合格・2スキップ。対象IDの明示と検査計画の書式を補足した後も、実モデルが分岐電流で誤った参照・設計値・検証前の成果表取得を拒否され、正しい実測2行を選んで検証と報告に到達。最後の追試は開発中の確認で、公開4件の成績には加えていない。
 
 最終の公開用ファイルから空の場所に展開したハーネスで `python -m unittest discover -v` を再実行。3.12 と 3.15 は各129件合格。`python acceptance.py --out practice/stages` の8段階、`python mutation_test.py` の3種（保存済みJSONと内容一致）、`python replay_ai.py --strict` と `python replay_ai.py --case drop --strict`、`python replay_little_agent.py` の4試行と改訂試験、旧版デモが成功した。詳細は [検証報告](VERIFICATION.md)。GitHub に公開する2リポジトリの内容を照合し、モデル本体と検証用の一時ファイルは削除する。
+
+### Little Agent 連携の公開と再開点（2026-12-21 03:25 UTC）
+
+**実装・実モデル試行・公開確認を完了。** [Little Agent](https://github.com/miyokichi/little_agent/commit/999e596f7f60b3156cddf70b3d5fb602ecb154e9) と [業務ハーネス](https://github.com/miyokichi/ai-business-harness/commit/c350d1a94386458024ed12a1f48d01f2becd6eae) の両方を公開 main に反映。GitHub から認証を使わずに両リポジトリを取得し、コミットを照合した。新規仮想環境にインストールし、専用プロファイルの生成、連携テスト8件、ハーネス129件、Little Agent の4試行と訂正1件の再生がすべて成功。公開版取得後の確認には実モデルを使っていない。
+
+実機の既存推論先は再確認時も接続拒否のため未検証。個人の設定は維持した。試験中だけのローカル推論サーバーは停止し、`.work` の一時モデル、検証用DBとコピーを削除した。推論用にモデルを同梱していない。利用を再開する際は [導入手順](integrations/little_agent/README.md) を参照。モデルなしでは `python replay_little_agent.py`、個別案件の保存済みの状態は Little Agent で `python -m little_agent.business_harness --case ID` から確認できる。新規の業務判断や受領は行っていない。
