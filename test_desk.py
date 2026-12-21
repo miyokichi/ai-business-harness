@@ -4,7 +4,10 @@ import ast
 from contextlib import closing
 from http.client import HTTPConnection
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 from threading import Event, Thread
 import unittest
@@ -23,6 +26,49 @@ CASES = Path(__file__).parent / "cases"
 
 def upload(path, name=None, **extra):
     return dict(name=name or path.name, data=b64encode(path.read_bytes()).decode(), **extra)
+
+
+class WindowsLauncher(unittest.TestCase):
+    root = Path(__file__).resolve().parent
+    names = ("start.cmd", "業務ハーネスを開く.cmd")
+
+    def test_batch_files_keep_ascii_and_crlf(self):
+        # Check actual bytes, including on systems where Git normally writes LF.
+        for name in self.names:
+            with self.subTest(name=name):
+                raw = (self.root / name).read_bytes()
+                self.assertTrue(raw.isascii())
+                self.assertTrue(raw.endswith(b"\r\n"))
+                self.assertEqual(raw, b"".join(line + b"\r\n" for line in raw.splitlines()))
+
+    @unittest.skipUnless(os.name == "nt", "requires Windows cmd.exe")
+    def test_launch_from_japanese_path(self):
+        cmd = Path(os.environ["SystemRoot"]) / "System32" / "cmd.exe"
+        hidden = subprocess.STARTUPINFO()
+        hidden.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        hidden.wShowWindow = subprocess.SW_HIDE
+        env = os.environ.copy()
+        for key in ("PYTHONPATH", "PYTHONUTF8", "PYTHONIOENCODING"):
+            env.pop(key, None)
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "業務 ハーネス (試験)"
+            folder.mkdir()
+            for name in (*self.names, "harness.py"):
+                shutil.copyfile(self.root / name, folder / name)
+            for name in ("desk", "workloop"):
+                shutil.copytree(self.root / name, folder / name, ignore=shutil.ignore_patterns("__pycache__"))
+            for name in self.names:
+                for page in (932, 65001):
+                    with self.subTest(name=name, page=page):
+                        # Change only the child console's code page. --help exercises
+                        # argument forwarding and imports without opening a browser.
+                        result = subprocess.run(
+                            f'"{cmd}" /d /s /c "chcp {page} >nul && "{folder / name}" --help"',
+                            executable=str(cmd), cwd=tmp, env=env, startupinfo=hidden,
+                            creationflags=subprocess.CREATE_NEW_CONSOLE, stdin=subprocess.DEVNULL,
+                            capture_output=True, timeout=20)
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertIn("業務ハーネスをこのPCで開く", result.stdout.decode("utf-8"))
 
 
 class DeskCase(unittest.TestCase):

@@ -7,5 +7,6 @@ reports/** -text
 # The recorded Windows correction was supplied with CRLF and is checked by SHA-256.
 reports/little-agent/correction/voltages.csv whitespace=cr-at-eol
 *.gz binary
-*.cmd text eol=crlf
+# Store the actual CRLF bytes so ZIP downloads and Git checkouts match.
+*.cmd -text !eol whitespace=cr-at-eol
 *.png binary

@@ -141,3 +141,17 @@ cases/drop の依頼だけで Codex が仮説を作成。次に資料を2件追�
 **実装と公開用の検証を完了。** 公開対象167ファイルだけを空のフォルダへ再展開し、Python 3.12.14 と 3.15.2 で `python -m unittest discover -v` 各147件合格（従来129件と追加18件）。`python checks/desk_browser.py`、Windows起動・再開、`acceptance.py` 全8段階、`mutation_test.py` 3種、`replay_ai.py --strict` の2ケース、`replay_little_agent.py` 5件、`demo.py` に合格。既存の `harness.py`、`workloop`、CLI、Skill、Little Agent 本体に変更なし。ローカル専用の画面はハーネス側だけで提供する。
 
 公開先は [ai-business-harness の main](https://github.com/miyokichi/ai-business-harness/tree/main/desk)。再開は `業務ハーネスを開く.cmd` または `python -m desk` で一覧から案件を選ぶ。試すだけなら「サンプルを試す」を使用。AIを使う際は Little Agent に設定した推論先が稼働していることが必要。動作と未検証範囲は [検証記録](reports/desk/README.md) を参照。利用者の受領・試算許可は実施していない。追加の人の判断待ちはない。
+
+### Windows の起動時の文字化け（2026-12-21 19:19 UTC）
+
+`a3a811e` の手元の起動ファイル（LF）を日本語版 Windows の `cmd.exe` から実行し、行の断片がコマンド扱いになり、文字化けと終了コード1になる問題を再現。ファイル名・フォルダ名と本文を維持し、改行だけが異なる Git 展開版（CRLF）は起動に成功。以前は展開時に改行が変換されており、手元に残った不具合の検出が漏れた。
+
+`start.cmd` を追加し、従来の日本語名からも同じ処理を呼び出す。起動ファイルはASCIIのみ、文字コードの切り替えは廃止し、PythonにUTF-8を指定。Gitの保管時にもCRLFの実バイトを維持する。修正後に両方の名前でCP932・65001のヘルプ表示を確認。次に通常起動と日本語の操作、ZIP・Gitでの改行と回帰テストを確認する。
+
+### Windows 起動修正の完了と再開点（2026-12-21 19:26 UTC）
+
+**修正・検証完了。** エクスプローラーで [start.cmd](start.cmd) をダブルクリックする。従来の [業務ハーネスを開く.cmd](業務ハーネスを開く.cmd) も使える。フォルダ名・Windows の言語設定・既存の案件を変更する必要はない。画面、業務ロジック、Little Agent の接続方法は変更していない。
+
+- 手元、Git 展開、ZIP 展開で2つの起動ファイルのバイト列が一致。日本語・空白・括弧を含むパスで検証。Windows のコンソールを分け、CP932 と 65001 のそれぞれで実際に表示された案内と作業先を読み取り、日本語が一致し、コードページも変わらないことを確認した。
+- 既定ブラウザへの引き渡し先だけを試験用に差し替え、起動URLと表示URLの一致を確認。隔離した Chrome で日本語の案件と資料の作成・再読み込み・終了・別の起動ファイルからの再開・本文の照合に成功。Git 版と ZIP 版は試験用のユーザーホームから引数なしで起動した。手元の起動ファイル経由で `checks/desk_browser.cjs` のデスクトップ・狭幅の操作にも合格。利用者のデータは試験に使用していない。
+- 改行を含むファイルの実バイトと、Windows での2つの起動ファイルの実行を [自動テスト](test_desk.py) に追加。`python -m unittest discover -v` は Windows の Python 3.12.14 と 3.15.2 で各149件合格。
