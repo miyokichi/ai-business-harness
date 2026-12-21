@@ -1,0 +1,11 @@
+{
+  "id": "W2",
+  "op": "evidence",
+  "rev": 3,
+  "role": "support",
+  "scope": "製品A / P7 / 読出し / 条件K",
+  "slot": "load",
+  "source": "負荷表v2 行5",
+  "unit": "fF",
+  "value": 100
+}

@@ -1,0 +1,11 @@
+{
+  "id": "W1",
+  "op": "evidence",
+  "rev": 3,
+  "role": "support",
+  "scope": "製品A / P7 / 読出し / 条件K",
+  "slot": "rest",
+  "source": "内訳v2 P7!C8",
+  "unit": "Ω",
+  "value": 90
+}

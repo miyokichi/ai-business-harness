@@ -1,0 +1,84 @@
+{
+  "work_id": "sample",
+  "expected_rev": 1,
+  "action": "plan",
+  "question": "どの区間の抵抗が変わり、どの機能が危うくなるか",
+  "reason": "変更するViaとそれ以外の寄与を分けて全経路の規定と比較する。最初は区間同士の接続も未確定とする。",
+  "args": {
+    "purpose": {
+      "failure": "工程変更で読出し経路の抵抗余裕を使い切り、受信点の確定が遅れる",
+      "function": "読出し信号を受信側まで届けること",
+      "change": "Viaの工程Vを単独で適用",
+      "fixed": [
+        "他の導体の仕様は同じ",
+        "受信側の負荷と駆動条件を固定"
+      ],
+      "deliverable": "適用する根拠の版・位置、採用値、配分に対する余裕、未決事項の一覧",
+      "completion": "変更Vに有効な現行表と実測を照合し、確認者が当該版の計算表を受け取る"
+    },
+    "scope": {
+      "product": "A",
+      "axis": "経路",
+      "target": "P7",
+      "mode": "読出し",
+      "condition": "K",
+      "change": "V"
+    },
+    "model": {
+      "mechanism": "分岐がなければ電流は各区間で共通なので、電圧降下の和から直列抵抗を加算できる",
+      "assumptions": [
+        "区間の重複と並列の迂回路がない",
+        "実測値の端点を確認してから加算する"
+      ],
+      "prediction": "他の部分を固定するとVia区間の変化分が全抵抗の変化分に等しい",
+      "falsify": "端子の重複、迂回経路、または独立な端点間測定が加算結果と合わない",
+      "inputs": [
+        {
+          "key": "unchanged",
+          "labels": [
+            "経路の残部"
+          ],
+          "kind": "実測",
+          "position": "変更部分外",
+          "coverage": "direct"
+        },
+        {
+          "key": "process",
+          "labels": [
+            "Via区間"
+          ],
+          "kind": "実測",
+          "position": "変更区間の始端と終端",
+          "coverage": "series"
+        }
+      ]
+    },
+    "criterion": {
+      "quantity": "抵抗",
+      "position": "経路全体",
+      "kind": "実測",
+      "unit": "Ω",
+      "comparison": "<=",
+      "authority": "rule",
+      "origin": "製品・読出しモード・条件・単独変更に該当する現行配分を確認する",
+      "threshold": null
+    },
+    "questions": [
+      {
+        "question": "実測の内訳は経路を重複なく覆うか",
+        "query": "Via 端子 内訳",
+        "impact": 10,
+        "distinguishes": 10,
+        "cost": 1
+      },
+      {
+        "question": "変更Vの現行配分が発効しているか",
+        "query": "配分 単独 現行",
+        "impact": 10,
+        "distinguishes": 9,
+        "cost": 1
+      }
+    ]
+  },
+  "evidence_refs": []
+}

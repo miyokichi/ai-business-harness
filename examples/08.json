@@ -1,0 +1,11 @@
+{
+  "id": "W1",
+  "op": "evidence",
+  "rev": 7,
+  "role": "support",
+  "scope": "製品A / P7 / 読出し / 条件K",
+  "slot": "terminals",
+  "source": "測定手順v3 図2",
+  "unit": "記述",
+  "value": "Via2段合計"
+}

@@ -1,0 +1,340 @@
+[
+  {
+    "kind": "stage",
+    "stage": "01"
+  },
+  {
+    "kind": "start",
+    "id": "feed",
+    "file": "01/request.md",
+    "state": "PLAN",
+    "rev": 1
+  },
+  {
+    "kind": "ai",
+    "id": "feed",
+    "proposal": {
+      "work_id": "feed",
+      "expected_rev": 1,
+      "action": "plan",
+      "question": "定常時の給電端から受電端までの降下をどの測定で表せるか",
+      "reason": "中継点を共通に取れば、前後の電位差の和から端点間の電圧降下を求められる。区間の向きと測定時の状態が一致するか先に調べる。",
+      "args": {
+        "purpose": {
+          "failure": "給電経路で電圧が下がり、受電端の電圧余裕が失われる",
+          "function": "連続運転に必要な電圧を受電端まで届ける",
+          "change": "変更案Sを単独で組み込む",
+          "fixed": [
+            "定常電流",
+            "共通の中継点",
+            "測定方向は給電側から受電側"
+          ],
+          "deliverable": "端点と内訳の実測値、換算、規定根拠、余裕を記した点検表",
+          "completion": "現行単独規定での照合を確認し、担当者が点検表を受領"
+        },
+        "scope": {
+          "product": "J",
+          "axis": "区間",
+          "target": "U9",
+          "mode": "連続",
+          "condition": "T",
+          "change": "S"
+        },
+        "model": {
+          "mechanism": "同じ中継点の電位は前半の終点と後半の始点で相殺され、前半と後半の実測電位差の和が全降下となる",
+          "inputs": [],
+          "assumptions": [
+            "定常状態で同じ測定電流",
+            "電圧計の基準と極性が一致"
+          ],
+          "prediction": "全区間の直測値と中継前後の降下の和が一致する",
+          "falsify": "中継点が別位置、または同じ電流で測った全区間電圧と和に説明できない差が出る"
+        },
+        "criterion": {
+          "quantity": "給電電圧降下",
+          "kind": "実測",
+          "position": "給電端から受電端",
+          "unit": "mV",
+          "comparison": "<=",
+          "authority": "rule",
+          "origin": "変更Sの組立後・連続・定常時に適用される現行上限が必要",
+          "threshold": null
+        },
+        "questions": [
+          {
+            "question": "組立後の実測記録に全体または前後2区間と測定の向きが記録されているか",
+            "query": "給電 受電 中継",
+            "impact": 10,
+            "distinguishes": 9,
+            "cost": 1
+          },
+          {
+            "question": "単独の上限はどの範囲で適用するか",
+            "query": "現行 上限",
+            "impact": 10,
+            "distinguishes": 8,
+            "cost": 1
+          }
+        ]
+      },
+      "evidence_refs": []
+    },
+    "state": "COLLECT",
+    "rev": 2
+  },
+  {
+    "kind": "stage",
+    "stage": "02"
+  },
+  {
+    "kind": "ai",
+    "id": "feed",
+    "proposal": {
+      "work_id": "feed",
+      "expected_rev": 2,
+      "action": "search",
+      "question": "中継点は両区間に共通し、同じ電流で観測されたか",
+      "reason": "受信した点検記録の位置、単位、値種別と現行規定の適用行を照合する。",
+      "args": {
+        "query": "全区間と中継前後の実測、現行規定",
+        "via": "catalog"
+      },
+      "evidence_refs": []
+    },
+    "state": "FIT",
+    "rev": 3
+  },
+  {
+    "kind": "ai",
+    "id": "feed",
+    "proposal": {
+      "work_id": "feed",
+      "expected_rev": 3,
+      "action": "revise",
+      "question": "点検記録をどの方向に足すか",
+      "reason": "A42は給電端から中継点、A13はそこから受電端であり、同一の定常電流と明記されている。組立後の測定として項目を二つに絞る。",
+      "args": {
+        "purpose": {
+          "change": "変更案Sを単独で組み込む",
+          "completion": "現行単独規定での照合を確認し、担当者が点検表を受領",
+          "deliverable": "端点と内訳の実測値、換算、規定根拠、余裕を記した点検表",
+          "failure": "給電経路で電圧が下がり、受電端の電圧余裕が失われる",
+          "fixed": [
+            "定常電流",
+            "共通の中継点",
+            "測定方向は給電側から受電側"
+          ],
+          "function": "連続運転に必要な電圧を受電端まで届ける"
+        },
+        "scope": {
+          "axis": "区間",
+          "change": "S",
+          "condition": "T",
+          "mode": "連続",
+          "product": "J",
+          "target": "U9"
+        },
+        "model": {
+          "assumptions": [
+            "定常状態で同じ測定電流",
+            "電圧計の基準と極性が一致"
+          ],
+          "falsify": "中継点が別位置、または同じ電流で測った全区間電圧と和に説明できない差が出る",
+          "inputs": [
+            {
+              "key": "first",
+              "kind": "実測",
+              "labels": [
+                "中継前"
+              ],
+              "position": "給電端から中継点",
+              "coverage": "direct"
+            },
+            {
+              "key": "second",
+              "kind": "実測",
+              "labels": [
+                "中継後"
+              ],
+              "position": "中継点から受電端",
+              "coverage": "direct"
+            }
+          ],
+          "mechanism": "同じ中継点の電位は前半の終点と後半の始点で相殺され、前半と後半の実測電位差の和が全降下となる",
+          "prediction": "全区間の直測値と中継前後の降下の和が一致する"
+        },
+        "criterion": {
+          "authority": "rule",
+          "comparison": "<=",
+          "kind": "実測",
+          "origin": "変更Sの組立後・連続・定常時に適用される現行上限が必要",
+          "position": "給電端から受電端",
+          "quantity": "給電電圧降下",
+          "threshold": null,
+          "unit": "mV"
+        },
+        "questions": [
+          {
+            "cost": 1,
+            "distinguishes": 9,
+            "impact": 10,
+            "query": "給電 受電 中継",
+            "question": "組立後の実測記録に全体または前後2区間と測定の向きが記録されているか"
+          },
+          {
+            "cost": 1,
+            "distinguishes": 8,
+            "impact": 10,
+            "query": "現行 上限",
+            "question": "単独の上限はどの範囲で適用するか"
+          }
+        ]
+      },
+      "evidence_refs": [
+        "0153b72a84b1f8dfd3450175",
+        "b81dbb99afca5006897a1678"
+      ]
+    },
+    "state": "COLLECT",
+    "rev": 4
+  },
+  {
+    "kind": "ai",
+    "id": "feed",
+    "proposal": {
+      "work_id": "feed",
+      "expected_rev": 4,
+      "action": "fit",
+      "question": "設計値や停止モードの行を除外して比較の根拠が足りるか",
+      "reason": "VとmVが混在しているため、元の単位で各欄を指定し、比較時だけmVに統一する。",
+      "args": {
+        "claims": [
+          {
+            "ref": "0153b72a84b1f8dfd3450175",
+            "slot": "first",
+            "value": "0.038",
+            "unit": "V",
+            "quote": "給電端から中継点"
+          },
+          {
+            "ref": "b81dbb99afca5006897a1678",
+            "slot": "second",
+            "value": "29",
+            "unit": "mV",
+            "quote": "中継点から受電端"
+          },
+          {
+            "ref": "377bb3f34479a4dd12ca9758",
+            "slot": "limit",
+            "value": "0.065",
+            "unit": "V",
+            "quote": "給電電圧降下は0.065 V以下"
+          }
+        ]
+      },
+      "evidence_refs": [
+        "0153b72a84b1f8dfd3450175",
+        "b81dbb99afca5006897a1678",
+        "377bb3f34479a4dd12ca9758"
+      ]
+    },
+    "state": "PREPARE",
+    "rev": 5
+  },
+  {
+    "kind": "ai",
+    "id": "feed",
+    "proposal": {
+      "work_id": "feed",
+      "expected_rev": 5,
+      "action": "prepare",
+      "question": "中継点を正しく共通とし、単位の混在を検出できるか",
+      "reason": "方向と内訳、原単位と余裕の符号、規定の限定を別々に検査する。",
+      "args": {
+        "checks": [
+          {
+            "method": "source",
+            "risk": "停止モードの値や設計シートの流用",
+            "target": "組立点検A42とA13",
+            "against": "第12版の値種別と備考",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "conditions",
+            "risk": "mVとVの取り違え",
+            "target": "2区間と規定の単位",
+            "against": "原単位の記載とmVへの換算係数",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "coverage",
+            "risk": "中継点の両側を同じ向きで取っていない",
+            "target": "中継点の相殺",
+            "against": "給電端から受電端の2つの隣接区間",
+            "on_fail": "PLAN"
+          },
+          {
+            "method": "arithmetic",
+            "risk": "差の符号が逆",
+            "target": "合計と上限との差",
+            "against": "原値と換算率を使った分数計算",
+            "on_fail": "EXECUTE"
+          },
+          {
+            "method": "disclosure",
+            "risk": "単独の適用範囲を超えた記述",
+            "target": "対象と判定",
+            "against": "規定第9版の単独試作だけに限定",
+            "on_fail": "EXECUTE"
+          }
+        ]
+      },
+      "evidence_refs": []
+    },
+    "state": "EXECUTE",
+    "rev": 6
+  },
+  {
+    "kind": "ai",
+    "id": "feed",
+    "proposal": {
+      "work_id": "feed",
+      "expected_rev": 6,
+      "action": "execute",
+      "question": "実測の電圧降下は現行規定に収まるか",
+      "reason": "中継前後と規定の3値をmVにそろえた版で計算する。",
+      "args": {},
+      "evidence_refs": []
+    },
+    "state": "VERIFY",
+    "rev": 7
+  },
+  {
+    "kind": "ai",
+    "id": "feed",
+    "proposal": {
+      "work_id": "feed",
+      "expected_rev": 7,
+      "action": "verify",
+      "question": "2 mVの超過を再現できるか",
+      "reason": "対象外の設計値や別モードを使うと結論が逆になるため、原表と独立演算で確かめる。",
+      "args": {},
+      "evidence_refs": []
+    },
+    "state": "REVIEW",
+    "rev": 8
+  },
+  {
+    "kind": "human",
+    "id": "feed",
+    "args": [
+      8,
+      "accept",
+      "合成試作の点検表を模擬受領。2 mV超過を確認",
+      "--artifact",
+      1
+    ],
+    "state": "DONE",
+    "rev": 9
+  }
+]

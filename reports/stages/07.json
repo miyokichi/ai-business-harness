@@ -1,0 +1,1834 @@
+{
+  "stage": "07",
+  "message": "再許可後138 Ω、差−3 Ω。V・VCの予測だけ要更新。波形と容量は保持",
+  "provider": "guide",
+  "human": "simulated",
+  "inbox": [
+    "01/request.md",
+    "02/allocation.md",
+    "02/measurement.csv",
+    "02/path.csv",
+    "03/method.md",
+    "04/load.csv",
+    "04/request.md",
+    "05/requirement.md",
+    "05/routing.md",
+    "06/wave.csv",
+    "07/correction.md"
+  ],
+  "actions": [
+    {
+      "work_id": "line",
+      "rev": 21,
+      "provider": "guide",
+      "stop": "waiting",
+      "state": "WAIT",
+      "steps": 3,
+      "applied": 3,
+      "events": [
+        {
+          "rev": 18,
+          "manifest": "eba26458f09d4b8b6f122359f5bd4ebded14cd6d62b026a4c0a652edf7d0a8d0",
+          "action": "search",
+          "reason": "結論への影響と識別力が高く、少ない手間で確認できるものから探す",
+          "state": "FIT",
+          "new_rev": 19
+        },
+        {
+          "rev": 19,
+          "manifest": "eba26458f09d4b8b6f122359f5bd4ebded14cd6d62b026a4c0a652edf7d0a8d0",
+          "action": "search",
+          "reason": "資料一覧から未確認の版を照合する",
+          "state": "FIT",
+          "new_rev": 20
+        },
+        {
+          "rev": 20,
+          "manifest": "eba26458f09d4b8b6f122359f5bd4ebded14cd6d62b026a4c0a652edf7d0a8d0",
+          "action": "fit",
+          "reason": "単位、範囲、版を照合し、解釈による差を確かめる",
+          "state": "WAIT",
+          "new_rev": 21
+        }
+      ],
+      "max_steps": 20,
+      "retries": 2,
+      "pending": [
+        "現行規定が未入手。今回の参考比較だけ許可するか"
+      ],
+      "documents": {
+        "01/request.md": "0b201910736b5db1c728efb0629618ca1d21b76acb0311495ab6af4cef99aa6e",
+        "02/allocation.md": "82ac8358299c2d7dcf4f60cc8f1842f054a7953c0963fea47eb5d4a5baca881e",
+        "02/measurement.csv": "5f92a20db5b01b4b13be1807f67384612194d098707071f793a3119178351261",
+        "02/path.csv": "69561353c0fbd64efd6c801be1762b9c2c51a980c134a9b7b91480bd1f944404",
+        "03/method.md": "6a8fa9656335ef049d0d2878d1f38bf62d67d239da048208b84b2cb9419e655e",
+        "07/correction.md": "d7d36a0fd2710052d803156911eecbde85e23c6aa8e7cab8abae86337c95a07e"
+      },
+      "hold": {
+        "needs": [
+          "現行規定が未入手。今回の参考比較だけ許可するか"
+        ],
+        "options": [
+          "今回の範囲と版だけ参考比較を許可する。正式評価は保留",
+          "拒否して現行規定を待つ。比較表は作成しない"
+        ],
+        "reason": "現行規定が未入手。今回の参考比較だけ許可するか",
+        "resume_on": "該当する版の資料を追加するか、担当者が判断する",
+        "tried": [
+          "text",
+          "catalog"
+        ]
+      },
+      "trial_offer": {
+        "column": "本文",
+        "comparison": "<=",
+        "doc": "抵抗配分表",
+        "kind": "reference",
+        "line": 3,
+        "path": "02/allocation.md",
+        "position": "経路全体",
+        "raw": "135",
+        "raw_unit": "Ω",
+        "ref": "2251e3e7ce5c2f8a819c9a2a",
+        "row": "P7 行",
+        "scope": {
+          "axis": "経路",
+          "change": "V",
+          "condition": "K",
+          "mode": "読出し",
+          "product": "A",
+          "target": "P7"
+        },
+        "signature": "a1f1af0434768bae447a3501e690d437f7603dce6ff13f254f670c6e13b10a27",
+        "unit": "Ω",
+        "use": "この対象・版での参考比較一回のみ",
+        "value": "135",
+        "version": "1"
+      }
+    },
+    {
+      "rejected": [
+        "propose",
+        "-"
+      ],
+      "error": "WAIT で execute は実行できません"
+    },
+    {
+      "simulated_human": "allow",
+      "target": "line",
+      "note": "訂正後の版での参考比較だけ再度模擬許可",
+      "before": 21,
+      "after": 22,
+      "state": "PREPARE"
+    },
+    {
+      "work_id": "line",
+      "rev": 25,
+      "provider": "guide",
+      "stop": "review",
+      "state": "REVIEW",
+      "steps": 3,
+      "applied": 3,
+      "events": [
+        {
+          "rev": 22,
+          "manifest": "eba26458f09d4b8b6f122359f5bd4ebded14cd6d62b026a4c0a652edf7d0a8d0",
+          "action": "prepare",
+          "reason": "入力と適用範囲、予定する検査を計算前に固定する",
+          "state": "EXECUTE",
+          "new_rev": 23
+        },
+        {
+          "rev": 23,
+          "manifest": "eba26458f09d4b8b6f122359f5bd4ebded14cd6d62b026a4c0a652edf7d0a8d0",
+          "action": "execute",
+          "reason": "固定した版に対し許可された計算を行う",
+          "state": "VERIFY",
+          "new_rev": 24
+        },
+        {
+          "rev": 24,
+          "manifest": "eba26458f09d4b8b6f122359f5bd4ebded14cd6d62b026a4c0a652edf7d0a8d0",
+          "action": "verify",
+          "reason": "検証計画を実行し独立に照合する",
+          "state": "REVIEW",
+          "new_rev": 25
+        }
+      ],
+      "max_steps": 20,
+      "retries": 2,
+      "pending": [
+        "適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください"
+      ],
+      "documents": {
+        "01/request.md": "0b201910736b5db1c728efb0629618ca1d21b76acb0311495ab6af4cef99aa6e",
+        "02/allocation.md": "82ac8358299c2d7dcf4f60cc8f1842f054a7953c0963fea47eb5d4a5baca881e",
+        "02/measurement.csv": "5f92a20db5b01b4b13be1807f67384612194d098707071f793a3119178351261",
+        "02/path.csv": "69561353c0fbd64efd6c801be1762b9c2c51a980c134a9b7b91480bd1f944404",
+        "03/method.md": "6a8fa9656335ef049d0d2878d1f38bf62d67d239da048208b84b2cb9419e655e",
+        "07/correction.md": "d7d36a0fd2710052d803156911eecbde85e23c6aa8e7cab8abae86337c95a07e"
+      },
+      "result": {
+        "artifact": 2,
+        "formal_verdict": null,
+        "limit": "135",
+        "margin": "-3",
+        "mode": "trial",
+        "notice": "試算のみ。現行規定は未確認。製品判定に使用不可",
+        "total": "138",
+        "unit": "Ω",
+        "verdict": "超過"
+      }
+    },
+    {
+      "simulated_human": "accept",
+      "target": "line",
+      "note": "合成案件で当該版の評価表を模擬受領",
+      "before": 25,
+      "after": 26,
+      "state": "WAIT"
+    }
+  ],
+  "works": [
+    {
+      "id": "line",
+      "rev": 26,
+      "state": "WAIT",
+      "basis": 2,
+      "edition": 2,
+      "purpose": {
+        "change": "V",
+        "completion": "現行条件で照合・独立検算後に依頼者が当該版の表を受領",
+        "deliverable": "採否の理由と根拠位置、値、差と留保を示す表",
+        "failure": "経路の直列抵抗増加で配分を超え、信号到達が遅れる",
+        "fixed": [
+          "接続と負荷容量が不変",
+          "並列分岐がない",
+          "測定欄は変更区間全体を覆うと仮定"
+        ],
+        "function": "受信点までの信号伝達"
+      },
+      "scope": {
+        "axis": "経路",
+        "change": "V",
+        "condition": "K",
+        "mode": "読出し",
+        "product": "A",
+        "target": "P7"
+      },
+      "plan": {
+        "criterion": {
+          "authority": "rule",
+          "comparison": "<=",
+          "kind": "実測",
+          "origin": "対象と変更に適用される現行規定を調べる",
+          "position": "経路全体",
+          "quantity": "抵抗",
+          "threshold": null,
+          "unit": "Ω"
+        },
+        "ids": [
+          "H1",
+          "H2"
+        ],
+        "model": {
+          "assumptions": [
+            "接続と負荷容量が不変",
+            "並列分岐がない",
+            "測定欄は変更区間全体を覆うと仮定"
+          ],
+          "falsify": "測定端子が区間の一部だけを覆う、または独立な全経路測定が和に一致しない",
+          "inputs": [
+            {
+              "coverage": "direct",
+              "key": "rest",
+              "kind": "実測",
+              "labels": [
+                "その他の直列抵抗"
+              ],
+              "position": "変更区間外"
+            },
+            {
+              "coverage": "series",
+              "key": "segment",
+              "kind": "実測",
+              "labels": [
+                "Via抵抗"
+              ],
+              "position": "変更区間の両端"
+            }
+          ],
+          "mechanism": "変更区間とそれ以外に同じ電流が流れるなら、区間両端の抵抗の和が経路抵抗となる",
+          "prediction": "区間抵抗の増加分だけ経路抵抗が増える"
+        }
+      },
+      "questions": [
+        {
+          "cost": 1,
+          "distinguishes": 10,
+          "impact": 10,
+          "query": "計測法 端子 抵抗",
+          "question": "評価欄の端子は直列区間全体を覆うか"
+        },
+        {
+          "cost": 1,
+          "distinguishes": 9,
+          "impact": 10,
+          "query": "現行 配分 規定",
+          "question": "対象と変更に適用できる現行規定と比較方向は何か"
+        },
+        {
+          "cost": 1,
+          "distinguishes": 8,
+          "impact": 10,
+          "query": "実測 区間",
+          "question": "変更区間を除いた内訳と実測の条件は一致するか"
+        }
+      ],
+      "pending": [
+        "試算は受領済み。現行規定を待つ"
+      ],
+      "hypotheses": [
+        {
+          "body": {
+            "assumptions": [
+              "接続と負荷容量が不変",
+              "並列分岐がない",
+              "測定欄は変更区間全体を覆うと仮定"
+            ],
+            "falsify": "測定端子が区間の一部だけを覆う、または独立な全経路測定が和に一致しない",
+            "inputs": [
+              {
+                "coverage": "direct",
+                "key": "rest",
+                "kind": "実測",
+                "labels": [
+                  "その他の直列抵抗"
+                ],
+                "position": "変更区間外"
+              },
+              {
+                "coverage": "series",
+                "key": "segment",
+                "kind": "実測",
+                "labels": [
+                  "Via抵抗"
+                ],
+                "position": "変更区間の両端"
+              }
+            ],
+            "mechanism": "変更区間とそれ以外に同じ電流が流れるなら、区間両端の抵抗の和が経路抵抗となる",
+            "prediction": "区間抵抗の増加分だけ経路抵抗が増える"
+          },
+          "by": "guide",
+          "id": "H1",
+          "kind": "model",
+          "refs": [],
+          "rev": 2,
+          "target": "line"
+        },
+        {
+          "body": {
+            "authority": "rule",
+            "comparison": "<=",
+            "kind": "実測",
+            "origin": "対象と変更に適用される現行規定を調べる",
+            "position": "経路全体",
+            "quantity": "抵抗",
+            "scope": {
+              "axis": "経路",
+              "change": "V",
+              "condition": "K",
+              "mode": "読出し",
+              "product": "A",
+              "target": "P7"
+            },
+            "threshold": null,
+            "unit": "Ω"
+          },
+          "by": "guide",
+          "id": "H2",
+          "kind": "criterion",
+          "refs": [],
+          "rev": 2,
+          "target": "line"
+        },
+        {
+          "body": {
+            "falsify": "測定端子間の段数を原図で照合",
+            "interpretation": "one",
+            "note": "40 Ωは1段分かもしれない"
+          },
+          "by": "human",
+          "id": "H3",
+          "kind": "alternative",
+          "refs": [],
+          "rev": 6,
+          "target": "H1"
+        }
+      ],
+      "conflicts": [],
+      "bindings": [
+        {
+          "column": "本文",
+          "doc": "依頼 A-17",
+          "hypothesis": "H2",
+          "line": 1,
+          "path": "01/request.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "f79ae3143279f9420c7bf29b",
+          "row": "依頼 A-17",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": null
+        },
+        {
+          "column": "本文",
+          "doc": "抵抗配分表",
+          "hypothesis": "H2",
+          "line": 1,
+          "path": "02/allocation.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "107e785ccd0b233a75106e0d",
+          "row": "抵抗配分表 第1版",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": "1"
+        },
+        {
+          "column": "本文",
+          "doc": "抵抗配分表",
+          "hypothesis": "H2",
+          "line": 3,
+          "path": "02/allocation.md",
+          "reason": "旧版は参考比較に限定",
+          "ref": "2251e3e7ce5c2f8a819c9a2a",
+          "row": "P7 行",
+          "slot": "limit",
+          "verdict": "outside",
+          "version": "1"
+        },
+        {
+          "column": "本文",
+          "doc": "抵抗配分表",
+          "hypothesis": "H2",
+          "line": 3,
+          "path": "02/allocation.md",
+          "reason": "限定許可が必要な参考値",
+          "ref": "2251e3e7ce5c2f8a819c9a2a",
+          "row": "P7 行",
+          "slot": "reference",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "本文",
+          "doc": "計測法M",
+          "hypothesis": "H2",
+          "line": 1,
+          "path": "03/method.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "cf085ca8a86e9987b152ade5",
+          "row": "計測法M 第3版",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": "3"
+        },
+        {
+          "column": "本文",
+          "doc": "計測法M",
+          "hypothesis": "H2",
+          "line": 3,
+          "path": "03/method.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "f8b6a7d825a3c0dc95aea1f2",
+          "row": "図2の端子定義",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": "3"
+        },
+        {
+          "column": "本文",
+          "doc": "評価表",
+          "hypothesis": "H2",
+          "line": 3,
+          "path": "07/correction.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "f9b36cb25567d0b16a6f3b21",
+          "row": "D12 改訂",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": "5"
+        },
+        {
+          "column": "本文",
+          "doc": "評価表",
+          "hypothesis": "H2",
+          "line": 1,
+          "path": "07/correction.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "64f696075c0caa2c9290bf19",
+          "row": "評価表 第5版 訂正通知",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": "5"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "02/measurement.csv",
+          "reason": "対象項目が異なる",
+          "ref": "cf38bd4b6813e1b009b3b40b",
+          "row": "D12",
+          "slot": "rest",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "4ae7f9ef702e27d4daeea332",
+          "row": "D13",
+          "slot": "rest",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "0646bd38187369db06d30555",
+          "row": "D14",
+          "slot": "rest",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "02/path.csv",
+          "reason": "対象範囲、項目、値種別と単位が一致",
+          "ref": "e17700f7d938fcde96709005",
+          "row": "B08",
+          "slot": "rest",
+          "verdict": "support",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "02/path.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "5c9d8f5bcb1d7a723a4a92b1",
+          "row": "B09",
+          "slot": "rest",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "02/path.csv",
+          "reason": "値種別が異なる",
+          "ref": "606de48db835466ab2f6841a",
+          "row": "B10",
+          "slot": "rest",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "02/measurement.csv",
+          "reason": "訂正された旧値。測定範囲の裏付けのみ継続",
+          "ref": "cf38bd4b6813e1b009b3b40b",
+          "row": "D12",
+          "slot": "segment",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "4ae7f9ef702e27d4daeea332",
+          "row": "D13",
+          "slot": "segment",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "0646bd38187369db06d30555",
+          "row": "D14",
+          "slot": "segment",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "02/path.csv",
+          "reason": "対象項目が異なる",
+          "ref": "e17700f7d938fcde96709005",
+          "row": "B08",
+          "slot": "segment",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "02/path.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "5c9d8f5bcb1d7a723a4a92b1",
+          "row": "B09",
+          "slot": "segment",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "02/path.csv",
+          "reason": "値種別が異なる",
+          "ref": "606de48db835466ab2f6841a",
+          "row": "B10",
+          "slot": "segment",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "本文",
+          "doc": "計測法M",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "03/method.md",
+          "reason": "端子a〜端子bは連続した2段。全2段に対する倍率は1",
+          "ref": "f8b6a7d825a3c0dc95aea1f2",
+          "row": "図2の端子定義",
+          "slot": "method",
+          "verdict": "support",
+          "version": "3"
+        },
+        {
+          "column": "本文",
+          "doc": "計測法M",
+          "hypothesis": "H3",
+          "line": 3,
+          "path": "03/method.md",
+          "reason": "端子a〜端子bは連続した2段。全2段に対する倍率は1",
+          "ref": "f8b6a7d825a3c0dc95aea1f2",
+          "row": "図2の端子定義",
+          "slot": "method",
+          "verdict": "contradict",
+          "version": "3"
+        },
+        {
+          "column": "本文",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "07/correction.md",
+          "reason": "転記値だけを差し替え、測定方法と対象は不変",
+          "ref": "f9b36cb25567d0b16a6f3b21",
+          "row": "D12 改訂",
+          "slot": "segment",
+          "verdict": "support",
+          "version": "5"
+        }
+      ],
+      "hold": {
+        "reason": "試算は受領済み。現行規定を待つ",
+        "resume_on": "該当する版の資料を追加するか、担当者が判断する",
+        "needs": [
+          "試算は受領済み。現行規定を待つ"
+        ],
+        "options": [
+          "指定資料を追加して再調査する",
+          "別案や反例を追加して適用を見直す",
+          "資料が揃うまで判定を保留する"
+        ],
+        "tried": [
+          "text",
+          "catalog"
+        ]
+      },
+      "accepted": {
+        "by": "human",
+        "rev": 26,
+        "artifact": 2,
+        "basis": 2,
+        "mode": "trial",
+        "note": "合成案件で当該版の評価表を模擬受領",
+        "signature": "a1f1af0434768bae447a3501e690d437f7603dce6ff13f254f670c6e13b10a27"
+      },
+      "result": {
+        "adopted": [
+          "H1",
+          "H2"
+        ],
+        "artifact": 2,
+        "assumptions": [
+          "接続と負荷容量が不変",
+          "並列分岐がない",
+          "測定欄は変更区間全体を覆うと仮定"
+        ],
+        "basis": 2,
+        "comparison": "<=",
+        "formal_verdict": null,
+        "holds": [
+          "現行規定を待つ",
+          "機能や物理モデルの妥当性は別の観測が必要"
+        ],
+        "limit": "135",
+        "margin": "-3",
+        "method": {
+          "column": "本文",
+          "doc": "計測法M",
+          "interpretation": "all",
+          "line": 3,
+          "measured": 2,
+          "multiplier": 1,
+          "path": "03/method.md",
+          "position": "端子a〜端子b",
+          "reason": "端子a〜端子bは連続した2段。全2段に対する倍率は1",
+          "ref": "f8b6a7d825a3c0dc95aea1f2",
+          "row": "図2の端子定義",
+          "stages": 2,
+          "version": "3"
+        },
+        "mode": "trial",
+        "notice": "試算のみ。現行規定は未確認。製品判定に使用不可",
+        "rejected": [
+          {
+            "column": "本文",
+            "doc": "計測法M",
+            "hypothesis": "H3",
+            "line": 3,
+            "path": "03/method.md",
+            "reason": "端子a〜端子bは連続した2段。全2段に対する倍率は1",
+            "ref": "f8b6a7d825a3c0dc95aea1f2",
+            "row": "図2の端子定義",
+            "slot": "method",
+            "verdict": "contradict",
+            "version": "3"
+          }
+        ],
+        "review": "適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください",
+        "rows": [
+          {
+            "column": "値",
+            "doc": "経路内訳",
+            "kind": "実測",
+            "label": "その他の直列抵抗",
+            "line": 2,
+            "multiplier": 1,
+            "path": "02/path.csv",
+            "position": "端点xからyまでのうちV区間を除く",
+            "raw": "90",
+            "raw_unit": "Ω",
+            "ref": "e17700f7d938fcde96709005",
+            "row": "B08",
+            "slot": "rest",
+            "unit": "Ω",
+            "value": "90",
+            "version": "2"
+          },
+          {
+            "column": "本文",
+            "doc": "評価表",
+            "kind": "実測",
+            "label": "Via抵抗",
+            "line": 3,
+            "multiplier": 1,
+            "original_row": "D12",
+            "path": "07/correction.md",
+            "position": "端子a〜端子b",
+            "raw": "48",
+            "raw_unit": "Ω",
+            "ref": "f9b36cb25567d0b16a6f3b21",
+            "replaces": "cf38bd4b6813e1b009b3b40b",
+            "row": "D12 改訂",
+            "slot": "segment",
+            "unit": "Ω",
+            "value": "48",
+            "version": "5"
+          },
+          {
+            "column": "本文",
+            "comparison": "<=",
+            "doc": "抵抗配分表",
+            "kind": "reference",
+            "line": 3,
+            "path": "02/allocation.md",
+            "position": "経路全体",
+            "raw": "135",
+            "raw_unit": "Ω",
+            "ref": "2251e3e7ce5c2f8a819c9a2a",
+            "row": "P7 行",
+            "slot": "limit",
+            "unit": "Ω",
+            "value": "135",
+            "version": "1"
+          }
+        ],
+        "scope": {
+          "axis": "経路",
+          "change": "V",
+          "condition": "K",
+          "mode": "読出し",
+          "product": "A",
+          "target": "P7"
+        },
+        "signature": "a1f1af0434768bae447a3501e690d437f7603dce6ff13f254f670c6e13b10a27",
+        "total": "138",
+        "unit": "Ω",
+        "verdict": "超過"
+      },
+      "verification": {
+        "artifact": 2,
+        "basis": 2,
+        "by": "controller",
+        "checks": [
+          {
+            "measured": [
+              {
+                "ref": "2251e3e7ce5c2f8a819c9a2a",
+                "row": "P7 行",
+                "version": "1"
+              },
+              {
+                "ref": "cf38bd4b6813e1b009b3b40b",
+                "row": "D12",
+                "version": "4"
+              },
+              {
+                "ref": "e17700f7d938fcde96709005",
+                "row": "B08",
+                "version": "2"
+              },
+              {
+                "ref": "f8b6a7d825a3c0dc95aea1f2",
+                "row": "図2の端子定義",
+                "version": "3"
+              },
+              {
+                "ref": "f9b36cb25567d0b16a6f3b21",
+                "row": "D12 改訂",
+                "version": "5"
+              }
+            ],
+            "method": "source",
+            "passed": true,
+            "target": [
+              "2251e3e7ce5c2f8a819c9a2a",
+              "cf38bd4b6813e1b009b3b40b",
+              "e17700f7d938fcde96709005",
+              "f8b6a7d825a3c0dc95aea1f2",
+              "f9b36cb25567d0b16a6f3b21"
+            ]
+          },
+          {
+            "measured": [
+              "rest",
+              "segment",
+              "limit"
+            ],
+            "method": "coverage",
+            "passed": true,
+            "target": [
+              "rest",
+              "segment",
+              "limit"
+            ]
+          },
+          {
+            "measured": {
+              "comparison": "<=",
+              "scope": {
+                "axis": "経路",
+                "change": "V",
+                "condition": "K",
+                "mode": "読出し",
+                "product": "A",
+                "target": "P7"
+              },
+              "unit": "Ω"
+            },
+            "method": "conditions",
+            "passed": true,
+            "target": {
+              "comparison": "<=",
+              "scope": {
+                "axis": "経路",
+                "change": "V",
+                "condition": "K",
+                "mode": "読出し",
+                "product": "A",
+                "target": "P7"
+              },
+              "unit": "Ω"
+            }
+          },
+          {
+            "measured": {
+              "limit": "135",
+              "margin": "-3",
+              "total": "138",
+              "verdict": "超過"
+            },
+            "method": "arithmetic",
+            "passed": true,
+            "target": {
+              "limit": "135",
+              "margin": "-3",
+              "total": "138",
+              "verdict": "超過"
+            }
+          },
+          {
+            "measured": {
+              "adopted": [
+                "H1",
+                "H2"
+              ],
+              "artifact": 2,
+              "basis": 2,
+              "formal_verdict": null,
+              "mode": "trial",
+              "notice": "試算のみ。現行規定は未確認。製品判定に使用不可",
+              "signature": "a1f1af0434768bae447a3501e690d437f7603dce6ff13f254f670c6e13b10a27"
+            },
+            "method": "disclosure",
+            "passed": true,
+            "target": {
+              "adopted": [
+                "H1",
+                "H2"
+              ],
+              "artifact": 2,
+              "basis": 2,
+              "formal_verdict": null,
+              "mode": "trial",
+              "notice": "試算のみ。現行規定は未確認。製品判定に使用不可",
+              "signature": "a1f1af0434768bae447a3501e690d437f7603dce6ff13f254f670c6e13b10a27"
+            }
+          }
+        ],
+        "passed": true,
+        "rev": 25
+      },
+      "feedback": {
+        "D-d216be5c3d23": {
+          "artifact": 1,
+          "assessment": {
+            "C": "supported",
+            "V": "supported",
+            "VC": "refuted",
+            "変更前": "supported"
+          },
+          "next_observations": [
+            "併用版のRとCを再抽出し単独時と比較",
+            "駆動点と中間節点の過渡応答を同時観測"
+          ],
+          "reason": "独立波形で近似を検証。局所の観測と配分は維持",
+          "requirement": "範囲内",
+          "scope": {
+            "axis": "端子",
+            "change": "VC",
+            "condition": "K",
+            "mode": "読出し",
+            "product": "A",
+            "target": "L17"
+          },
+          "status": "refuted"
+        }
+      },
+      "invalidations": [
+        {
+          "accepted": true,
+          "artifact": 1,
+          "basis": 1,
+          "permission": null,
+          "reason": "原資料または採用候補が変更",
+          "refs": [
+            "2251e3e7ce5c2f8a819c9a2a",
+            "cf38bd4b6813e1b009b3b40b",
+            "e17700f7d938fcde96709005",
+            "f8b6a7d825a3c0dc95aea1f2"
+          ],
+          "rev": 21,
+          "signature": "e0e371b1c390286b938373cfb537a5c96cc08ed620508d9b3c6b3a7d391f9ef8"
+        }
+      ]
+    },
+    {
+      "id": "D-d216be5c3d23",
+      "rev": 13,
+      "state": "WAIT",
+      "basis": 1,
+      "edition": 1,
+      "purpose": {
+        "change": "VC",
+        "completion": "独立波形を照合し、仮説を更新して依頼者が表を確認",
+        "deliverable": "条件別の到達時間、要求差とモデル誤差",
+        "failure": "受信が期限に間に合わない",
+        "fixed": [
+          "集中定数の一次RC",
+          "独立に得た値が併用時も不変",
+          "初期電圧ゼロ",
+          "時刻ゼロのステップ入力",
+          "個別変更でのRとCが併用時にも維持される"
+        ],
+        "function": "受信点での信号確定"
+      },
+      "scope": {
+        "axis": "端子",
+        "change": "VC",
+        "condition": "K",
+        "mode": "読出し",
+        "product": "A",
+        "target": "L17"
+      },
+      "plan": {
+        "criterion": {
+          "authority": "rule",
+          "comparison": "<=",
+          "kind": "観測",
+          "origin": "受信時間仕様と近似許容誤差を別々に適用",
+          "position": "L17",
+          "quantity": "初回到達時間",
+          "threshold": null,
+          "unit": "ps"
+        },
+        "ids": [
+          "H1",
+          "H2"
+        ],
+        "model": {
+          "assumptions": [
+            "集中定数の一次RC",
+            "独立に得た値が併用時も不変",
+            "初期電圧ゼロ",
+            "時刻ゼロのステップ入力",
+            "個別変更でのRとCが併用時にも維持される"
+          ],
+          "falsify": "同じ受信点の初回到達時間が予測の許容誤差を超える",
+          "inputs": [
+            {
+              "coverage": "direct",
+              "key": "wave",
+              "kind": "観測",
+              "labels": [
+                "参照波形"
+              ],
+              "position": "端子"
+            }
+          ],
+          "mechanism": "経路抵抗と負荷容量は共通の充放電時間に作用し得る",
+          "prediction": "RとCがともに増せば単独変更より受信が遅れる"
+        }
+      },
+      "questions": [
+        {
+          "cost": 1,
+          "distinguishes": 8,
+          "impact": 10,
+          "query": "参照波形 時刻 電圧",
+          "question": "全条件の独立波形はあるか"
+        }
+      ],
+      "pending": [
+        "line で参照値を訂正・再調査。影響した予測を保留"
+      ],
+      "hypotheses": [
+        {
+          "body": {
+            "assumptions": [
+              "集中定数の一次RC",
+              "独立に得た値が併用時も不変",
+              "初期電圧ゼロ",
+              "時刻ゼロのステップ入力",
+              "個別変更でのRとCが併用時にも維持される"
+            ],
+            "falsify": "同じ受信点の初回到達時間が予測の許容誤差を超える",
+            "inputs": [
+              {
+                "coverage": "direct",
+                "key": "wave",
+                "kind": "観測",
+                "labels": [
+                  "参照波形"
+                ],
+                "position": "端子"
+              }
+            ],
+            "mechanism": "経路抵抗と負荷容量は共通の充放電時間に作用し得る",
+            "prediction": "RとCがともに増せば単独変更より受信が遅れる"
+          },
+          "by": "guide",
+          "id": "H1",
+          "kind": "model",
+          "refs": [],
+          "rev": 2,
+          "target": "D-d216be5c3d23"
+        },
+        {
+          "body": {
+            "authority": "rule",
+            "comparison": "<=",
+            "kind": "観測",
+            "origin": "受信時間仕様と近似許容誤差を別々に適用",
+            "position": "L17",
+            "quantity": "初回到達時間",
+            "scope": {
+              "axis": "端子",
+              "change": "VC",
+              "condition": "K",
+              "mode": "読出し",
+              "product": "A",
+              "target": "L17"
+            },
+            "threshold": null,
+            "unit": "ps"
+          },
+          "by": "guide",
+          "id": "H2",
+          "kind": "criterion",
+          "refs": [],
+          "rev": 2,
+          "target": "D-d216be5c3d23"
+        }
+      ],
+      "bindings": [
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 2,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "036230508f7c0e7983782cee",
+          "row": "T01",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 3,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "3134c7b5dd926cf0c060941c",
+          "row": "T02",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 4,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "dd331be327bb1d4edfa6d759",
+          "row": "T03",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 5,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "21e3bbe836ba3c53443edcb2",
+          "row": "T04",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 6,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "026092b18c43b12139dfaccb",
+          "row": "T05",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 7,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "6507b7b9b33074fbdcc0c77e",
+          "row": "T06",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 8,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "69597b8ff933d08faf590748",
+          "row": "T07",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 9,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "48d6625b02432a46b104ea49",
+          "row": "T08",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 10,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "fb2532f99a1b2ba3f6de4d4e",
+          "row": "T09",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 11,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "644b4cd3ed0fb1f1ff11bdd8",
+          "row": "T10",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 12,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "db6bc0cc06ee07f5a093d119",
+          "row": "T11",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 13,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "601cc4509b89c5d5c35c8907",
+          "row": "T12",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 14,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "ac11afb46fb793fbd639f397",
+          "row": "T13",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 15,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "19c36cf2fafb531a003ab1d0",
+          "row": "T14",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 16,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "cbe52665a158ca24a6963ea8",
+          "row": "T15",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "合成参照波形",
+          "hypothesis": "H2",
+          "line": 17,
+          "path": "06/wave.csv",
+          "reason": "参照波形の対象・版・単位を確認",
+          "ref": "be357e42522a10d63dde2e88",
+          "row": "T16",
+          "slot": "wave",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "hypothesis": "H1",
+          "reason": "独立波形との差 0.922447 ps",
+          "ref": "dd331be327bb1d4edfa6d759",
+          "row": "T03",
+          "slot": "変更前",
+          "verdict": "support"
+        },
+        {
+          "hypothesis": "H1",
+          "reason": "独立波形との差 1.19918 ps",
+          "ref": "69597b8ff933d08faf590748",
+          "row": "T07",
+          "slot": "V",
+          "verdict": "support"
+        },
+        {
+          "hypothesis": "H1",
+          "reason": "独立波形との差 0.896596 ps",
+          "ref": "db6bc0cc06ee07f5a093d119",
+          "row": "T11",
+          "slot": "C",
+          "verdict": "support"
+        },
+        {
+          "hypothesis": "H1",
+          "reason": "独立波形との差 23.7344 ps",
+          "ref": "cbe52665a158ca24a6963ea8",
+          "row": "T15",
+          "slot": "VC",
+          "verdict": "contradict"
+        }
+      ],
+      "hold": {
+        "needs": [
+          "cf38bd4b6813e1b009b3b40b"
+        ],
+        "options": [
+          "併用時の再抽出",
+          "別の近似を検討"
+        ],
+        "reason": "line で参照値を訂正・再調査。影響した予測を保留",
+        "resume_on": "親の再確認と修正モデルの提案"
+      },
+      "upper": {
+        "C0": {
+          "column": "値",
+          "doc": "負荷抽出",
+          "kind": "抽出値",
+          "line": 2,
+          "path": "04/load.csv",
+          "position": "L17",
+          "raw": "300",
+          "raw_unit": "fF",
+          "ref": "b0bea38ab6b2219fb5ec9dbb",
+          "row": "F01",
+          "unit": "fF",
+          "value": "300",
+          "version": "2"
+        },
+        "R0": {
+          "column": "本文",
+          "doc": "接続台帳",
+          "kind": "抽出値",
+          "line": 7,
+          "path": "05/routing.md",
+          "position": "P7",
+          "raw": "100",
+          "raw_unit": "Ω",
+          "ref": "40d58d2720deb0643ac1cbf5",
+          "row": "変更前の抽出記録 行R0",
+          "unit": "Ω",
+          "value": "100",
+          "version": "3"
+        },
+        "alternative": "駆動素子の非線形性や分布定数、併用時の再抽出値が支配する可能性",
+        "assessments": {
+          "C": "supported",
+          "V": "supported",
+          "VC": "refuted",
+          "変更前": "supported"
+        },
+        "assumptions": [
+          "集中定数の一次RC",
+          "独立に得た値が併用時も不変",
+          "初期電圧ゼロ",
+          "時刻ゼロのステップ入力",
+          "個別変更でのRとCが併用時にも維持される"
+        ],
+        "by": "guide",
+        "causes": [
+          "個別変更での抽出値を併用時も維持する前提",
+          "駆動の非線形性または分布定数の無視"
+        ],
+        "compatibility": {
+          "change": "VC",
+          "source": {
+            "column": "本文",
+            "doc": "変更管理票 VC",
+            "line": 11,
+            "path": "05/routing.md",
+            "ref": "b3b61dc5753eac980fe854a8",
+            "row": "変更管理票 VC 第2版 項3",
+            "version": "2"
+          }
+        },
+        "connection": {
+          "path": "P7",
+          "source": {
+            "column": "本文",
+            "doc": "接続台帳",
+            "line": 3,
+            "path": "05/routing.md",
+            "ref": "fcbcf8d27434587d7741127f",
+            "row": "A系統 受信側の対応",
+            "version": "3"
+          },
+          "terminal": "L17"
+        },
+        "constraints": {
+          "expression": "R ≤ 1000 × (期限ps − 余裕ps) / (−ln(1 − 到達率) × C[fF])",
+          "max_C_fF": 334.07267838711675,
+          "max_R_ohm": 108.57362047581294,
+          "note": "必要な設計余裕は未確定。要求境界を逆算した仮説で規定には使えない",
+          "official": false,
+          "reserve_ps": null,
+          "stale": [
+            "max_C_fF"
+          ]
+        },
+        "falsify": "同じ受信点の初回到達時間が予測の許容誤差を超える",
+        "frozen_before_observation": true,
+        "inputs": {
+          "load": {
+            "artifact": 1,
+            "basis": 1,
+            "locations": [
+              {
+                "column": "値",
+                "doc": "負荷抽出",
+                "line": 4,
+                "path": "04/load.csv",
+                "ref": "f412a29e1879cb6411358e61",
+                "row": "F03",
+                "version": "2"
+              },
+              {
+                "column": "値",
+                "doc": "負荷抽出",
+                "line": 3,
+                "path": "04/load.csv",
+                "ref": "668584d7eb15f79e2d7e3a68",
+                "row": "F02",
+                "version": "2"
+              }
+            ],
+            "mode": "formal",
+            "refs": [
+              "668584d7eb15f79e2d7e3a68",
+              "f412a29e1879cb6411358e61"
+            ],
+            "rev": 13,
+            "unit": "fF",
+            "value": "400",
+            "work_id": "load"
+          },
+          "resistance": {
+            "artifact": 1,
+            "basis": 1,
+            "locations": [
+              {
+                "column": "値",
+                "doc": "経路内訳",
+                "line": 2,
+                "path": "02/path.csv",
+                "ref": "e17700f7d938fcde96709005",
+                "row": "B08",
+                "version": "2"
+              },
+              {
+                "column": "値",
+                "doc": "評価表",
+                "line": 2,
+                "path": "02/measurement.csv",
+                "ref": "cf38bd4b6813e1b009b3b40b",
+                "row": "D12",
+                "version": "4"
+              },
+              {
+                "column": "本文",
+                "doc": "計測法M",
+                "line": 3,
+                "path": "03/method.md",
+                "ref": "f8b6a7d825a3c0dc95aea1f2",
+                "row": "図2の端子定義",
+                "version": "3"
+              }
+            ],
+            "mode": "trial",
+            "refs": [
+              "cf38bd4b6813e1b009b3b40b",
+              "e17700f7d938fcde96709005",
+              "f8b6a7d825a3c0dc95aea1f2"
+            ],
+            "rev": 17,
+            "unit": "Ω",
+            "value": "130",
+            "work_id": "line"
+          }
+        },
+        "mechanism": "経路抵抗と負荷容量は共通の充放電時間に作用し得る",
+        "method": "first_order_rc",
+        "next_observations": [
+          "併用版のRとCを再抽出し単独時と比較",
+          "駆動点と中間節点の過渡応答を同時観測"
+        ],
+        "prediction": "RとCがともに増せば単独変更より受信が遅れる",
+        "predictions": [
+          {
+            "C_fF": 300.0,
+            "R_ohm": 100.0,
+            "change": "変更前",
+            "ps": 69.07755278982138,
+            "refs": [
+              "40d58d2720deb0643ac1cbf5",
+              "b0bea38ab6b2219fb5ec9dbb",
+              "9ccc18dd288712855a2fd878"
+            ],
+            "status": "untested"
+          },
+          {
+            "C_fF": 300.0,
+            "R_ohm": 130.0,
+            "change": "V",
+            "ps": 89.80081862676778,
+            "refs": [
+              "cf38bd4b6813e1b009b3b40b",
+              "e17700f7d938fcde96709005",
+              "f8b6a7d825a3c0dc95aea1f2",
+              "b0bea38ab6b2219fb5ec9dbb",
+              "9ccc18dd288712855a2fd878"
+            ],
+            "status": "stale"
+          },
+          {
+            "C_fF": 400.0,
+            "R_ohm": 100.0,
+            "change": "C",
+            "ps": 92.10340371976183,
+            "refs": [
+              "40d58d2720deb0643ac1cbf5",
+              "668584d7eb15f79e2d7e3a68",
+              "f412a29e1879cb6411358e61",
+              "9ccc18dd288712855a2fd878"
+            ],
+            "status": "untested"
+          },
+          {
+            "C_fF": 400.0,
+            "R_ohm": 130.0,
+            "change": "VC",
+            "ps": 119.73442483569039,
+            "refs": [
+              "cf38bd4b6813e1b009b3b40b",
+              "e17700f7d938fcde96709005",
+              "f8b6a7d825a3c0dc95aea1f2",
+              "668584d7eb15f79e2d7e3a68",
+              "f412a29e1879cb6411358e61",
+              "9ccc18dd288712855a2fd878"
+            ],
+            "status": "stale"
+          }
+        ],
+        "proof_refs": [
+          "40d58d2720deb0643ac1cbf5",
+          "95e31988ead14c81f5460eba",
+          "9ccc18dd288712855a2fd878",
+          "b0bea38ab6b2219fb5ec9dbb",
+          "b3b61dc5753eac980fe854a8",
+          "fcbcf8d27434587d7741127f"
+        ],
+        "scope": {
+          "axis": "端子",
+          "change": "VC",
+          "condition": "K",
+          "mode": "読出し",
+          "product": "A",
+          "target": "L17"
+        },
+        "spec": {
+          "deadline_ps": "100",
+          "final_mv": "1000",
+          "initial_mv": "0",
+          "percentage": "90",
+          "timing": {
+            "column": "本文",
+            "doc": "読出し検証仕様",
+            "line": 3,
+            "path": "05/requirement.md",
+            "ref": "9ccc18dd288712855a2fd878",
+            "row": "4.2 受信判定",
+            "version": "5"
+          },
+          "tolerance": {
+            "column": "本文",
+            "doc": "読出し検証仕様",
+            "line": 7,
+            "path": "05/requirement.md",
+            "ref": "95e31988ead14c81f5460eba",
+            "row": "4.3 近似の利用可否",
+            "version": "5"
+          },
+          "tolerance_ps": "5",
+          "variants": [
+            "変更前",
+            "V",
+            "C",
+            "VC"
+          ]
+        },
+        "status": "refuted",
+        "test": "全変更条件の参照波形の初回通過を補間し、要求と近似を独立判定",
+        "trial_parents": [
+          "line"
+        ],
+        "use": "親の試算値は条件付き予測に限定。要求判定は独立波形のみ"
+      },
+      "observed": {
+        "C": {
+          "bracket": [
+            {
+              "change": "C",
+              "column": "時刻_ps / 電圧_mV",
+              "doc": "合成参照波形",
+              "line": 11,
+              "mv": "890",
+              "path": "06/wave.csv",
+              "ps": "92",
+              "ref": "644b4cd3ed0fb1f1ff11bdd8",
+              "row": "T10",
+              "version": "1"
+            },
+            {
+              "change": "C",
+              "column": "時刻_ps / 電圧_mV",
+              "doc": "合成参照波形",
+              "line": 12,
+              "mv": "910",
+              "path": "06/wave.csv",
+              "ps": "94",
+              "ref": "db6bc0cc06ee07f5a093d119",
+              "row": "T11",
+              "version": "1"
+            }
+          ],
+          "observed_ps": "93",
+          "within_requirement": true
+        },
+        "V": {
+          "bracket": [
+            {
+              "change": "V",
+              "column": "時刻_ps / 電圧_mV",
+              "doc": "合成参照波形",
+              "line": 7,
+              "mv": "890",
+              "path": "06/wave.csv",
+              "ps": "90",
+              "ref": "6507b7b9b33074fbdcc0c77e",
+              "row": "T06",
+              "version": "1"
+            },
+            {
+              "change": "V",
+              "column": "時刻_ps / 電圧_mV",
+              "doc": "合成参照波形",
+              "line": 8,
+              "mv": "930",
+              "path": "06/wave.csv",
+              "ps": "94",
+              "ref": "69597b8ff933d08faf590748",
+              "row": "T07",
+              "version": "1"
+            }
+          ],
+          "observed_ps": "91",
+          "within_requirement": true
+        },
+        "VC": {
+          "bracket": [
+            {
+              "change": "VC",
+              "column": "時刻_ps / 電圧_mV",
+              "doc": "合成参照波形",
+              "line": 15,
+              "mv": "870",
+              "path": "06/wave.csv",
+              "ps": "95",
+              "ref": "19c36cf2fafb531a003ab1d0",
+              "row": "T14",
+              "version": "1"
+            },
+            {
+              "change": "VC",
+              "column": "時刻_ps / 電圧_mV",
+              "doc": "合成参照波形",
+              "line": 16,
+              "mv": "930",
+              "path": "06/wave.csv",
+              "ps": "97",
+              "ref": "cbe52665a158ca24a6963ea8",
+              "row": "T15",
+              "version": "1"
+            }
+          ],
+          "observed_ps": "96",
+          "within_requirement": true
+        },
+        "変更前": {
+          "bracket": [
+            {
+              "change": "変更前",
+              "column": "時刻_ps / 電圧_mV",
+              "doc": "合成参照波形",
+              "line": 3,
+              "mv": "880",
+              "path": "06/wave.csv",
+              "ps": "68",
+              "ref": "3134c7b5dd926cf0c060941c",
+              "row": "T02",
+              "version": "1"
+            },
+            {
+              "change": "変更前",
+              "column": "時刻_ps / 電圧_mV",
+              "doc": "合成参照波形",
+              "line": 4,
+              "mv": "920",
+              "path": "06/wave.csv",
+              "ps": "72",
+              "ref": "dd331be327bb1d4edfa6d759",
+              "row": "T03",
+              "version": "1"
+            }
+          ],
+          "observed_ps": "70",
+          "within_requirement": true
+        }
+      },
+      "stale_predictions": [
+        "V",
+        "VC"
+      ],
+      "invalidations": [
+        {
+          "accepted": true,
+          "artifact": 1,
+          "basis": 1,
+          "permission": null,
+          "reason": "line で参照値を訂正・再調査。影響した予測を保留",
+          "refs": [
+            "026092b18c43b12139dfaccb",
+            "036230508f7c0e7983782cee",
+            "19c36cf2fafb531a003ab1d0",
+            "21e3bbe836ba3c53443edcb2",
+            "3134c7b5dd926cf0c060941c",
+            "40d58d2720deb0643ac1cbf5",
+            "48d6625b02432a46b104ea49",
+            "601cc4509b89c5d5c35c8907",
+            "644b4cd3ed0fb1f1ff11bdd8",
+            "6507b7b9b33074fbdcc0c77e",
+            "69597b8ff933d08faf590748",
+            "95e31988ead14c81f5460eba",
+            "9ccc18dd288712855a2fd878",
+            "ac11afb46fb793fbd639f397",
+            "b0bea38ab6b2219fb5ec9dbb",
+            "b3b61dc5753eac980fe854a8",
+            "be357e42522a10d63dde2e88",
+            "cbe52665a158ca24a6963ea8",
+            "db6bc0cc06ee07f5a093d119",
+            "dd331be327bb1d4edfa6d759",
+            "fb2532f99a1b2ba3f6de4d4e",
+            "fcbcf8d27434587d7741127f"
+          ],
+          "rev": 13,
+          "signature": "a96d774a7b29972089eaa011101fe5f2abd204cb712e1c966e3c09df9013aa84"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "W2",
+  "op": "evidence",
+  "rev": 4,
+  "role": "support",
+  "scope": "製品A / P7 / 読出し / 条件K",
+  "slot": "limit",
+  "source": "仮想の容量配分仕様v2 P7",
+  "unit": "fF",
+  "value": 420
+}

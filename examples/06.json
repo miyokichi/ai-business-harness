@@ -1,0 +1,11 @@
+{
+  "id": "W1",
+  "op": "evidence",
+  "rev": 5,
+  "role": "trial",
+  "scope": "製品A / P7 / 読出し / 条件K",
+  "slot": "limit",
+  "source": "旧配分表v1 P7行",
+  "unit": "Ω",
+  "value": 135
+}

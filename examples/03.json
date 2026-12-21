@@ -1,0 +1,22 @@
+{
+  "calc": "sum_le",
+  "criterion": "経路抵抗が現行上限以下",
+  "expect": {
+    "terminals": "Via2段合計"
+  },
+  "falsify": "評価表の値が1段分なら合計に読み替えられない",
+  "id": "W1",
+  "inputs": {
+    "limit": "Ω",
+    "rest": "Ω",
+    "terminals": "記述",
+    "via": "Ω"
+  },
+  "model": "他の抵抗にVia 2段合計を加算",
+  "op": "plan",
+  "rev": 2,
+  "terms": [
+    "rest",
+    "via"
+  ]
+}

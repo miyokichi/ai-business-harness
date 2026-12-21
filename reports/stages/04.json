@@ -1,0 +1,936 @@
+{
+  "stage": "04",
+  "message": "単独400 fF、差+20 fF。接続未確定で保留",
+  "provider": "guide",
+  "human": "simulated",
+  "inbox": [
+    "01/request.md",
+    "02/allocation.md",
+    "02/measurement.csv",
+    "02/path.csv",
+    "03/method.md",
+    "04/load.csv",
+    "04/request.md"
+  ],
+  "actions": [
+    {
+      "start": "load",
+      "request": {
+        "path": "04/request.md",
+        "sha256": "f229eacf495f928fc1be2a4e101ce0b6dad4fd7aa4d91590f9db368f78ffcd5f"
+      }
+    },
+    {
+      "work_id": "load",
+      "rev": 8,
+      "provider": "guide",
+      "stop": "review",
+      "state": "REVIEW",
+      "steps": 7,
+      "applied": 7,
+      "events": [
+        {
+          "rev": 1,
+          "manifest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "action": "plan",
+          "reason": "先に成立の仕組みと規定の候補を分け、観測で反証できるようにする",
+          "state": "COLLECT",
+          "new_rev": 2
+        },
+        {
+          "rev": 2,
+          "manifest": "55afe98e68658cfb26801666238963212f68cb72fcd1bfb50cacac74a4f56793",
+          "action": "search",
+          "reason": "結論への影響と識別力が高く、少ない手間で確認できるものから探す",
+          "state": "FIT",
+          "new_rev": 3
+        },
+        {
+          "rev": 3,
+          "manifest": "55afe98e68658cfb26801666238963212f68cb72fcd1bfb50cacac74a4f56793",
+          "action": "search",
+          "reason": "資料一覧から未確認の版を照合する",
+          "state": "FIT",
+          "new_rev": 4
+        },
+        {
+          "rev": 4,
+          "manifest": "55afe98e68658cfb26801666238963212f68cb72fcd1bfb50cacac74a4f56793",
+          "action": "fit",
+          "reason": "単位、範囲、版を照合し、解釈による差を確かめる",
+          "state": "PREPARE",
+          "new_rev": 5
+        },
+        {
+          "rev": 5,
+          "manifest": "55afe98e68658cfb26801666238963212f68cb72fcd1bfb50cacac74a4f56793",
+          "action": "prepare",
+          "reason": "入力と適用範囲、予定する検査を計算前に固定する",
+          "state": "EXECUTE",
+          "new_rev": 6
+        },
+        {
+          "rev": 6,
+          "manifest": "55afe98e68658cfb26801666238963212f68cb72fcd1bfb50cacac74a4f56793",
+          "action": "execute",
+          "reason": "固定した版に対し許可された計算を行う",
+          "state": "VERIFY",
+          "new_rev": 7
+        },
+        {
+          "rev": 7,
+          "manifest": "55afe98e68658cfb26801666238963212f68cb72fcd1bfb50cacac74a4f56793",
+          "action": "verify",
+          "reason": "検証計画を実行し独立に照合する",
+          "state": "REVIEW",
+          "new_rev": 8
+        }
+      ],
+      "max_steps": 20,
+      "retries": 2,
+      "pending": [
+        "適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください"
+      ],
+      "documents": {
+        "01/request.md": "0b201910736b5db1c728efb0629618ca1d21b76acb0311495ab6af4cef99aa6e",
+        "02/allocation.md": "82ac8358299c2d7dcf4f60cc8f1842f054a7953c0963fea47eb5d4a5baca881e",
+        "02/measurement.csv": "5f92a20db5b01b4b13be1807f67384612194d098707071f793a3119178351261",
+        "02/path.csv": "69561353c0fbd64efd6c801be1762b9c2c51a980c134a9b7b91480bd1f944404",
+        "03/method.md": "6a8fa9656335ef049d0d2878d1f38bf62d67d239da048208b84b2cb9419e655e",
+        "04/load.csv": "f3f95f19f903978cf3125fab05eb9cedce3bc02a85fb514f1b6f5cebec06f67a",
+        "04/request.md": "f229eacf495f928fc1be2a4e101ce0b6dad4fd7aa4d91590f9db368f78ffcd5f"
+      },
+      "result": {
+        "artifact": 1,
+        "formal_verdict": "範囲内",
+        "limit": "420",
+        "margin": "20",
+        "mode": "formal",
+        "notice": "依頼範囲での評価。製品の採否は別途判断",
+        "total": "400",
+        "unit": "fF",
+        "verdict": "範囲内"
+      }
+    },
+    {
+      "simulated_human": "accept",
+      "target": "load",
+      "note": "合成案件で当該版の評価表を模擬受領",
+      "before": 8,
+      "after": 9,
+      "state": "DONE"
+    },
+    {
+      "work_id": "load",
+      "rev": 10,
+      "provider": "guide",
+      "stop": "done",
+      "state": "DONE",
+      "steps": 1,
+      "applied": 1,
+      "events": [
+        {
+          "rev": 9,
+          "manifest": "55afe98e68658cfb26801666238963212f68cb72fcd1bfb50cacac74a4f56793",
+          "action": "relate",
+          "reason": "相手の条件と台帳、併用許可、上位要求を照合し、独立測定が必要か判断する",
+          "state": "DONE",
+          "new_rev": 10
+        }
+      ],
+      "max_steps": 20,
+      "retries": 2,
+      "pending": [],
+      "documents": {
+        "01/request.md": "0b201910736b5db1c728efb0629618ca1d21b76acb0311495ab6af4cef99aa6e",
+        "02/allocation.md": "82ac8358299c2d7dcf4f60cc8f1842f054a7953c0963fea47eb5d4a5baca881e",
+        "02/measurement.csv": "5f92a20db5b01b4b13be1807f67384612194d098707071f793a3119178351261",
+        "02/path.csv": "69561353c0fbd64efd6c801be1762b9c2c51a980c134a9b7b91480bd1f944404",
+        "03/method.md": "6a8fa9656335ef049d0d2878d1f38bf62d67d239da048208b84b2cb9419e655e",
+        "04/load.csv": "f3f95f19f903978cf3125fab05eb9cedce3bc02a85fb514f1b6f5cebec06f67a",
+        "04/request.md": "f229eacf495f928fc1be2a4e101ce0b6dad4fd7aa4d91590f9db368f78ffcd5f"
+      },
+      "result": {
+        "artifact": 1,
+        "formal_verdict": "範囲内",
+        "limit": "420",
+        "margin": "20",
+        "mode": "formal",
+        "notice": "依頼範囲での評価。製品の採否は別途判断",
+        "total": "400",
+        "unit": "fF",
+        "verdict": "範囲内"
+      },
+      "relations": {
+        "line": {
+          "status": "waiting",
+          "missing": [
+            "接続と両変更後の接続維持を確認",
+            "変更の併用可否を確認",
+            "変更前の経路抵抗",
+            "全条件の受信要求と近似許容誤差"
+          ]
+        }
+      }
+    }
+  ],
+  "works": [
+    {
+      "id": "load",
+      "rev": 10,
+      "state": "DONE",
+      "basis": 1,
+      "edition": 1,
+      "purpose": {
+        "change": "C",
+        "completion": "現行条件で照合・独立検算後に依頼者が当該版の表を受領",
+        "deliverable": "採否の理由と根拠位置、値、差と留保を示す表",
+        "failure": "負荷増加で信号が時間内に確定しない",
+        "fixed": [
+          "経路抵抗と駆動条件が一定",
+          "配線と入力に重複なし"
+        ],
+        "function": "受信点の充放電"
+      },
+      "scope": {
+        "axis": "端子",
+        "change": "C",
+        "condition": "K",
+        "mode": "読出し",
+        "product": "A",
+        "target": "L17"
+      },
+      "plan": {
+        "criterion": {
+          "authority": "rule",
+          "comparison": "<=",
+          "kind": "抽出値",
+          "origin": "対象と変更に適用される現行規定を調べる",
+          "position": "端子合計",
+          "quantity": "負荷容量",
+          "threshold": null,
+          "unit": "fF"
+        },
+        "ids": [
+          "H1",
+          "H2"
+        ],
+        "model": {
+          "assumptions": [
+            "経路抵抗と駆動条件が一定",
+            "配線と入力に重複なし"
+          ],
+          "falsify": "別端子や二重計上、または独立な合計抽出と不一致",
+          "inputs": [
+            {
+              "coverage": "direct",
+              "key": "wire",
+              "kind": "抽出値",
+              "labels": [
+                "配線分"
+              ],
+              "position": "受信端子"
+            },
+            {
+              "coverage": "direct",
+              "key": "input",
+              "kind": "抽出値",
+              "labels": [
+                "入力分"
+              ],
+              "position": "受信端子"
+            }
+          ],
+          "mechanism": "同じ端子から見える配線と入力の並列負荷を合算する",
+          "prediction": "合計容量の増分で充放電時間が伸び得る"
+        }
+      },
+      "questions": [
+        {
+          "cost": 1,
+          "distinguishes": 9,
+          "impact": 10,
+          "query": "現行 配分 規定",
+          "question": "対象と変更に適用できる現行規定と比較方向は何か"
+        },
+        {
+          "cost": 1,
+          "distinguishes": 8,
+          "impact": 10,
+          "query": "配線分 入力分 端子合計",
+          "question": "同一端子で入力分と配線分が揃うか"
+        }
+      ],
+      "pending": [],
+      "hypotheses": [
+        {
+          "body": {
+            "assumptions": [
+              "経路抵抗と駆動条件が一定",
+              "配線と入力に重複なし"
+            ],
+            "falsify": "別端子や二重計上、または独立な合計抽出と不一致",
+            "inputs": [
+              {
+                "coverage": "direct",
+                "key": "wire",
+                "kind": "抽出値",
+                "labels": [
+                  "配線分"
+                ],
+                "position": "受信端子"
+              },
+              {
+                "coverage": "direct",
+                "key": "input",
+                "kind": "抽出値",
+                "labels": [
+                  "入力分"
+                ],
+                "position": "受信端子"
+              }
+            ],
+            "mechanism": "同じ端子から見える配線と入力の並列負荷を合算する",
+            "prediction": "合計容量の増分で充放電時間が伸び得る"
+          },
+          "by": "guide",
+          "id": "H1",
+          "kind": "model",
+          "refs": [],
+          "rev": 2,
+          "target": "load"
+        },
+        {
+          "body": {
+            "authority": "rule",
+            "comparison": "<=",
+            "kind": "抽出値",
+            "origin": "対象と変更に適用される現行規定を調べる",
+            "position": "端子合計",
+            "quantity": "負荷容量",
+            "scope": {
+              "axis": "端子",
+              "change": "C",
+              "condition": "K",
+              "mode": "読出し",
+              "product": "A",
+              "target": "L17"
+            },
+            "threshold": null,
+            "unit": "fF"
+          },
+          "by": "guide",
+          "id": "H2",
+          "kind": "criterion",
+          "refs": [],
+          "rev": 2,
+          "target": "load"
+        }
+      ],
+      "conflicts": [],
+      "bindings": [
+        {
+          "column": "本文",
+          "doc": "依頼 A-17",
+          "hypothesis": "H2",
+          "line": 1,
+          "path": "01/request.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "f79ae3143279f9420c7bf29b",
+          "row": "依頼 A-17",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": null
+        },
+        {
+          "column": "本文",
+          "doc": "抵抗配分表",
+          "hypothesis": "H2",
+          "line": 1,
+          "path": "02/allocation.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "107e785ccd0b233a75106e0d",
+          "row": "抵抗配分表 第1版",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": "1"
+        },
+        {
+          "column": "本文",
+          "doc": "抵抗配分表",
+          "hypothesis": "H2",
+          "line": 3,
+          "path": "02/allocation.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "2251e3e7ce5c2f8a819c9a2a",
+          "row": "P7 行",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": "1"
+        },
+        {
+          "column": "本文",
+          "doc": "依頼 B-26",
+          "hypothesis": "H2",
+          "line": 1,
+          "path": "04/request.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "41e0f5520405eb856bfb27bb",
+          "row": "依頼 B-26",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": null
+        },
+        {
+          "column": "本文",
+          "doc": "容量配分票",
+          "hypothesis": "H2",
+          "line": 5,
+          "path": "04/request.md",
+          "reason": "現行条件・対象と一致",
+          "ref": "537cd7d783e0b824d21e25c1",
+          "row": "容量配分票 第2版 L17 行",
+          "slot": "limit",
+          "verdict": "support",
+          "version": "2"
+        },
+        {
+          "column": "本文",
+          "doc": "計測法M",
+          "hypothesis": "H2",
+          "line": 1,
+          "path": "03/method.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "cf085ca8a86e9987b152ade5",
+          "row": "計測法M 第3版",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": "3"
+        },
+        {
+          "column": "本文",
+          "doc": "計測法M",
+          "hypothesis": "H2",
+          "line": 3,
+          "path": "03/method.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "f8b6a7d825a3c0dc95aea1f2",
+          "row": "図2の端子定義",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": "3"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "cf38bd4b6813e1b009b3b40b",
+          "row": "D12",
+          "slot": "wire",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "4ae7f9ef702e27d4daeea332",
+          "row": "D13",
+          "slot": "wire",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "0646bd38187369db06d30555",
+          "row": "D14",
+          "slot": "wire",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "02/path.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "e17700f7d938fcde96709005",
+          "row": "B08",
+          "slot": "wire",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "02/path.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "5c9d8f5bcb1d7a723a4a92b1",
+          "row": "B09",
+          "slot": "wire",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "02/path.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "606de48db835466ab2f6841a",
+          "row": "B10",
+          "slot": "wire",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "負荷抽出",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "04/load.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "b0bea38ab6b2219fb5ec9dbb",
+          "row": "F01",
+          "slot": "wire",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "負荷抽出",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "04/load.csv",
+          "reason": "対象範囲、項目、値種別と単位が一致",
+          "ref": "668584d7eb15f79e2d7e3a68",
+          "row": "F02",
+          "slot": "wire",
+          "verdict": "support",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "負荷抽出",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "04/load.csv",
+          "reason": "対象項目が異なる",
+          "ref": "f412a29e1879cb6411358e61",
+          "row": "F03",
+          "slot": "wire",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "負荷抽出",
+          "hypothesis": "H1",
+          "line": 5,
+          "path": "04/load.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "25c912d413dc17c87392aa4a",
+          "row": "F04",
+          "slot": "wire",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "cf38bd4b6813e1b009b3b40b",
+          "row": "D12",
+          "slot": "input",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "4ae7f9ef702e27d4daeea332",
+          "row": "D13",
+          "slot": "input",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "0646bd38187369db06d30555",
+          "row": "D14",
+          "slot": "input",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "02/path.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "e17700f7d938fcde96709005",
+          "row": "B08",
+          "slot": "input",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "02/path.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "5c9d8f5bcb1d7a723a4a92b1",
+          "row": "B09",
+          "slot": "input",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "02/path.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "606de48db835466ab2f6841a",
+          "row": "B10",
+          "slot": "input",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "負荷抽出",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "04/load.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "b0bea38ab6b2219fb5ec9dbb",
+          "row": "F01",
+          "slot": "input",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "負荷抽出",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "04/load.csv",
+          "reason": "対象項目が異なる",
+          "ref": "668584d7eb15f79e2d7e3a68",
+          "row": "F02",
+          "slot": "input",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "負荷抽出",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "04/load.csv",
+          "reason": "対象範囲、項目、値種別と単位が一致",
+          "ref": "f412a29e1879cb6411358e61",
+          "row": "F03",
+          "slot": "input",
+          "verdict": "support",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "負荷抽出",
+          "hypothesis": "H1",
+          "line": 5,
+          "path": "04/load.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "25c912d413dc17c87392aa4a",
+          "row": "F04",
+          "slot": "input",
+          "verdict": "outside",
+          "version": "2"
+        }
+      ],
+      "accepted": {
+        "artifact": 1,
+        "basis": 1,
+        "by": "human",
+        "mode": "formal",
+        "note": "合成案件で当該版の評価表を模擬受領",
+        "rev": 9,
+        "signature": "96575a7ab7cca8189864bd37e294cefb863681fc3d0195cd38637e5d182c4bd3"
+      },
+      "result": {
+        "adopted": [
+          "H1",
+          "H2"
+        ],
+        "artifact": 1,
+        "assumptions": [
+          "経路抵抗と駆動条件が一定",
+          "配線と入力に重複なし"
+        ],
+        "basis": 1,
+        "comparison": "<=",
+        "formal_verdict": "範囲内",
+        "holds": [
+          "機能や物理モデルの妥当性は別の観測が必要"
+        ],
+        "limit": "420",
+        "margin": "20",
+        "method": null,
+        "mode": "formal",
+        "notice": "依頼範囲での評価。製品の採否は別途判断",
+        "rejected": [],
+        "review": "適用対象・根拠位置・単位・差と留保を確認し、この成果物版を受領または差戻ししてください",
+        "rows": [
+          {
+            "column": "値",
+            "doc": "負荷抽出",
+            "kind": "抽出値",
+            "label": "入力分",
+            "line": 4,
+            "multiplier": 1,
+            "path": "04/load.csv",
+            "position": "入力分",
+            "raw": "100",
+            "raw_unit": "fF",
+            "ref": "f412a29e1879cb6411358e61",
+            "row": "F03",
+            "slot": "input",
+            "unit": "fF",
+            "value": "100",
+            "version": "2"
+          },
+          {
+            "column": "値",
+            "doc": "負荷抽出",
+            "kind": "抽出値",
+            "label": "配線分",
+            "line": 3,
+            "multiplier": 1,
+            "path": "04/load.csv",
+            "position": "配線分",
+            "raw": "300",
+            "raw_unit": "fF",
+            "ref": "668584d7eb15f79e2d7e3a68",
+            "row": "F02",
+            "slot": "wire",
+            "unit": "fF",
+            "value": "300",
+            "version": "2"
+          },
+          {
+            "column": "本文",
+            "comparison": "<=",
+            "doc": "容量配分票",
+            "kind": "limit",
+            "line": 5,
+            "path": "04/request.md",
+            "position": "端子合計",
+            "raw": "420",
+            "raw_unit": "fF",
+            "ref": "537cd7d783e0b824d21e25c1",
+            "row": "容量配分票 第2版 L17 行",
+            "slot": "limit",
+            "unit": "fF",
+            "value": "420",
+            "version": "2"
+          }
+        ],
+        "scope": {
+          "axis": "端子",
+          "change": "C",
+          "condition": "K",
+          "mode": "読出し",
+          "product": "A",
+          "target": "L17"
+        },
+        "signature": "96575a7ab7cca8189864bd37e294cefb863681fc3d0195cd38637e5d182c4bd3",
+        "total": "400",
+        "unit": "fF",
+        "verdict": "範囲内"
+      },
+      "verification": {
+        "artifact": 1,
+        "basis": 1,
+        "by": "controller",
+        "checks": [
+          {
+            "measured": [
+              {
+                "ref": "668584d7eb15f79e2d7e3a68",
+                "row": "F02",
+                "version": "2"
+              },
+              {
+                "ref": "f412a29e1879cb6411358e61",
+                "row": "F03",
+                "version": "2"
+              },
+              {
+                "ref": "537cd7d783e0b824d21e25c1",
+                "row": "容量配分票 第2版 L17 行",
+                "version": "2"
+              }
+            ],
+            "method": "source",
+            "passed": true,
+            "target": [
+              "537cd7d783e0b824d21e25c1",
+              "668584d7eb15f79e2d7e3a68",
+              "f412a29e1879cb6411358e61"
+            ]
+          },
+          {
+            "measured": [
+              "input",
+              "wire",
+              "limit"
+            ],
+            "method": "coverage",
+            "passed": true,
+            "target": [
+              "input",
+              "wire",
+              "limit"
+            ]
+          },
+          {
+            "measured": {
+              "comparison": "<=",
+              "scope": {
+                "axis": "端子",
+                "change": "C",
+                "condition": "K",
+                "mode": "読出し",
+                "product": "A",
+                "target": "L17"
+              },
+              "unit": "fF"
+            },
+            "method": "conditions",
+            "passed": true,
+            "target": {
+              "comparison": "<=",
+              "scope": {
+                "axis": "端子",
+                "change": "C",
+                "condition": "K",
+                "mode": "読出し",
+                "product": "A",
+                "target": "L17"
+              },
+              "unit": "fF"
+            }
+          },
+          {
+            "measured": {
+              "limit": "420",
+              "margin": "20",
+              "total": "400",
+              "verdict": "範囲内"
+            },
+            "method": "arithmetic",
+            "passed": true,
+            "target": {
+              "limit": "420",
+              "margin": "20",
+              "total": "400",
+              "verdict": "範囲内"
+            }
+          },
+          {
+            "measured": {
+              "adopted": [
+                "H1",
+                "H2"
+              ],
+              "artifact": 1,
+              "basis": 1,
+              "formal_verdict": "範囲内",
+              "mode": "formal",
+              "notice": "依頼範囲での評価。製品の採否は別途判断",
+              "signature": "96575a7ab7cca8189864bd37e294cefb863681fc3d0195cd38637e5d182c4bd3"
+            },
+            "method": "disclosure",
+            "passed": true,
+            "target": {
+              "adopted": [
+                "H1",
+                "H2"
+              ],
+              "artifact": 1,
+              "basis": 1,
+              "formal_verdict": "範囲内",
+              "mode": "formal",
+              "notice": "依頼範囲での評価。製品の採否は別途判断",
+              "signature": "96575a7ab7cca8189864bd37e294cefb863681fc3d0195cd38637e5d182c4bd3"
+            }
+          }
+        ],
+        "passed": true,
+        "rev": 8
+      },
+      "relations": {
+        "line": {
+          "by": "guide",
+          "manifest": "55afe98e68658cfb26801666238963212f68cb72fcd1bfb50cacac74a4f56793",
+          "missing": [
+            "接続と両変更後の接続維持を確認",
+            "変更の併用可否を確認",
+            "変更前の経路抵抗",
+            "全条件の受信要求と近似許容誤差"
+          ],
+          "peer_rev": 17,
+          "proposal": {
+            "alternative": "駆動素子の非線形性や分布定数、併用時の再抽出値が支配する可能性",
+            "assumptions": [
+              "集中定数の一次RC",
+              "独立に得た値が併用時も不変"
+            ],
+            "falsify": "同じ受信点の初回到達時間が予測の許容誤差を超える",
+            "mechanism": "経路抵抗と負荷容量は共通の充放電時間に作用し得る",
+            "method": "first_order_rc",
+            "prediction": "RとCがともに増せば単独変更より受信が遅れる",
+            "test": "全変更条件の参照波形の初回通過を補間し、要求と近似を独立判定"
+          },
+          "resume_on": "接続台帳・変更管理情報・該当条件の要求と変更前観測を照合",
+          "rev": 10,
+          "status": "waiting"
+        }
+      },
+      "invalidations": []
+    }
+  ]
+}

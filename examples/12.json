@@ -1,0 +1,7 @@
+{
+  "check": "架空の資料で範囲・単位と計算を確認",
+  "id": "W1",
+  "op": "verify",
+  "passed": true,
+  "rev": 11
+}

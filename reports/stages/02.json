@@ -1,0 +1,514 @@
+{
+  "stage": "02",
+  "message": "130 / 170 Ω は感度のみ。測定端子を再調査",
+  "provider": "guide",
+  "human": "simulated",
+  "inbox": [
+    "01/request.md",
+    "02/allocation.md",
+    "02/measurement.csv",
+    "02/path.csv"
+  ],
+  "actions": [
+    {
+      "simulated_human": "hypothesis",
+      "target": "line",
+      "note": "40 Ωは1段分かもしれない",
+      "before": 5,
+      "after": 6,
+      "state": "COLLECT"
+    },
+    {
+      "work_id": "line",
+      "rev": 9,
+      "provider": "guide",
+      "stop": "waiting",
+      "state": "WAIT",
+      "steps": 3,
+      "applied": 3,
+      "events": [
+        {
+          "rev": 6,
+          "manifest": "6d077506205a4d18ed544dd267bbe5606951c6164eb152f52cceb9fd27087b4c",
+          "action": "search",
+          "reason": "結論への影響と識別力が高く、少ない手間で確認できるものから探す",
+          "state": "FIT",
+          "new_rev": 7
+        },
+        {
+          "rev": 7,
+          "manifest": "6d077506205a4d18ed544dd267bbe5606951c6164eb152f52cceb9fd27087b4c",
+          "action": "search",
+          "reason": "資料一覧から未確認の版を照合する",
+          "state": "FIT",
+          "new_rev": 8
+        },
+        {
+          "rev": 8,
+          "manifest": "6d077506205a4d18ed544dd267bbe5606951c6164eb152f52cceb9fd27087b4c",
+          "action": "fit",
+          "reason": "単位、範囲、版を照合し、解釈による差を確かめる",
+          "state": "WAIT",
+          "new_rev": 9
+        }
+      ],
+      "max_steps": 20,
+      "retries": 2,
+      "pending": [
+        "対象欄と版が一致する計測法の測定端子・段数を確認"
+      ],
+      "documents": {
+        "01/request.md": "0b201910736b5db1c728efb0629618ca1d21b76acb0311495ab6af4cef99aa6e",
+        "02/allocation.md": "82ac8358299c2d7dcf4f60cc8f1842f054a7953c0963fea47eb5d4a5baca881e",
+        "02/measurement.csv": "5f92a20db5b01b4b13be1807f67384612194d098707071f793a3119178351261",
+        "02/path.csv": "69561353c0fbd64efd6c801be1762b9c2c51a980c134a9b7b91480bd1f944404"
+      },
+      "hold": {
+        "needs": [
+          "対象欄と版が一致する計測法の測定端子・段数を確認"
+        ],
+        "options": [
+          "指定資料を追加して再調査する",
+          "別案や反例を追加して適用を見直す",
+          "資料が揃うまで判定を保留する"
+        ],
+        "reason": "対象欄と版が一致する計測法の測定端子・段数を確認",
+        "resume_on": "該当する版の資料を追加するか、担当者が判断する",
+        "tried": [
+          "text",
+          "catalog"
+        ]
+      }
+    }
+  ],
+  "works": [
+    {
+      "id": "line",
+      "rev": 9,
+      "state": "WAIT",
+      "basis": 0,
+      "edition": 0,
+      "purpose": {
+        "change": "V",
+        "completion": "現行条件で照合・独立検算後に依頼者が当該版の表を受領",
+        "deliverable": "採否の理由と根拠位置、値、差と留保を示す表",
+        "failure": "経路の直列抵抗増加で配分を超え、信号到達が遅れる",
+        "fixed": [
+          "接続と負荷容量が不変",
+          "並列分岐がない",
+          "測定欄は変更区間全体を覆うと仮定"
+        ],
+        "function": "受信点までの信号伝達"
+      },
+      "scope": {
+        "axis": "経路",
+        "change": "V",
+        "condition": "K",
+        "mode": "読出し",
+        "product": "A",
+        "target": "P7"
+      },
+      "plan": {
+        "criterion": {
+          "authority": "rule",
+          "comparison": "<=",
+          "kind": "実測",
+          "origin": "対象と変更に適用される現行規定を調べる",
+          "position": "経路全体",
+          "quantity": "抵抗",
+          "threshold": null,
+          "unit": "Ω"
+        },
+        "ids": [
+          "H1",
+          "H2"
+        ],
+        "model": {
+          "assumptions": [
+            "接続と負荷容量が不変",
+            "並列分岐がない",
+            "測定欄は変更区間全体を覆うと仮定"
+          ],
+          "falsify": "測定端子が区間の一部だけを覆う、または独立な全経路測定が和に一致しない",
+          "inputs": [
+            {
+              "coverage": "direct",
+              "key": "rest",
+              "kind": "実測",
+              "labels": [
+                "その他の直列抵抗"
+              ],
+              "position": "変更区間外"
+            },
+            {
+              "coverage": "series",
+              "key": "segment",
+              "kind": "実測",
+              "labels": [
+                "Via抵抗"
+              ],
+              "position": "変更区間の両端"
+            }
+          ],
+          "mechanism": "変更区間とそれ以外に同じ電流が流れるなら、区間両端の抵抗の和が経路抵抗となる",
+          "prediction": "区間抵抗の増加分だけ経路抵抗が増える"
+        }
+      },
+      "questions": [
+        {
+          "cost": 1,
+          "distinguishes": 10,
+          "impact": 10,
+          "query": "計測法 端子 抵抗",
+          "question": "評価欄の端子は直列区間全体を覆うか"
+        },
+        {
+          "cost": 1,
+          "distinguishes": 9,
+          "impact": 10,
+          "query": "現行 配分 規定",
+          "question": "対象と変更に適用できる現行規定と比較方向は何か"
+        },
+        {
+          "cost": 1,
+          "distinguishes": 8,
+          "impact": 10,
+          "query": "実測 区間",
+          "question": "変更区間を除いた内訳と実測の条件は一致するか"
+        }
+      ],
+      "pending": [
+        "対象欄と版が一致する計測法の測定端子・段数を確認"
+      ],
+      "hypotheses": [
+        {
+          "body": {
+            "assumptions": [
+              "接続と負荷容量が不変",
+              "並列分岐がない",
+              "測定欄は変更区間全体を覆うと仮定"
+            ],
+            "falsify": "測定端子が区間の一部だけを覆う、または独立な全経路測定が和に一致しない",
+            "inputs": [
+              {
+                "coverage": "direct",
+                "key": "rest",
+                "kind": "実測",
+                "labels": [
+                  "その他の直列抵抗"
+                ],
+                "position": "変更区間外"
+              },
+              {
+                "coverage": "series",
+                "key": "segment",
+                "kind": "実測",
+                "labels": [
+                  "Via抵抗"
+                ],
+                "position": "変更区間の両端"
+              }
+            ],
+            "mechanism": "変更区間とそれ以外に同じ電流が流れるなら、区間両端の抵抗の和が経路抵抗となる",
+            "prediction": "区間抵抗の増加分だけ経路抵抗が増える"
+          },
+          "by": "guide",
+          "id": "H1",
+          "kind": "model",
+          "refs": [],
+          "rev": 2,
+          "target": "line"
+        },
+        {
+          "body": {
+            "authority": "rule",
+            "comparison": "<=",
+            "kind": "実測",
+            "origin": "対象と変更に適用される現行規定を調べる",
+            "position": "経路全体",
+            "quantity": "抵抗",
+            "scope": {
+              "axis": "経路",
+              "change": "V",
+              "condition": "K",
+              "mode": "読出し",
+              "product": "A",
+              "target": "P7"
+            },
+            "threshold": null,
+            "unit": "Ω"
+          },
+          "by": "guide",
+          "id": "H2",
+          "kind": "criterion",
+          "refs": [],
+          "rev": 2,
+          "target": "line"
+        },
+        {
+          "body": {
+            "falsify": "測定端子間の段数を原図で照合",
+            "interpretation": "one",
+            "note": "40 Ωは1段分かもしれない"
+          },
+          "by": "human",
+          "id": "H3",
+          "kind": "alternative",
+          "refs": [],
+          "rev": 6,
+          "target": "H1"
+        }
+      ],
+      "conflicts": [],
+      "bindings": [
+        {
+          "column": "本文",
+          "doc": "依頼 A-17",
+          "hypothesis": "H2",
+          "line": 1,
+          "path": "01/request.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "f79ae3143279f9420c7bf29b",
+          "row": "依頼 A-17",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": null
+        },
+        {
+          "column": "本文",
+          "doc": "抵抗配分表",
+          "hypothesis": "H2",
+          "line": 1,
+          "path": "02/allocation.md",
+          "reason": "適用版・対象・比較方向を示す規定として未確定",
+          "ref": "107e785ccd0b233a75106e0d",
+          "row": "抵抗配分表 第1版",
+          "slot": "limit",
+          "verdict": "undecided",
+          "version": "1"
+        },
+        {
+          "column": "本文",
+          "doc": "抵抗配分表",
+          "hypothesis": "H2",
+          "line": 3,
+          "path": "02/allocation.md",
+          "reason": "旧版は参考比較に限定",
+          "ref": "2251e3e7ce5c2f8a819c9a2a",
+          "row": "P7 行",
+          "slot": "limit",
+          "verdict": "outside",
+          "version": "1"
+        },
+        {
+          "column": "本文",
+          "doc": "抵抗配分表",
+          "hypothesis": "H2",
+          "line": 3,
+          "path": "02/allocation.md",
+          "reason": "限定許可が必要な参考値",
+          "ref": "2251e3e7ce5c2f8a819c9a2a",
+          "row": "P7 行",
+          "slot": "reference",
+          "verdict": "support",
+          "version": "1"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "02/measurement.csv",
+          "reason": "対象項目が異なる",
+          "ref": "cf38bd4b6813e1b009b3b40b",
+          "row": "D12",
+          "slot": "rest",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "4ae7f9ef702e27d4daeea332",
+          "row": "D13",
+          "slot": "rest",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "0646bd38187369db06d30555",
+          "row": "D14",
+          "slot": "rest",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "02/path.csv",
+          "reason": "対象範囲、項目、値種別と単位が一致",
+          "ref": "e17700f7d938fcde96709005",
+          "row": "B08",
+          "slot": "rest",
+          "verdict": "support",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "02/path.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "5c9d8f5bcb1d7a723a4a92b1",
+          "row": "B09",
+          "slot": "rest",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "02/path.csv",
+          "reason": "値種別が異なる",
+          "ref": "606de48db835466ab2f6841a",
+          "row": "B10",
+          "slot": "rest",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "02/measurement.csv",
+          "reason": "対象範囲、項目、値種別と単位が一致",
+          "ref": "cf38bd4b6813e1b009b3b40b",
+          "row": "D12",
+          "slot": "segment",
+          "verdict": "support",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "4ae7f9ef702e27d4daeea332",
+          "row": "D13",
+          "slot": "segment",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "02/measurement.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "0646bd38187369db06d30555",
+          "row": "D14",
+          "slot": "segment",
+          "verdict": "outside",
+          "version": "4"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "02/path.csv",
+          "reason": "対象項目が異なる",
+          "ref": "e17700f7d938fcde96709005",
+          "row": "B08",
+          "slot": "segment",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 3,
+          "path": "02/path.csv",
+          "reason": "製品・対象・モード・条件・変更の不一致",
+          "ref": "5c9d8f5bcb1d7a723a4a92b1",
+          "row": "B09",
+          "slot": "segment",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "経路内訳",
+          "hypothesis": "H1",
+          "line": 4,
+          "path": "02/path.csv",
+          "reason": "値種別が異なる",
+          "ref": "606de48db835466ab2f6841a",
+          "row": "B10",
+          "slot": "segment",
+          "verdict": "outside",
+          "version": "2"
+        },
+        {
+          "column": "値",
+          "doc": "評価表",
+          "hypothesis": "H1",
+          "line": 2,
+          "path": "02/measurement.csv",
+          "reason": "対象欄と版が一致する計測法の測定端子・段数を確認",
+          "ref": "cf38bd4b6813e1b009b3b40b",
+          "row": "D12",
+          "slot": "method",
+          "verdict": "undecided",
+          "version": "4"
+        }
+      ],
+      "sensitivity": {
+        "changes_decision": true,
+        "note": "解釈による感度のみ。試算表・正式判定には使えない",
+        "totals": {
+          "all": "130",
+          "one": "170"
+        },
+        "unit": "Ω"
+      },
+      "hold": {
+        "needs": [
+          "対象欄と版が一致する計測法の測定端子・段数を確認"
+        ],
+        "options": [
+          "指定資料を追加して再調査する",
+          "別案や反例を追加して適用を見直す",
+          "資料が揃うまで判定を保留する"
+        ],
+        "reason": "対象欄と版が一致する計測法の測定端子・段数を確認",
+        "resume_on": "該当する版の資料を追加するか、担当者が判断する",
+        "tried": [
+          "text",
+          "catalog"
+        ]
+      },
+      "invalidations": []
+    }
+  ]
+}

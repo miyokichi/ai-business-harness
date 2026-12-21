@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+# Evidence hashes and recorded inputs depend on the exact source bytes.
+cases/** -text
+examples/** -text
+reports/** -text
+*.gz binary

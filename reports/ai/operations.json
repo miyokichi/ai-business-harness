@@ -1,0 +1,1723 @@
+[
+  {
+    "kind": "stage",
+    "stage": "01"
+  },
+  {
+    "kind": "start",
+    "id": "line-a",
+    "file": "01/request.md",
+    "state": "PLAN",
+    "rev": 1
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 1,
+      "action": "plan",
+      "question": "どの区間の抵抗が変わり、どの機能が危うくなるか",
+      "reason": "変更するViaとそれ以外の寄与を分けて全経路の規定と比較する。最初は区間同士の接続も未確定とする。",
+      "args": {
+        "purpose": {
+          "failure": "工程変更で読出し経路の抵抗余裕を使い切り、受信点の確定が遅れる",
+          "function": "読出し信号を受信側まで届けること",
+          "change": "Viaの工程Vを単独で適用",
+          "fixed": [
+            "他の導体の仕様は同じ",
+            "受信側の負荷と駆動条件を固定"
+          ],
+          "deliverable": "適用する根拠の版・位置、採用値、配分に対する余裕、未決事項の一覧",
+          "completion": "変更Vに有効な現行表と実測を照合し、確認者が当該版の計算表を受け取る"
+        },
+        "scope": {
+          "product": "A",
+          "axis": "経路",
+          "target": "P7",
+          "mode": "読出し",
+          "condition": "K",
+          "change": "V"
+        },
+        "model": {
+          "mechanism": "分岐がなければ電流は各区間で共通なので、電圧降下の和から直列抵抗を加算できる",
+          "assumptions": [
+            "区間の重複と並列の迂回路がない",
+            "実測値の端点を確認してから加算する"
+          ],
+          "prediction": "他の部分を固定するとVia区間の変化分が全抵抗の変化分に等しい",
+          "falsify": "端子の重複、迂回経路、または独立な端点間測定が加算結果と合わない",
+          "inputs": [
+            {
+              "key": "unchanged",
+              "labels": [
+                "経路の残部"
+              ],
+              "kind": "実測",
+              "position": "変更部分外",
+              "coverage": "direct"
+            },
+            {
+              "key": "process",
+              "labels": [
+                "Via区間"
+              ],
+              "kind": "実測",
+              "position": "変更区間の始端と終端",
+              "coverage": "series"
+            }
+          ]
+        },
+        "criterion": {
+          "quantity": "抵抗",
+          "position": "経路全体",
+          "kind": "実測",
+          "unit": "Ω",
+          "comparison": "<=",
+          "authority": "rule",
+          "origin": "製品・読出しモード・条件・単独変更に該当する現行配分を確認する",
+          "threshold": null
+        },
+        "questions": [
+          {
+            "question": "実測の内訳は経路を重複なく覆うか",
+            "query": "Via 端子 内訳",
+            "impact": 10,
+            "distinguishes": 10,
+            "cost": 1
+          },
+          {
+            "question": "変更Vの現行配分が発効しているか",
+            "query": "配分 単独 現行",
+            "impact": 10,
+            "distinguishes": 9,
+            "cost": 1
+          }
+        ]
+      },
+      "evidence_refs": []
+    },
+    "state": "COLLECT",
+    "rev": 2
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 2,
+      "action": "search",
+      "question": "依頼以外に抵抗の実測点や適用規定があるか",
+      "reason": "用語の違いも考え、まず受信済みの全ファイルを確認する。",
+      "args": {
+        "query": "内訳や規定の有無",
+        "via": "catalog"
+      },
+      "evidence_refs": []
+    },
+    "state": "FIT",
+    "rev": 3
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 3,
+      "action": "fit",
+      "question": "依頼に書かれた適用対象だけで判定できるか",
+      "reason": "実測値も規定の版もないため、数値を補わず不足を明示して資料待ちとする。",
+      "args": {},
+      "evidence_refs": []
+    },
+    "state": "WAIT",
+    "rev": 4
+  },
+  {
+    "kind": "stage",
+    "stage": "02"
+  },
+  {
+    "kind": "human",
+    "id": "line-a",
+    "args": [
+      4,
+      "hypothesis",
+      "模擬の別案。40 Ωは1段分かもしれない",
+      "--target",
+      "H1"
+    ],
+    "state": "COLLECT",
+    "rev": 5
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 5,
+      "action": "search",
+      "question": "40 Ωという値の端子範囲を一次資料から特定できるか",
+      "reason": "担当者の案が正しければ加算量が変わる。まずP7の内訳と評価欄を検索する。",
+      "args": {
+        "query": "P7 端子 測定",
+        "via": "text"
+      },
+      "evidence_refs": []
+    },
+    "state": "FIT",
+    "rev": 6
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 6,
+      "action": "revise",
+      "question": "初期の入力候補を評価表のどの欄に対応させるか",
+      "reason": "仮の名称『経路の残部』『Via区間』では実測欄を拾えない。B08の除外範囲とD12の参照先から、2段の解釈を分岐させる。設計32 Ωは外す。",
+      "args": {
+        "purpose": {
+          "change": "Viaの工程Vを単独で適用",
+          "completion": "変更Vに有効な現行表と実測を照合し、確認者が当該版の計算表を受け取る",
+          "deliverable": "適用する根拠の版・位置、採用値、配分に対する余裕、未決事項の一覧",
+          "failure": "工程変更で読出し経路の抵抗余裕を使い切り、受信点の確定が遅れる",
+          "fixed": [
+            "他の導体の仕様は同じ",
+            "受信側の負荷と駆動条件を固定"
+          ],
+          "function": "読出し信号を受信側まで届けること"
+        },
+        "scope": {
+          "axis": "経路",
+          "change": "V",
+          "condition": "K",
+          "mode": "読出し",
+          "product": "A",
+          "target": "P7"
+        },
+        "model": {
+          "assumptions": [
+            "区間の重複と並列の迂回路がない",
+            "実測値の端点を確認してから加算する"
+          ],
+          "falsify": "計測法Mの測定端点に中間節点が含まれれば区間全体とする読みを棄却する",
+          "inputs": [
+            {
+              "coverage": "direct",
+              "key": "unchanged",
+              "kind": "実測",
+              "labels": [
+                "その他の直列抵抗"
+              ],
+              "position": "x〜yからV区間を除いた部分"
+            },
+            {
+              "coverage": "series",
+              "key": "process",
+              "kind": "実測",
+              "labels": [
+                "Via抵抗"
+              ],
+              "position": "計測法Mのプローブ間"
+            }
+          ],
+          "mechanism": "分岐がなければ電流は各区間で共通なので、電圧降下の和から直列抵抗を加算できる",
+          "prediction": "同じ仕様のViaが2段直列である。D12が区間全体ならその値を一度だけ、1段なら2倍してB08に加える"
+        },
+        "criterion": {
+          "authority": "rule",
+          "comparison": "<=",
+          "kind": "実測",
+          "origin": "製品・読出しモード・条件・単独変更に該当する現行配分を確認する",
+          "position": "経路全体",
+          "quantity": "抵抗",
+          "threshold": null,
+          "unit": "Ω"
+        },
+        "questions": [
+          {
+            "question": "計測法MはD12のどの端子にプローブを置くか",
+            "query": "計測法M D12 プローブ",
+            "impact": 10,
+            "distinguishes": 10,
+            "cost": 1
+          },
+          {
+            "cost": 1,
+            "distinguishes": 9,
+            "impact": 10,
+            "query": "配分 単独 現行",
+            "question": "変更Vの現行配分が発効しているか"
+          }
+        ]
+      },
+      "evidence_refs": [
+        "e17700f7d938fcde96709005",
+        "cf38bd4b6813e1b009b3b40b"
+      ]
+    },
+    "state": "COLLECT",
+    "rev": 7
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 7,
+      "action": "search",
+      "question": "端子の説明が見出し違いで埋もれていないか",
+      "reason": "計測法そのものと適用可能な新しい規定を探し、他条件行は根拠から除外する。",
+      "args": {
+        "query": "未読の手順書と規定",
+        "via": "catalog"
+      },
+      "evidence_refs": []
+    },
+    "state": "FIT",
+    "rev": 8
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 8,
+      "action": "fit",
+      "question": "1段説か全段説かで配分に対する見方は変わるか",
+      "reason": "D12に対応する計測法を入手するまで感度に限る。第1版を現行規定にはしない。",
+      "args": {
+        "claims": [
+          {
+            "ref": "e17700f7d938fcde96709005",
+            "slot": "unchanged",
+            "value": "90",
+            "unit": "Ω",
+            "quote": "V区間を除く"
+          },
+          {
+            "ref": "cf38bd4b6813e1b009b3b40b",
+            "slot": "process",
+            "value": "40",
+            "unit": "Ω",
+            "quote": "同一仕様のViaが2段直列"
+          },
+          {
+            "ref": "2251e3e7ce5c2f8a819c9a2a",
+            "slot": "reference",
+            "value": "135",
+            "unit": "Ω",
+            "quote": "参考比較に限り"
+          }
+        ]
+      },
+      "evidence_refs": [
+        "e17700f7d938fcde96709005",
+        "cf38bd4b6813e1b009b3b40b",
+        "2251e3e7ce5c2f8a819c9a2a"
+      ]
+    },
+    "state": "WAIT",
+    "rev": 9
+  },
+  {
+    "kind": "stage",
+    "stage": "03"
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 9,
+      "action": "search",
+      "question": "追加の計測法は評価表第4版のD12に適用できるか",
+      "reason": "新しいファイルを読み、測定端子と実際にプローブを置く位置を確かめる。",
+      "args": {
+        "query": "計測法M 第4版 D12",
+        "via": "catalog"
+      },
+      "evidence_refs": [
+        "cf38bd4b6813e1b009b3b40b"
+      ]
+    },
+    "state": "FIT",
+    "rev": 10
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 10,
+      "action": "fit",
+      "question": "図2により片方の案を棄却できるか。参考比較を担当者に依頼できる状態か",
+      "reason": "aからm、mからbを両方含むa〜b間で測定し、中間点は測らない。1段説を棄却し、旧配分との比較だけ人の許可を求める。",
+      "args": {
+        "claims": [
+          {
+            "ref": "e17700f7d938fcde96709005",
+            "slot": "unchanged",
+            "value": "90",
+            "unit": "Ω",
+            "quote": "V区間を除く"
+          },
+          {
+            "ref": "cf38bd4b6813e1b009b3b40b",
+            "slot": "process",
+            "value": "40",
+            "unit": "Ω",
+            "quote": "同一仕様のViaが2段直列"
+          },
+          {
+            "ref": "2251e3e7ce5c2f8a819c9a2a",
+            "slot": "reference",
+            "value": "135",
+            "unit": "Ω",
+            "quote": "参考比較に限り"
+          }
+        ],
+        "interpretation": "all"
+      },
+      "evidence_refs": [
+        "e17700f7d938fcde96709005",
+        "cf38bd4b6813e1b009b3b40b",
+        "2251e3e7ce5c2f8a819c9a2a",
+        "f8b6a7d825a3c0dc95aea1f2"
+      ]
+    },
+    "state": "WAIT",
+    "rev": 11
+  },
+  {
+    "kind": "human",
+    "id": "line-a",
+    "args": [
+      11,
+      "allow",
+      "試験環境の模擬応答。第1版135 Ωとの参考比較だけ今回の範囲で許可"
+    ],
+    "state": "PREPARE",
+    "rev": 12
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 12,
+      "action": "prepare",
+      "question": "端点範囲と参考比較の境界をどう検証するか",
+      "reason": "算術以外に重複、旧規定の誤用、別モードの混入を検査する。",
+      "args": {
+        "checks": [
+          {
+            "method": "source",
+            "risk": "別の行や旧い測定法を引用する",
+            "target": "D12とB08",
+            "against": "評価表第4版と内訳第2版、計測法M第3版の図2",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "arithmetic",
+            "risk": "すでに合計された値を倍にする",
+            "target": "経路抵抗と余裕",
+            "against": "区間外の値とa〜bの値を一度ずつ足して仮上限から引く",
+            "on_fail": "EXECUTE"
+          },
+          {
+            "method": "coverage",
+            "risk": "端点間の一部が重複または欠落する",
+            "target": "xからyまで",
+            "against": "B08が除いた部分とD12の両端",
+            "on_fail": "PLAN"
+          },
+          {
+            "method": "conditions",
+            "risk": "測定条件を取り違えて設計値を混ぜる",
+            "target": "実測と単位",
+            "against": "製品A・読出しK・V単独・Ωに一致するか",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "disclosure",
+            "risk": "参考値を正式な配分として示す",
+            "target": "判定欄と留保",
+            "against": "今回の許可と参考比較に限る旨を確認",
+            "on_fail": "EXECUTE"
+          }
+        ]
+      },
+      "evidence_refs": [
+        "e17700f7d938fcde96709005",
+        "cf38bd4b6813e1b009b3b40b",
+        "2251e3e7ce5c2f8a819c9a2a",
+        "f8b6a7d825a3c0dc95aea1f2"
+      ]
+    },
+    "state": "EXECUTE",
+    "rev": 13
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 13,
+      "action": "execute",
+      "question": "2段を一度だけ加えると旧配分からどれだけ離れるか",
+      "reason": "許可と根拠を固定した版で試算のみ行う。",
+      "args": {},
+      "evidence_refs": []
+    },
+    "state": "VERIFY",
+    "rev": 14
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 14,
+      "action": "verify",
+      "question": "試算の範囲を超えた記載はないか",
+      "reason": "算術、表示、資料版を照合し、受領しても正式判定は保留とする。",
+      "args": {},
+      "evidence_refs": []
+    },
+    "state": "REVIEW",
+    "rev": 15
+  },
+  {
+    "kind": "human",
+    "id": "line-a",
+    "args": [
+      15,
+      "accept",
+      "模擬受領。試算表のみ、現行配分は未決",
+      "--artifact",
+      1
+    ],
+    "state": "WAIT",
+    "rev": 16
+  },
+  {
+    "kind": "stage",
+    "stage": "04"
+  },
+  {
+    "kind": "start",
+    "id": "node-b",
+    "file": "04/request.md",
+    "state": "PLAN",
+    "rev": 1
+  },
+  {
+    "kind": "ai",
+    "id": "node-b",
+    "proposal": {
+      "work_id": "node-b",
+      "expected_rev": 1,
+      "action": "plan",
+      "question": "配線と入力が同じ端子に負荷を与えるという前提で単独配分と比較できるか",
+      "reason": "同一電位の部分なら容量を加算できる。変更前と変更後、単独と併用の適用差に注意する。",
+      "args": {
+        "scope": {
+          "product": "A",
+          "axis": "端子",
+          "target": "L17",
+          "mode": "読出し",
+          "condition": "K",
+          "change": "C"
+        },
+        "purpose": {
+          "failure": "負荷の増加で受信電圧の立上りが遅くなる",
+          "function": "L17への信号伝達",
+          "change": "配線変更Cを単独適用",
+          "fixed": [
+            "送信側の抵抗が同じ",
+            "入力仕様を維持"
+          ],
+          "deliverable": "抽出の内訳、合計、配分との差と根拠の表",
+          "completion": "L17の単独評価の検査結果を依頼者が受領"
+        },
+        "model": {
+          "mechanism": "配線と入力は同じ電圧変化に対してそれぞれ電荷を蓄えるため見かけの容量は和になる",
+          "assumptions": [
+            "両方が同じ受信端に属し、互いを含まない"
+          ],
+          "prediction": "単独変更の端子合計は同じ条件の配線分と入力分の和に一致する",
+          "falsify": "抽出範囲の重複、または全端子を一括抽出した結果との差",
+          "inputs": [
+            {
+              "key": "routing",
+              "labels": [
+                "配線分"
+              ],
+              "kind": "抽出値",
+              "position": "L17の配線側",
+              "coverage": "direct"
+            },
+            {
+              "key": "receiver",
+              "labels": [
+                "入力分"
+              ],
+              "kind": "抽出値",
+              "position": "L17の入力側",
+              "coverage": "direct"
+            }
+          ]
+        },
+        "criterion": {
+          "quantity": "負荷容量",
+          "position": "受信端子",
+          "kind": "抽出値",
+          "unit": "fF",
+          "comparison": "<=",
+          "authority": "rule",
+          "origin": "依頼添付の現行単独変更用配分票第2版を照合する",
+          "threshold": null
+        },
+        "questions": [
+          {
+            "question": "単独適用CのL17で配線分と入力分を別々に抽出した記録があるか",
+            "query": "L17 配線分 入力分",
+            "impact": 10,
+            "distinguishes": 9,
+            "cost": 1
+          }
+        ]
+      },
+      "evidence_refs": []
+    },
+    "state": "COLLECT",
+    "rev": 2
+  },
+  {
+    "kind": "ai",
+    "id": "node-b",
+    "proposal": {
+      "work_id": "node-b",
+      "expected_rev": 2,
+      "action": "search",
+      "question": "実際のデータが単独変更と同じ対象に対応するか",
+      "reason": "表中の全端子と変更前行も読み、加算する内訳だけを識別する。",
+      "args": {
+        "query": "受信端の抽出表と単独配分",
+        "via": "catalog"
+      },
+      "evidence_refs": []
+    },
+    "state": "FIT",
+    "rev": 3
+  },
+  {
+    "kind": "ai",
+    "id": "node-b",
+    "proposal": {
+      "work_id": "node-b",
+      "expected_rev": 3,
+      "action": "fit",
+      "question": "現行票との比較対象に含めるのはどの行か",
+      "reason": "F01は変更前であり、F04は待機モードの別端子。F02とF03を合算し、単独の配分だけを適用する。",
+      "args": {
+        "claims": [
+          {
+            "ref": "668584d7eb15f79e2d7e3a68",
+            "slot": "routing",
+            "value": "300",
+            "unit": "fF",
+            "quote": "配線分,抽出値,300"
+          },
+          {
+            "ref": "f412a29e1879cb6411358e61",
+            "slot": "receiver",
+            "value": "100",
+            "unit": "fF",
+            "quote": "入力分,抽出値,100"
+          },
+          {
+            "ref": "537cd7d783e0b824d21e25c1",
+            "slot": "limit",
+            "value": "420",
+            "unit": "fF",
+            "quote": "単独変更に限り、負荷容量は420 fF以下"
+          }
+        ]
+      },
+      "evidence_refs": [
+        "668584d7eb15f79e2d7e3a68",
+        "f412a29e1879cb6411358e61",
+        "537cd7d783e0b824d21e25c1"
+      ]
+    },
+    "state": "PREPARE",
+    "rev": 4
+  },
+  {
+    "kind": "ai",
+    "id": "node-b",
+    "proposal": {
+      "work_id": "node-b",
+      "expected_rev": 4,
+      "action": "prepare",
+      "question": "同じ数値の別項目を誤採用しないか",
+      "reason": "300 fFの二行は用途が異なる。出典の行IDと適用範囲の検査を含める。",
+      "args": {
+        "checks": [
+          {
+            "method": "source",
+            "risk": "変更前の合計と変更後の配線分を混同",
+            "target": "同じ300 fFの行",
+            "against": "負荷抽出第2版の変更欄と行ID",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "coverage",
+            "risk": "入力分の取りこぼし",
+            "target": "Cの内訳",
+            "against": "F02、F03の各1行",
+            "on_fail": "EXECUTE"
+          },
+          {
+            "method": "arithmetic",
+            "risk": "上限との差を逆符号にする",
+            "target": "配分の余裕",
+            "against": "420 fFから2項の和を引いた値",
+            "on_fail": "EXECUTE"
+          },
+          {
+            "method": "conditions",
+            "risk": "待機のP7を流用",
+            "target": "受信端とモード",
+            "against": "L17かつ読出しKのfFに限定",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "disclosure",
+            "risk": "併用まで受信が成立すると解釈",
+            "target": "単独版の評価範囲",
+            "against": "容量配分票の限定文",
+            "on_fail": "EXECUTE"
+          }
+        ]
+      },
+      "evidence_refs": []
+    },
+    "state": "EXECUTE",
+    "rev": 5
+  },
+  {
+    "kind": "ai",
+    "id": "node-b",
+    "proposal": {
+      "work_id": "node-b",
+      "expected_rev": 5,
+      "action": "execute",
+      "question": "単独変更Cでの容量余裕はいくらか",
+      "reason": "固定した抽出値2項の合計を現行配分票に照合する。",
+      "args": {},
+      "evidence_refs": []
+    },
+    "state": "VERIFY",
+    "rev": 6
+  },
+  {
+    "kind": "ai",
+    "id": "node-b",
+    "proposal": {
+      "work_id": "node-b",
+      "expected_rev": 6,
+      "action": "verify",
+      "question": "差+20 fFの根拠と対象の記載は正しいか",
+      "reason": "単独変更用の表として受領を依頼できることを確認する。",
+      "args": {},
+      "evidence_refs": []
+    },
+    "state": "REVIEW",
+    "rev": 7
+  },
+  {
+    "kind": "human",
+    "id": "node-b",
+    "args": [
+      7,
+      "accept",
+      "模擬受領。Cのみを適用したL17の容量評価",
+      "--artifact",
+      1
+    ],
+    "state": "DONE",
+    "rev": 8
+  },
+  {
+    "kind": "ai",
+    "id": "node-b",
+    "proposal": {
+      "work_id": "node-b",
+      "expected_rev": 8,
+      "action": "relate",
+      "question": "L17の負荷変更でP7の抵抗評価の前提は変わるか",
+      "reason": "待機の端子名を接続証拠にできない。読出し系の接続と併用可否を調べ、未確定なら予測を保留する。",
+      "args": {
+        "peer": "line-a",
+        "peer_rev": 16,
+        "method": "first_order_rc",
+        "mechanism": "容量抽出が変更前300 fFから単独400 fFに増えている。もしP7がL17を駆動するなら、負荷を固定した抵抗側の前提は崩れ、立上り遅延にはRとCの両方が効く。",
+        "assumptions": [
+          "単一の等価抵抗から集中容量を充電する",
+          "2案が接続を変えず、変更が互いの抽出値に影響しない"
+        ],
+        "alternative": "負荷の一部が駆動側に分布していれば、全負荷が経路抵抗の先にあるとした近似は遅めに出る",
+        "prediction": "同一接続で単独値を併用できるなら、到達時間は実効抵抗と容量の積に比例する",
+        "falsify": "同じ電圧の初回通過を参照波形で測り、仕様が許す誤差より大きく外れれば棄却する",
+        "test": "接続台帳、併用可否、受信要求を先に確認し、変更前・各単独・同時適用の波形で照合する"
+      },
+      "evidence_refs": []
+    },
+    "state": "DONE",
+    "rev": 9
+  },
+  {
+    "kind": "stage",
+    "stage": "05"
+  },
+  {
+    "kind": "ai",
+    "id": "node-b",
+    "proposal": {
+      "work_id": "node-b",
+      "expected_rev": 9,
+      "action": "search",
+      "question": "接続・併用・変更前の抵抗・受信条件はどこにあるか",
+      "reason": "未解決の接続確認に直接関係する新着資料2点を読み、版と適用条件を照合する。",
+      "args": {
+        "query": "接続 変更管理 受信判定",
+        "via": "catalog"
+      },
+      "evidence_refs": []
+    },
+    "state": "FIT",
+    "rev": 10
+  },
+  {
+    "kind": "ai",
+    "id": "node-b",
+    "proposal": {
+      "work_id": "node-b",
+      "expected_rev": 10,
+      "action": "fit",
+      "question": "新たな時間仕様は単独の容量評価を置き換えるか",
+      "reason": "4条件の時間評価は別の判断なので既存の単独配分を再確認し、関連の問いへ戻す。",
+      "args": {},
+      "evidence_refs": [
+        "9ccc18dd288712855a2fd878",
+        "537cd7d783e0b824d21e25c1"
+      ]
+    },
+    "state": "DONE",
+    "rev": 11
+  },
+  {
+    "kind": "ai",
+    "id": "node-b",
+    "proposal": {
+      "work_id": "node-b",
+      "expected_rev": 11,
+      "action": "relate",
+      "question": "両変更を合わせたときも受信が時間内に成立するか",
+      "reason": "接続台帳はD4→P7→L17、変更管理票は併用可と明記している。一方、RとCの値が併用時に維持されるかは未確認なので、独立照合の仕事を立てる。",
+      "args": {
+        "peer": "line-a",
+        "peer_rev": 16,
+        "method": "first_order_rc",
+        "mechanism": "容量抽出が変更前300 fFから単独400 fFに増えている。もしP7がL17を駆動するなら、負荷を固定した抵抗側の前提は崩れ、立上り遅延にはRとCの両方が効く。",
+        "assumptions": [
+          "単一の等価抵抗から集中容量を充電する",
+          "2案が接続を変えず、変更が互いの抽出値に影響しない",
+          "ステップ入力で初期0 mV、最終1000 mV",
+          "Vの試算由来の実測合計を条件付きの予測だけに使う"
+        ],
+        "alternative": "負荷の一部が駆動側に分布していれば、全負荷が経路抵抗の先にあるとした近似は遅めに出る",
+        "prediction": "併用は最大の時定数となる。90%通過は ln(10)RC なので100 psを超えると予測する。",
+        "falsify": "同じ電圧の初回通過を参照波形で測り、仕様が許す誤差より大きく外れれば棄却する",
+        "test": "各波形で初めて900 mVを跨ぐ隣接点を補間する。100 ps以下か、近似との差が5 ps以下かを独立に検査する。"
+      },
+      "evidence_refs": [
+        "9ccc18dd288712855a2fd878",
+        "95e31988ead14c81f5460eba",
+        "fcbcf8d27434587d7741127f",
+        "40d58d2720deb0643ac1cbf5",
+        "b3b61dc5753eac980fe854a8",
+        "b0bea38ab6b2219fb5ec9dbb"
+      ]
+    },
+    "state": "DONE",
+    "rev": 12
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 1,
+      "action": "plan",
+      "question": "併用で期限を超えるという予測をどう反証するか",
+      "reason": "仕様4.2と4.3は別の問い。各条件で同じ初回通過を測り、受信の成立と近似の再利用を切り分ける。",
+      "args": {
+        "scope": {
+          "axis": "端子",
+          "change": "VC",
+          "condition": "K",
+          "mode": "読出し",
+          "product": "A",
+          "target": "L17"
+        },
+        "purpose": {
+          "failure": "受信判定の遅れ、または誤った近似による設計変更",
+          "function": "読出し条件Kでの信号到達",
+          "change": "工程Vと配線Cの組み合わせ",
+          "fixed": [
+            "時刻0でのステップ",
+            "L17の同じ判定電圧と時間起点"
+          ],
+          "deliverable": "条件別の到達時間、要求との差、近似の絶対誤差、再利用範囲の表",
+          "completion": "独立参照波形で判定を分け、外れた前提の再調査先を添えた表を人が受領"
+        },
+        "model": {
+          "mechanism": "一定Rから集中Cに充電する指数応答の90%到達をln(10)RCとする",
+          "assumptions": [
+            "単一の等価抵抗から集中容量を充電する",
+            "2案が接続を変えず、変更が互いの抽出値に影響しない",
+            "ステップ入力で初期0 mV、最終1000 mV",
+            "Vの試算由来の実測合計を条件付きの予測だけに使う",
+            "初期電圧ゼロ",
+            "時刻ゼロのステップ入力",
+            "個別変更でのRとCが併用時にも維持される"
+          ],
+          "prediction": "併用は最大の時定数となる。90%通過は ln(10)RC なので100 psを超えると予測する。",
+          "falsify": "1条件でも初回到達時間の絶対誤差が5 psを超える",
+          "inputs": [
+            {
+              "key": "samples",
+              "labels": [
+                "受信波形"
+              ],
+              "kind": "観測",
+              "position": "L17の端子電圧",
+              "coverage": "direct"
+            }
+          ]
+        },
+        "criterion": {
+          "quantity": "初回到達時間",
+          "position": "L17",
+          "kind": "観測",
+          "unit": "ps",
+          "comparison": "<=",
+          "authority": "rule",
+          "origin": "読出し検証仕様第5版4.2と4.3。独立波形で受信判定、予測との照合でモデル採否",
+          "threshold": null
+        },
+        "questions": [
+          {
+            "question": "4条件の波形が900 mVの初回通過を挟んでいるか",
+            "query": "波形 時刻 電圧",
+            "impact": 10,
+            "distinguishes": 10,
+            "cost": 1
+          }
+        ]
+      },
+      "evidence_refs": []
+    },
+    "state": "COLLECT",
+    "rev": 2
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 2,
+      "action": "search",
+      "question": "受信時系列を含む資料はあるか",
+      "reason": "抽出された抵抗と容量から計算した予測と独立な観測を探す。",
+      "args": {
+        "query": "時刻と電圧の対応を持つ表",
+        "via": "catalog"
+      },
+      "evidence_refs": []
+    },
+    "state": "FIT",
+    "rev": 3
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 3,
+      "action": "fit",
+      "question": "今ある記録で近似の支持または反証を言えるか",
+      "reason": "119.7 psは仮定から出た数値にとどまる。各条件の時系列が届くまで近似と受信判定を保留する。",
+      "args": {},
+      "evidence_refs": [
+        "9ccc18dd288712855a2fd878",
+        "95e31988ead14c81f5460eba"
+      ]
+    },
+    "state": "WAIT",
+    "rev": 4
+  },
+  {
+    "kind": "stage",
+    "stage": "06"
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 4,
+      "action": "search",
+      "question": "新着の波形は同じ受信点の4条件を網羅するか",
+      "reason": "各組のサンプルと時刻の単位を確認して初回通過を挟む点を選ぶ。",
+      "args": {
+        "query": "新着の受信端の波形全行",
+        "via": "catalog"
+      },
+      "evidence_refs": []
+    },
+    "state": "FIT",
+    "rev": 5
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 5,
+      "action": "fit",
+      "question": "補間に必要な通過前後の点が条件ごとに揃うか",
+      "reason": "VCはT14の870 mVからT15の930 mVに上がる。予測とはずれそうなので別の観測として比較する。",
+      "args": {},
+      "evidence_refs": [
+        "3134c7b5dd926cf0c060941c",
+        "dd331be327bb1d4edfa6d759",
+        "6507b7b9b33074fbdcc0c77e",
+        "69597b8ff933d08faf590748",
+        "644b4cd3ed0fb1f1ff11bdd8",
+        "db6bc0cc06ee07f5a093d119",
+        "19c36cf2fafb531a003ab1d0",
+        "cbe52665a158ca24a6963ea8"
+      ]
+    },
+    "state": "PREPARE",
+    "rev": 6
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 6,
+      "action": "prepare",
+      "question": "近似の棄却を誤って製品の不適合としないためには何を検査するか",
+      "reason": "受信時刻は波形から取り、式は精度の照合にだけ使う。各条件で独立した二つの判定を検査する。",
+      "args": {
+        "checks": [
+          {
+            "method": "source",
+            "risk": "別の抽出回路や時系列の行の取り違え",
+            "target": "波形16点",
+            "against": "合成参照波形第1版と仕様第5版",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "conditions",
+            "risk": "初期電圧や通過水準の誤り",
+            "target": "時刻0と最終値の90%",
+            "against": "L17の0 mVから1000 mVまでの応答",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "coverage",
+            "risk": "単独結果から併用を外挿",
+            "target": "4条件",
+            "against": "変更前、V、C、VCにそれぞれ原波形があること",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "waveform",
+            "risk": "通過後のサンプル時刻をそのまま使う",
+            "target": "初回900 mV到達",
+            "against": "隣り合う通過前後の2点を独立に補間",
+            "on_fail": "EXECUTE"
+          },
+          {
+            "method": "arithmetic",
+            "risk": "単位換算や近似誤差の符号違い",
+            "target": "予測と絶対誤差",
+            "against": "ln(10)RCのps換算と波形との差",
+            "on_fail": "EXECUTE"
+          },
+          {
+            "method": "disclosure",
+            "risk": "近似の不採用を受信違反と混同する",
+            "target": "受信期限と予測精度",
+            "against": "100 psと5 psの別判定および親試算の制約",
+            "on_fail": "EXECUTE"
+          }
+        ]
+      },
+      "evidence_refs": [
+        "3134c7b5dd926cf0c060941c",
+        "dd331be327bb1d4edfa6d759",
+        "6507b7b9b33074fbdcc0c77e",
+        "69597b8ff933d08faf590748",
+        "644b4cd3ed0fb1f1ff11bdd8",
+        "db6bc0cc06ee07f5a093d119",
+        "19c36cf2fafb531a003ab1d0",
+        "cbe52665a158ca24a6963ea8"
+      ]
+    },
+    "state": "EXECUTE",
+    "rev": 7
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 7,
+      "action": "execute",
+      "question": "4条件の初回到達時刻と予測誤差は何か",
+      "reason": "補間の範囲と比較条件を固定できたため、検証表を作る。",
+      "args": {},
+      "evidence_refs": []
+    },
+    "state": "VERIFY",
+    "rev": 8
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 8,
+      "action": "verify",
+      "question": "併用だけで23.7 ps外れた差は計算や単位の誤りでないか",
+      "reason": "波形の読み方と算術を独立検査し、要件を満たした観測と反証された近似を混ぜない。",
+      "args": {},
+      "evidence_refs": []
+    },
+    "state": "REVIEW",
+    "rev": 9
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 9,
+      "action": "diagnose",
+      "question": "他の3条件は誤差1.2 ps以内なのに併用だけ早く到達した理由をどう切り分けるか",
+      "reason": "T14とT15は96 psでの通過を示す。個別測定の誤りとは断定せず、両変更を重ねた場面で初めて必要になる仮定を調べる。",
+      "args": {
+        "revision": "VとCの単独抽出値をそのまま掛け合わせる併用予測を停止する。併用版の経路と容量の配置を抽出し直すまでは、一次RCの逆算値を設計根拠に使わない。",
+        "causes": [
+          "併用版の実効抵抗か容量が単独時と異なる可能性",
+          "配線容量の一部がViaより駆動側にあり、全抵抗を通して充電されない可能性",
+          "駆動電流の電圧依存性で単一の時定数に還元できない可能性"
+        ],
+        "observations": [
+          "併用版の同じ端点と条件で抵抗・容量を再抽出し、単独値と比較する",
+          "Via両端とL17の過渡応答を同時取得し、負荷の分布による通過時刻差を調べる",
+          "同じ構成で駆動点電流と端子電圧を時系列で突き合わせる"
+        ]
+      },
+      "evidence_refs": [
+        "19c36cf2fafb531a003ab1d0",
+        "cbe52665a158ca24a6963ea8"
+      ]
+    },
+    "state": "REVIEW",
+    "rev": 10
+  },
+  {
+    "kind": "human",
+    "id": "D-d216be5c3d23",
+    "args": [
+      10,
+      "accept",
+      "参照波形の検証結果を模擬受領。未検証の修正案を残す",
+      "--artifact",
+      1
+    ],
+    "state": "DONE",
+    "rev": 11
+  },
+  {
+    "kind": "stage",
+    "stage": "07"
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 18,
+      "action": "search",
+      "question": "新着の訂正は抵抗の入力のどこに効くか",
+      "reason": "既に反証された併用仮説と独立波形の由来を分け、訂正の対象を特定する。",
+      "args": {
+        "query": "訂正元 計測範囲 改訂",
+        "via": "catalog"
+      },
+      "evidence_refs": []
+    },
+    "state": "FIT",
+    "rev": 19
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 19,
+      "action": "fit",
+      "question": "変更が転記値だけなら再利用できる根拠は何か",
+      "reason": "評価表の第5版でD12を48 Ωに置換する。計測法は不変だが従来の比較表と予測の一部が依存する値は変わる。限定許可を取り直す。",
+      "args": {
+        "claims": [
+          {
+            "ref": "e17700f7d938fcde96709005",
+            "slot": "unchanged",
+            "value": "90",
+            "unit": "Ω",
+            "quote": "V区間を除く"
+          },
+          {
+            "ref": "f9b36cb25567d0b16a6f3b21",
+            "slot": "process",
+            "value": "48",
+            "unit": "Ω",
+            "quote": "第5版 D12の正しい実測値は48 Ω"
+          },
+          {
+            "ref": "2251e3e7ce5c2f8a819c9a2a",
+            "slot": "reference",
+            "value": "135",
+            "unit": "Ω",
+            "quote": "参考比較に限り"
+          }
+        ],
+        "interpretation": "all"
+      },
+      "evidence_refs": [
+        "e17700f7d938fcde96709005",
+        "f9b36cb25567d0b16a6f3b21",
+        "2251e3e7ce5c2f8a819c9a2a",
+        "cf38bd4b6813e1b009b3b40b",
+        "f8b6a7d825a3c0dc95aea1f2"
+      ]
+    },
+    "state": "WAIT",
+    "rev": 20
+  },
+  {
+    "kind": "human",
+    "id": "line-a",
+    "args": [
+      20,
+      "allow",
+      "架空試験。訂正後の第5版で旧配分との参考比較を1回許可"
+    ],
+    "state": "PREPARE",
+    "rev": 21
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 21,
+      "action": "prepare",
+      "question": "訂正後も測定範囲が維持されているか",
+      "reason": "版の取り違えを主なリスクとして、新たな許可を含めて入力を固定する。",
+      "args": {
+        "checks": [
+          {
+            "method": "source",
+            "risk": "第4版の旧値を使い続ける",
+            "target": "D12とB08",
+            "against": "第5版訂正通知、置換先D12、図2の適用継続、B08",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "arithmetic",
+            "risk": "すでに合計された値を倍にする",
+            "target": "経路抵抗と余裕",
+            "against": "区間外の値とa〜bの値を一度ずつ足して仮上限から引く",
+            "on_fail": "EXECUTE"
+          },
+          {
+            "method": "coverage",
+            "risk": "端点間の一部が重複または欠落する",
+            "target": "xからyまで",
+            "against": "B08が除いた部分とD12の両端",
+            "on_fail": "PLAN"
+          },
+          {
+            "method": "conditions",
+            "risk": "測定条件を取り違えて設計値を混ぜる",
+            "target": "実測と単位",
+            "against": "製品A・読出しK・V単独・Ωに一致するか",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "disclosure",
+            "risk": "参考値を正式な配分として示す",
+            "target": "判定欄と留保",
+            "against": "再許可した資料版と参考表示、正式保留",
+            "on_fail": "EXECUTE"
+          }
+        ]
+      },
+      "evidence_refs": [
+        "f9b36cb25567d0b16a6f3b21",
+        "f8b6a7d825a3c0dc95aea1f2"
+      ]
+    },
+    "state": "EXECUTE",
+    "rev": 22
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 22,
+      "action": "execute",
+      "question": "参考配分との差はどう変わったか",
+      "reason": "訂正値だけを差し替え、同じ参考上限に対する差を計算する。",
+      "args": {},
+      "evidence_refs": []
+    },
+    "state": "VERIFY",
+    "rev": 23
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 23,
+      "action": "verify",
+      "question": "試算の符号反転と正式保留が正しく示されているか",
+      "reason": "旧版と訂正後の入力が混在していないかを再照合する。",
+      "args": {},
+      "evidence_refs": []
+    },
+    "state": "REVIEW",
+    "rev": 24
+  },
+  {
+    "kind": "human",
+    "id": "line-a",
+    "args": [
+      24,
+      "accept",
+      "訂正済みの参考表を模擬受領。正式判定は別途",
+      "--artifact",
+      2
+    ],
+    "state": "WAIT",
+    "rev": 25
+  },
+  {
+    "kind": "stage",
+    "stage": "08"
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 25,
+      "action": "search",
+      "question": "追加資料は現行上限の保留を解消するものか",
+      "reason": "変更案V単独、条件K、読出し経路全体の適用範囲を確認する。",
+      "args": {
+        "query": "現行 単独評価 適用",
+        "via": "catalog"
+      },
+      "evidence_refs": []
+    },
+    "state": "FIT",
+    "rev": 26
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 26,
+      "action": "fit",
+      "question": "第6版の規定は今回の単独変更に正しく対応するか",
+      "reason": "現行配分の適用が明記され、訂正後の実測と同じ範囲なので正式比較へ移れる。併用時の要求や仮の逆算値とは分離する。",
+      "args": {
+        "claims": [
+          {
+            "ref": "e17700f7d938fcde96709005",
+            "slot": "unchanged",
+            "value": "90",
+            "unit": "Ω",
+            "quote": "V区間を除く"
+          },
+          {
+            "ref": "f9b36cb25567d0b16a6f3b21",
+            "slot": "process",
+            "value": "48",
+            "unit": "Ω",
+            "quote": "第5版 D12の正しい実測値は48 Ω"
+          },
+          {
+            "slot": "limit",
+            "ref": "f0ca345fca7e1c3b62aced3e",
+            "value": "132",
+            "unit": "Ω",
+            "quote": "P7の経路全体の抵抗は132 Ω以下"
+          }
+        ],
+        "interpretation": "all"
+      },
+      "evidence_refs": [
+        "e17700f7d938fcde96709005",
+        "f9b36cb25567d0b16a6f3b21",
+        "f0ca345fca7e1c3b62aced3e",
+        "f8b6a7d825a3c0dc95aea1f2"
+      ]
+    },
+    "state": "PREPARE",
+    "rev": 27
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 27,
+      "action": "prepare",
+      "question": "試算の値や仮説が正式な判定欄に残らないか",
+      "reason": "評価表第5版と配分表第6版を明示し、旧上限と一次RCからの逆算値は使わない。",
+      "args": {
+        "checks": [
+          {
+            "method": "source",
+            "risk": "第4版の旧値を使い続ける",
+            "target": "D12とB08",
+            "against": "第5版訂正通知、置換先D12、図2の適用継続、B08",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "arithmetic",
+            "risk": "すでに合計された値を倍にする",
+            "target": "経路抵抗と余裕",
+            "against": "規定132 Ω から x〜y 全体の再計算値を引く",
+            "on_fail": "EXECUTE"
+          },
+          {
+            "method": "coverage",
+            "risk": "端点間の一部が重複または欠落する",
+            "target": "xからyまで",
+            "against": "B08が除いた部分とD12の両端",
+            "on_fail": "PLAN"
+          },
+          {
+            "method": "conditions",
+            "risk": "測定条件を取り違えて設計値を混ぜる",
+            "target": "実測と単位",
+            "against": "製品A・読出しK・V単独・Ωに一致するか",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "disclosure",
+            "risk": "抵抗評価の受領を製品全体の採否と捉える",
+            "target": "正式な比較結果と適用範囲",
+            "against": "第6版の単独変更に限定し、併用の再調査を残す",
+            "on_fail": "EXECUTE"
+          }
+        ]
+      },
+      "evidence_refs": [
+        "f0ca345fca7e1c3b62aced3e",
+        "f9b36cb25567d0b16a6f3b21"
+      ]
+    },
+    "state": "EXECUTE",
+    "rev": 28
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 28,
+      "action": "execute",
+      "question": "第6版の上限を超えているか",
+      "reason": "同じ経路の訂正後の抵抗を現行上限と比較する。",
+      "args": {},
+      "evidence_refs": []
+    },
+    "state": "VERIFY",
+    "rev": 29
+  },
+  {
+    "kind": "ai",
+    "id": "line-a",
+    "proposal": {
+      "work_id": "line-a",
+      "expected_rev": 29,
+      "action": "verify",
+      "question": "正式表は6 Ω超過を根拠とともに正しく示しているか",
+      "reason": "受領の前に、旧値が測定法の参照だけに使われ、判定が現行条件に基づくことを検査する。",
+      "args": {},
+      "evidence_refs": []
+    },
+    "state": "REVIEW",
+    "rev": 30
+  },
+  {
+    "kind": "human",
+    "id": "line-a",
+    "args": [
+      30,
+      "accept",
+      "超過を報告した評価表第3版を模擬受領。製品採否を含めない",
+      "--artifact",
+      3
+    ],
+    "state": "DONE",
+    "rev": 31
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 12,
+      "action": "reassess",
+      "question": "評価表の訂正で、先に観測した併用波形と一次近似のずれは説明できるか",
+      "reason": "抵抗の受領結果は130 Ωから138 Ωに変わり、負荷は400 fFのまま。VだけとVCの計算前提を訂正して同じ波形に照合し、旧反証を自動で取り消さない。",
+      "args": {
+        "parent_revs": {
+          "line-a": 31,
+          "node-b": 14
+        },
+        "revision": "評価表第5版を用いた受領済みの138 ΩでV単独・VC併用だけを再計算する。測定対象は不変なので元の波形と事後比較し、訂正だけで誤差が許容内になるかを調べる。"
+      },
+      "evidence_refs": [
+        "19c36cf2fafb531a003ab1d0",
+        "cbe52665a158ca24a6963ea8"
+      ]
+    },
+    "state": "COLLECT",
+    "rev": 13
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 13,
+      "action": "search",
+      "question": "D12の訂正は合成波形を取り直す性質の変更か",
+      "reason": "新たに届いた訂正と現行規定を読み、測定範囲と製品実体、併用への適用を区別する。",
+      "args": {
+        "via": "catalog",
+        "query": "未調査の訂正・配分の適用範囲"
+      },
+      "evidence_refs": []
+    },
+    "state": "FIT",
+    "rev": 14
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 14,
+      "action": "fit",
+      "question": "変更前とV・C・VCの4条件を同じ受信要求で比較できるか",
+      "reason": "D12第5版は転記訂正で製品実体と図2の範囲は変わらない。第6版の配分はV単独だけ。波形による判定には第5版の受信判定と近似誤差を使う。",
+      "args": {},
+      "evidence_refs": [
+        "f9b36cb25567d0b16a6f3b21",
+        "f0ca345fca7e1c3b62aced3e",
+        "9ccc18dd288712855a2fd878",
+        "95e31988ead14c81f5460eba"
+      ]
+    },
+    "state": "PREPARE",
+    "rev": 15
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 15,
+      "action": "prepare",
+      "question": "如何にして訂正の効果と近似の適用可否を区別するか",
+      "reason": "再評価の入力に旧版の数値が残ること、事後照合を新しい観測とみなすことを検査で防ぐ。",
+      "args": {
+        "checks": [
+          {
+            "method": "source",
+            "risk": "訂正前の評価表を参照",
+            "target": "VとVCの根拠、時間仕様",
+            "against": "親の正式表第3版と合成参照波形第1版・検証仕様第5版",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "arithmetic",
+            "risk": "併用と単独で同じ時定数を使用",
+            "target": "VとVCの予測と誤差",
+            "against": "138 Ωと各負荷に対するln(10)RC、各観測との絶対差",
+            "on_fail": "EXECUTE"
+          },
+          {
+            "method": "coverage",
+            "risk": "影響のない変更前・Cを脱落",
+            "target": "比較表の条件",
+            "against": "仕様4.2の4条件",
+            "on_fail": "EXECUTE"
+          },
+          {
+            "method": "conditions",
+            "risk": "単独配分を併用判定に流用",
+            "target": "端子・初回通過・単位",
+            "against": "L17の900 mV、100 psと誤差5 ps",
+            "on_fail": "COLLECT"
+          },
+          {
+            "method": "disclosure",
+            "risk": "事後照合から旧近似の再採用を宣言",
+            "target": "反証の扱いと評価範囲",
+            "against": "上位仮説の用途と使用制限、波形の取得順",
+            "on_fail": "EXECUTE"
+          },
+          {
+            "method": "waveform",
+            "risk": "訂正に連動して既存の独立観測まで変更",
+            "target": "VとVCの900 mV到達時刻",
+            "against": "T06～T07とT14～T15などの線形補間",
+            "on_fail": "COLLECT"
+          }
+        ]
+      },
+      "evidence_refs": [
+        "f9b36cb25567d0b16a6f3b21",
+        "9ccc18dd288712855a2fd878",
+        "95e31988ead14c81f5460eba"
+      ]
+    },
+    "state": "EXECUTE",
+    "rev": 16
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 16,
+      "action": "execute",
+      "question": "新しい抵抗を入れた近似の誤差は許容5 psに収まるか",
+      "reason": "前提版2の同じ到達率と、独立の通過前後2点から各時刻を計算する。",
+      "args": {},
+      "evidence_refs": [
+        "f9b36cb25567d0b16a6f3b21",
+        "95e31988ead14c81f5460eba"
+      ]
+    },
+    "state": "VERIFY",
+    "rev": 17
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 17,
+      "action": "verify",
+      "question": "変化した誤差と、保存した通過時刻の整合を独立に確認できるか",
+      "reason": "Vは4.327 ps、VCは31.103 psの残差。元の時刻と比較条件、受信要求の判定、近似の扱いを別々に原表から再検算する。",
+      "args": {},
+      "evidence_refs": [
+        "6507b7b9b33074fbdcc0c77e",
+        "69597b8ff933d08faf590748",
+        "19c36cf2fafb531a003ab1d0",
+        "cbe52665a158ca24a6963ea8"
+      ]
+    },
+    "state": "REVIEW",
+    "rev": 18
+  },
+  {
+    "kind": "ai",
+    "id": "D-d216be5c3d23",
+    "proposal": {
+      "work_id": "D-d216be5c3d23",
+      "expected_rev": 18,
+      "action": "diagnose",
+      "question": "残った31.1 psのずれをどの前提の再調査につなげるか",
+      "reason": "転記訂正で併用誤差は23.7 psから31.1 psに増えた。波形でV追加による遅れは変更前からは21 psだが、C適用後は3 ps。単独の変更量をそのまま併用条件に移せるという前提を調べ直す。",
+      "args": {
+        "revision": "転記ミスだけでは差を説明できない。単独の観測は保持し、併用版の実効負荷と駆動特性を再確認するまで、個別のRとCから併用時の時間を決める近似とその逆算値の採用を保留する。",
+        "causes": [
+          "併用時の実効抵抗または受信端に集中する容量が、単独の抽出値より小さい",
+          "負荷が経路上に分布しており、追加抵抗が充電を律する負荷は一部に限られる",
+          "負荷によって駆動特性が変わりステップ入力と一定抵抗の前提が崩れる"
+        ],
+        "observations": [
+          "併用版の同じ条件で端子間抵抗と節点別の容量を再抽出し、単独版の合計・配置と照合する",
+          "Viaの前後とL17で同時に測った波形から、遅れがどの区間で変化したか確認する",
+          "駆動点の電流と電圧を4条件で比較し、負荷によって駆動源が変化するかを調べる"
+        ]
+      },
+      "evidence_refs": [
+        "f9b36cb25567d0b16a6f3b21",
+        "95e31988ead14c81f5460eba",
+        "644b4cd3ed0fb1f1ff11bdd8",
+        "db6bc0cc06ee07f5a093d119",
+        "6507b7b9b33074fbdcc0c77e",
+        "69597b8ff933d08faf590748",
+        "19c36cf2fafb531a003ab1d0",
+        "cbe52665a158ca24a6963ea8",
+        "3134c7b5dd926cf0c060941c",
+        "dd331be327bb1d4edfa6d759"
+      ]
+    },
+    "state": "REVIEW",
+    "rev": 19
+  },
+  {
+    "kind": "human",
+    "id": "D-d216be5c3d23",
+    "args": [
+      19,
+      "accept",
+      "合成案件の第2版を模擬受領。既知波形による事後比較、併用近似の反証継続を確認",
+      "--artifact",
+      2
+    ],
+    "state": "DONE",
+    "rev": 20
+  }
+]

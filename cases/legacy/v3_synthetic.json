@@ -1,0 +1,232 @@
+{
+ "items": [
+  [
+   "W1",
+   13,
+   "{\"accepted\": {\"artifact\": 1, \"basis\": 6, \"margin\": \"5\", \"mode\": \"trial\", \"notice\": \"試算のみ。正式な上限は未確認\", \"response\": \"デモ上の模擬受領\", \"total\": \"130\", \"unit\": \"Ω\", \"verdict\": \"範囲内\"}, \"basis\": 6, \"bindings\": {\"limit\": 135, \"rest\": 90, \"terminals\": \"Via2段合計\", \"via\": 40}, \"conflicts\": [], \"deliverable\": \"根拠と差を添えた表\", \"edition\": 1, \"evidence\": [{\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"rest\", \"source\": \"内訳v2 P7!C8\", \"unit\": \"Ω\", \"value\": 90}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"via\", \"source\": \"評価表v4 D12\", \"unit\": \"Ω\", \"value\": 40}, {\"active\": true, \"eid\": 6, \"role\": \"trial\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"旧配分表v1 P7行\", \"unit\": \"Ω\", \"value\": 135}, {\"active\": true, \"eid\": 8, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"terminals\", \"source\": \"測定手順v3 図2\", \"unit\": \"記述\", \"value\": \"Via2段合計\"}], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"hold\": \"試算は受領済み。現行の正式上限を待つ\", \"id\": \"W1\", \"mode\": \"trial\", \"notes\": [{\"by\": \"human\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\"}], \"parents\": {}, \"pending\": [], \"permission\": {\"basis\": 6, \"eid\": 6, \"note\": \"模擬許可。旧上限135 Ωでの試算に限定\"}, \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"経路抵抗が現行上限以下\", \"expect\": {\"terminals\": \"Via2段合計\"}, \"falsify\": \"評価表の値が1段分なら合計に読み替えられない\", \"inputs\": {\"limit\": \"Ω\", \"rest\": \"Ω\", \"terminals\": \"記述\", \"via\": \"Ω\"}, \"model\": \"他の抵抗にVia 2段合計を加算\", \"terms\": [\"rest\", \"via\"]}, \"reason\": \"不足する測定範囲または現行の上限を調査\", \"remaining\": [\"limit\"], \"result\": {\"artifact\": 1, \"basis\": 6, \"margin\": \"5\", \"mode\": \"trial\", \"notice\": \"試算のみ。正式な上限は未確認\", \"total\": \"130\", \"unit\": \"Ω\", \"verdict\": \"範囲内\"}, \"rev\": 13, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"WAIT\", \"use\": {\"limit\": [6], \"rest\": [4], \"terminals\": [8], \"via\": [5]}, \"verification\": \"架空の資料で範囲・単位と計算を確認\"}"
+  ],
+  [
+   "W2",
+   9,
+   "{\"accepted\": {\"artifact\": 1, \"basis\": 4, \"margin\": \"20\", \"mode\": \"formal\", \"response\": \"デモ上の模擬受領\", \"total\": \"400\", \"unit\": \"fF\", \"verdict\": \"範囲内\"}, \"basis\": 4, \"bindings\": {\"limit\": 420, \"load\": 100, \"wire\": 300}, \"conflicts\": [], \"deliverable\": \"根拠と差を添えた表\", \"edition\": 1, \"evidence\": [{\"active\": true, \"eid\": 3, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"wire\", \"source\": \"抽出表v2 行8\", \"unit\": \"fF\", \"value\": 300}, {\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"load\", \"source\": \"負荷表v2 行5\", \"unit\": \"fF\", \"value\": 100}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"仮想の容量配分仕様v2 P7\", \"unit\": \"fF\", \"value\": 420}], \"goal\": \"配線変更後の容量の確認\", \"id\": \"W2\", \"mode\": \"formal\", \"notes\": [], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"配線単独変更の仮想仕様内\", \"expect\": {}, \"falsify\": \"異なる受信点や条件の抽出なら無効\", \"inputs\": {\"limit\": \"fF\", \"load\": \"fF\", \"wire\": \"fF\"}, \"model\": \"配線と負荷の合計\", \"terms\": [\"wire\", \"load\"]}, \"reason\": \"不足する測定範囲または現行の上限を調査\", \"remaining\": [], \"result\": {\"artifact\": 1, \"basis\": 4, \"margin\": \"20\", \"mode\": \"formal\", \"total\": \"400\", \"unit\": \"fF\", \"verdict\": \"範囲内\"}, \"rev\": 9, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"DONE\", \"use\": {\"limit\": [5], \"load\": [4], \"wire\": [3]}, \"verification\": \"架空の資料で範囲・単位と計算を確認\"}"
+  ],
+  [
+   "W3",
+   1,
+   "{\"basis\": 0, \"deliverable\": \"4条件の波形、要求との差、予測誤差\", \"edition\": 0, \"evidence\": [], \"goal\": \"同時変更したP7で90%到達時間が100 ps以内か確認\", \"id\": \"W3\", \"notes\": [], \"parents\": {\"W1\": 13, \"W2\": 9}, \"pending\": [], \"rev\": 1, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"signature\": [[\"W1\", \"W2\"], \"製品A / P7 / 読出し / 条件K\", \"同時変更したP7で90%到達時間が100 ps以内か確認\", \"同時変更版から独立に得た波形と仕様で検証\"], \"state\": \"PLAN\", \"trial_parents\": [\"W1\"], \"upper\": {\"compatibility\": \"架空の変更票ABで両変更が同時適用可\", \"connection\": \"架空の接続図v3の受信点P7で一致\", \"hypothesis\": \"一次RC近似。個別のRとCが同時変更後にも維持されると仮定\", \"prediction\": \"90%到達時間 119.7 ps。試算からの予測、未検証\", \"test\": \"同時変更版から独立に得た波形と仕様で検証\"}}"
+  ]
+ ],
+ "log": [
+  [
+   1,
+   "W1",
+   1,
+   "2026-12-20 23:50:54",
+   "operator",
+   "{\"deliverable\": \"根拠と差を添えた表\", \"goal\": \"Via工程変更後の抵抗配分を確認\", \"id\": \"W1\", \"op\": \"new\", \"rev\": 0, \"scope\": \"製品A / P7 / 読出し / 条件K\"}",
+   "{\"basis\": 0, \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"id\": \"W1\", \"notes\": [], \"parents\": {}, \"pending\": [], \"rev\": 1, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"PLAN\"}"
+  ],
+  [
+   2,
+   "W1",
+   2,
+   "2026-12-20 23:50:54",
+   "human",
+   "{\"id\": \"W1\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\", \"op\": \"note\", \"rev\": 1}",
+   "{\"basis\": 1, \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"id\": \"W1\", \"notes\": [{\"by\": \"human\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\"}], \"parents\": {}, \"pending\": [], \"rev\": 2, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"PLAN\"}"
+  ],
+  [
+   3,
+   "W1",
+   3,
+   "2026-12-20 23:50:54",
+   "operator",
+   "{\"calc\": \"sum_le\", \"criterion\": \"経路抵抗が現行上限以下\", \"expect\": {\"terminals\": \"Via2段合計\"}, \"falsify\": \"評価表の値が1段分なら合計に読み替えられない\", \"id\": \"W1\", \"inputs\": {\"limit\": \"Ω\", \"rest\": \"Ω\", \"terminals\": \"記述\", \"via\": \"Ω\"}, \"model\": \"他の抵抗にVia 2段合計を加算\", \"op\": \"plan\", \"rev\": 2, \"terms\": [\"rest\", \"via\"]}",
+   "{\"basis\": 2, \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"id\": \"W1\", \"notes\": [{\"by\": \"human\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\"}], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"経路抵抗が現行上限以下\", \"expect\": {\"terminals\": \"Via2段合計\"}, \"falsify\": \"評価表の値が1段分なら合計に読み替えられない\", \"inputs\": {\"limit\": \"Ω\", \"rest\": \"Ω\", \"terminals\": \"記述\", \"via\": \"Ω\"}, \"model\": \"他の抵抗にVia 2段合計を加算\", \"terms\": [\"rest\", \"via\"]}, \"rev\": 3, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"COLLECT\"}"
+  ],
+  [
+   4,
+   "W1",
+   4,
+   "2026-12-20 23:50:54",
+   "operator",
+   "{\"id\": \"W1\", \"op\": \"evidence\", \"rev\": 3, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"rest\", \"source\": \"内訳v2 P7!C8\", \"unit\": \"Ω\", \"value\": 90}",
+   "{\"basis\": 3, \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [{\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"rest\", \"source\": \"内訳v2 P7!C8\", \"unit\": \"Ω\", \"value\": 90}], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"id\": \"W1\", \"notes\": [{\"by\": \"human\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\"}], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"経路抵抗が現行上限以下\", \"expect\": {\"terminals\": \"Via2段合計\"}, \"falsify\": \"評価表の値が1段分なら合計に読み替えられない\", \"inputs\": {\"limit\": \"Ω\", \"rest\": \"Ω\", \"terminals\": \"記述\", \"via\": \"Ω\"}, \"model\": \"他の抵抗にVia 2段合計を加算\", \"terms\": [\"rest\", \"via\"]}, \"rev\": 4, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"FIT\"}"
+  ],
+  [
+   5,
+   "W1",
+   5,
+   "2026-12-20 23:50:54",
+   "operator",
+   "{\"id\": \"W1\", \"op\": \"evidence\", \"rev\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"via\", \"source\": \"評価表v4 D12\", \"unit\": \"Ω\", \"value\": 40}",
+   "{\"basis\": 4, \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [{\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"rest\", \"source\": \"内訳v2 P7!C8\", \"unit\": \"Ω\", \"value\": 90}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"via\", \"source\": \"評価表v4 D12\", \"unit\": \"Ω\", \"value\": 40}], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"id\": \"W1\", \"notes\": [{\"by\": \"human\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\"}], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"経路抵抗が現行上限以下\", \"expect\": {\"terminals\": \"Via2段合計\"}, \"falsify\": \"評価表の値が1段分なら合計に読み替えられない\", \"inputs\": {\"limit\": \"Ω\", \"rest\": \"Ω\", \"terminals\": \"記述\", \"via\": \"Ω\"}, \"model\": \"他の抵抗にVia 2段合計を加算\", \"terms\": [\"rest\", \"via\"]}, \"rev\": 5, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"FIT\"}"
+  ],
+  [
+   6,
+   "W1",
+   6,
+   "2026-12-20 23:50:54",
+   "operator",
+   "{\"id\": \"W1\", \"op\": \"evidence\", \"rev\": 5, \"role\": \"trial\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"旧配分表v1 P7行\", \"unit\": \"Ω\", \"value\": 135}",
+   "{\"basis\": 5, \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [{\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"rest\", \"source\": \"内訳v2 P7!C8\", \"unit\": \"Ω\", \"value\": 90}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"via\", \"source\": \"評価表v4 D12\", \"unit\": \"Ω\", \"value\": 40}, {\"active\": true, \"eid\": 6, \"role\": \"trial\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"旧配分表v1 P7行\", \"unit\": \"Ω\", \"value\": 135}], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"id\": \"W1\", \"notes\": [{\"by\": \"human\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\"}], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"経路抵抗が現行上限以下\", \"expect\": {\"terminals\": \"Via2段合計\"}, \"falsify\": \"評価表の値が1段分なら合計に読み替えられない\", \"inputs\": {\"limit\": \"Ω\", \"rest\": \"Ω\", \"terminals\": \"記述\", \"via\": \"Ω\"}, \"model\": \"他の抵抗にVia 2段合計を加算\", \"terms\": [\"rest\", \"via\"]}, \"rev\": 6, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"FIT\"}"
+  ],
+  [
+   7,
+   "W1",
+   7,
+   "2026-12-20 23:50:54",
+   "operator",
+   "{\"id\": \"W1\", \"more\": true, \"op\": \"fit\", \"reason\": \"不足する測定範囲または現行の上限を調査\", \"rev\": 6}",
+   "{\"basis\": 5, \"bindings\": {\"rest\": 90, \"via\": 40}, \"conflicts\": [], \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [{\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"rest\", \"source\": \"内訳v2 P7!C8\", \"unit\": \"Ω\", \"value\": 90}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"via\", \"source\": \"評価表v4 D12\", \"unit\": \"Ω\", \"value\": 40}, {\"active\": true, \"eid\": 6, \"role\": \"trial\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"旧配分表v1 P7行\", \"unit\": \"Ω\", \"value\": 135}], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"hold\": \"不足する測定範囲または現行の上限を調査\", \"id\": \"W1\", \"notes\": [{\"by\": \"human\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\"}], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"経路抵抗が現行上限以下\", \"expect\": {\"terminals\": \"Via2段合計\"}, \"falsify\": \"評価表の値が1段分なら合計に読み替えられない\", \"inputs\": {\"limit\": \"Ω\", \"rest\": \"Ω\", \"terminals\": \"記述\", \"via\": \"Ω\"}, \"model\": \"他の抵抗にVia 2段合計を加算\", \"terms\": [\"rest\", \"via\"]}, \"reason\": \"不足する測定範囲または現行の上限を調査\", \"remaining\": [\"limit\", \"terminals\"], \"rev\": 7, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"COLLECT\", \"use\": {\"rest\": [4], \"via\": [5]}}"
+  ],
+  [
+   8,
+   "W1",
+   8,
+   "2026-12-20 23:50:54",
+   "operator",
+   "{\"id\": \"W1\", \"op\": \"evidence\", \"rev\": 7, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"terminals\", \"source\": \"測定手順v3 図2\", \"unit\": \"記述\", \"value\": \"Via2段合計\"}",
+   "{\"basis\": 6, \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [{\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"rest\", \"source\": \"内訳v2 P7!C8\", \"unit\": \"Ω\", \"value\": 90}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"via\", \"source\": \"評価表v4 D12\", \"unit\": \"Ω\", \"value\": 40}, {\"active\": true, \"eid\": 6, \"role\": \"trial\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"旧配分表v1 P7行\", \"unit\": \"Ω\", \"value\": 135}, {\"active\": true, \"eid\": 8, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"terminals\", \"source\": \"測定手順v3 図2\", \"unit\": \"記述\", \"value\": \"Via2段合計\"}], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"id\": \"W1\", \"notes\": [{\"by\": \"human\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\"}], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"経路抵抗が現行上限以下\", \"expect\": {\"terminals\": \"Via2段合計\"}, \"falsify\": \"評価表の値が1段分なら合計に読み替えられない\", \"inputs\": {\"limit\": \"Ω\", \"rest\": \"Ω\", \"terminals\": \"記述\", \"via\": \"Ω\"}, \"model\": \"他の抵抗にVia 2段合計を加算\", \"terms\": [\"rest\", \"via\"]}, \"rev\": 8, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"FIT\"}"
+  ],
+  [
+   9,
+   "W1",
+   9,
+   "2026-12-20 23:50:54",
+   "operator",
+   "{\"id\": \"W1\", \"more\": false, \"op\": \"fit\", \"reason\": \"不足する測定範囲または現行の上限を調査\", \"rev\": 8}",
+   "{\"basis\": 6, \"bindings\": {\"rest\": 90, \"terminals\": \"Via2段合計\", \"via\": 40}, \"conflicts\": [], \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [{\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"rest\", \"source\": \"内訳v2 P7!C8\", \"unit\": \"Ω\", \"value\": 90}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"via\", \"source\": \"評価表v4 D12\", \"unit\": \"Ω\", \"value\": 40}, {\"active\": true, \"eid\": 6, \"role\": \"trial\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"旧配分表v1 P7行\", \"unit\": \"Ω\", \"value\": 135}, {\"active\": true, \"eid\": 8, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"terminals\", \"source\": \"測定手順v3 図2\", \"unit\": \"記述\", \"value\": \"Via2段合計\"}], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"hold\": \"不足する測定範囲または現行の上限を調査\", \"id\": \"W1\", \"notes\": [{\"by\": \"human\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\"}], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"経路抵抗が現行上限以下\", \"expect\": {\"terminals\": \"Via2段合計\"}, \"falsify\": \"評価表の値が1段分なら合計に読み替えられない\", \"inputs\": {\"limit\": \"Ω\", \"rest\": \"Ω\", \"terminals\": \"記述\", \"via\": \"Ω\"}, \"model\": \"他の抵抗にVia 2段合計を加算\", \"terms\": [\"rest\", \"via\"]}, \"reason\": \"不足する測定範囲または現行の上限を調査\", \"remaining\": [\"limit\"], \"rev\": 9, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"WAIT\", \"trial_offer\": {\"active\": true, \"eid\": 6, \"role\": \"trial\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"旧配分表v1 P7行\", \"unit\": \"Ω\", \"value\": 135}, \"use\": {\"rest\": [4], \"terminals\": [8], \"via\": [5]}}"
+  ],
+  [
+   10,
+   "W1",
+   10,
+   "2026-12-20 23:50:54",
+   "human",
+   "{\"id\": \"W1\", \"note\": \"模擬許可。旧上限135 Ωでの試算に限定\", \"op\": \"allow\", \"rev\": 9}",
+   "{\"basis\": 6, \"bindings\": {\"limit\": 135, \"rest\": 90, \"terminals\": \"Via2段合計\", \"via\": 40}, \"conflicts\": [], \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [{\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"rest\", \"source\": \"内訳v2 P7!C8\", \"unit\": \"Ω\", \"value\": 90}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"via\", \"source\": \"評価表v4 D12\", \"unit\": \"Ω\", \"value\": 40}, {\"active\": true, \"eid\": 6, \"role\": \"trial\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"旧配分表v1 P7行\", \"unit\": \"Ω\", \"value\": 135}, {\"active\": true, \"eid\": 8, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"terminals\", \"source\": \"測定手順v3 図2\", \"unit\": \"記述\", \"value\": \"Via2段合計\"}], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"id\": \"W1\", \"mode\": \"trial\", \"notes\": [{\"by\": \"human\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\"}], \"parents\": {}, \"pending\": [], \"permission\": {\"basis\": 6, \"eid\": 6, \"note\": \"模擬許可。旧上限135 Ωでの試算に限定\"}, \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"経路抵抗が現行上限以下\", \"expect\": {\"terminals\": \"Via2段合計\"}, \"falsify\": \"評価表の値が1段分なら合計に読み替えられない\", \"inputs\": {\"limit\": \"Ω\", \"rest\": \"Ω\", \"terminals\": \"記述\", \"via\": \"Ω\"}, \"model\": \"他の抵抗にVia 2段合計を加算\", \"terms\": [\"rest\", \"via\"]}, \"reason\": \"不足する測定範囲または現行の上限を調査\", \"remaining\": [\"limit\"], \"rev\": 10, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"EXECUTE\", \"use\": {\"limit\": [6], \"rest\": [4], \"terminals\": [8], \"via\": [5]}}"
+  ],
+  [
+   11,
+   "W1",
+   11,
+   "2026-12-20 23:50:54",
+   "operator",
+   "{\"id\": \"W1\", \"op\": \"execute\", \"rev\": 10}",
+   "{\"basis\": 6, \"bindings\": {\"limit\": 135, \"rest\": 90, \"terminals\": \"Via2段合計\", \"via\": 40}, \"conflicts\": [], \"deliverable\": \"根拠と差を添えた表\", \"edition\": 1, \"evidence\": [{\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"rest\", \"source\": \"内訳v2 P7!C8\", \"unit\": \"Ω\", \"value\": 90}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"via\", \"source\": \"評価表v4 D12\", \"unit\": \"Ω\", \"value\": 40}, {\"active\": true, \"eid\": 6, \"role\": \"trial\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"旧配分表v1 P7行\", \"unit\": \"Ω\", \"value\": 135}, {\"active\": true, \"eid\": 8, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"terminals\", \"source\": \"測定手順v3 図2\", \"unit\": \"記述\", \"value\": \"Via2段合計\"}], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"id\": \"W1\", \"mode\": \"trial\", \"notes\": [{\"by\": \"human\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\"}], \"parents\": {}, \"pending\": [], \"permission\": {\"basis\": 6, \"eid\": 6, \"note\": \"模擬許可。旧上限135 Ωでの試算に限定\"}, \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"経路抵抗が現行上限以下\", \"expect\": {\"terminals\": \"Via2段合計\"}, \"falsify\": \"評価表の値が1段分なら合計に読み替えられない\", \"inputs\": {\"limit\": \"Ω\", \"rest\": \"Ω\", \"terminals\": \"記述\", \"via\": \"Ω\"}, \"model\": \"他の抵抗にVia 2段合計を加算\", \"terms\": [\"rest\", \"via\"]}, \"reason\": \"不足する測定範囲または現行の上限を調査\", \"remaining\": [\"limit\"], \"result\": {\"artifact\": 1, \"basis\": 6, \"margin\": \"5\", \"mode\": \"trial\", \"notice\": \"試算のみ。正式な上限は未確認\", \"total\": \"130\", \"unit\": \"Ω\", \"verdict\": \"範囲内\"}, \"rev\": 11, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"VERIFY\", \"use\": {\"limit\": [6], \"rest\": [4], \"terminals\": [8], \"via\": [5]}}"
+  ],
+  [
+   12,
+   "W1",
+   12,
+   "2026-12-20 23:50:54",
+   "operator",
+   "{\"check\": \"架空の資料で範囲・単位と計算を確認\", \"id\": \"W1\", \"op\": \"verify\", \"passed\": true, \"rev\": 11}",
+   "{\"basis\": 6, \"bindings\": {\"limit\": 135, \"rest\": 90, \"terminals\": \"Via2段合計\", \"via\": 40}, \"conflicts\": [], \"deliverable\": \"根拠と差を添えた表\", \"edition\": 1, \"evidence\": [{\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"rest\", \"source\": \"内訳v2 P7!C8\", \"unit\": \"Ω\", \"value\": 90}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"via\", \"source\": \"評価表v4 D12\", \"unit\": \"Ω\", \"value\": 40}, {\"active\": true, \"eid\": 6, \"role\": \"trial\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"旧配分表v1 P7行\", \"unit\": \"Ω\", \"value\": 135}, {\"active\": true, \"eid\": 8, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"terminals\", \"source\": \"測定手順v3 図2\", \"unit\": \"記述\", \"value\": \"Via2段合計\"}], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"id\": \"W1\", \"mode\": \"trial\", \"notes\": [{\"by\": \"human\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\"}], \"parents\": {}, \"pending\": [], \"permission\": {\"basis\": 6, \"eid\": 6, \"note\": \"模擬許可。旧上限135 Ωでの試算に限定\"}, \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"経路抵抗が現行上限以下\", \"expect\": {\"terminals\": \"Via2段合計\"}, \"falsify\": \"評価表の値が1段分なら合計に読み替えられない\", \"inputs\": {\"limit\": \"Ω\", \"rest\": \"Ω\", \"terminals\": \"記述\", \"via\": \"Ω\"}, \"model\": \"他の抵抗にVia 2段合計を加算\", \"terms\": [\"rest\", \"via\"]}, \"reason\": \"不足する測定範囲または現行の上限を調査\", \"remaining\": [\"limit\"], \"result\": {\"artifact\": 1, \"basis\": 6, \"margin\": \"5\", \"mode\": \"trial\", \"notice\": \"試算のみ。正式な上限は未確認\", \"total\": \"130\", \"unit\": \"Ω\", \"verdict\": \"範囲内\"}, \"rev\": 12, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"REVIEW\", \"use\": {\"limit\": [6], \"rest\": [4], \"terminals\": [8], \"via\": [5]}, \"verification\": \"架空の資料で範囲・単位と計算を確認\"}"
+  ],
+  [
+   13,
+   "W1",
+   13,
+   "2026-12-20 23:50:54",
+   "human",
+   "{\"id\": \"W1\", \"note\": \"デモ上の模擬受領\", \"op\": \"accept\", \"rev\": 12}",
+   "{\"accepted\": {\"artifact\": 1, \"basis\": 6, \"margin\": \"5\", \"mode\": \"trial\", \"notice\": \"試算のみ。正式な上限は未確認\", \"response\": \"デモ上の模擬受領\", \"total\": \"130\", \"unit\": \"Ω\", \"verdict\": \"範囲内\"}, \"basis\": 6, \"bindings\": {\"limit\": 135, \"rest\": 90, \"terminals\": \"Via2段合計\", \"via\": 40}, \"conflicts\": [], \"deliverable\": \"根拠と差を添えた表\", \"edition\": 1, \"evidence\": [{\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"rest\", \"source\": \"内訳v2 P7!C8\", \"unit\": \"Ω\", \"value\": 90}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"via\", \"source\": \"評価表v4 D12\", \"unit\": \"Ω\", \"value\": 40}, {\"active\": true, \"eid\": 6, \"role\": \"trial\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"旧配分表v1 P7行\", \"unit\": \"Ω\", \"value\": 135}, {\"active\": true, \"eid\": 8, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"terminals\", \"source\": \"測定手順v3 図2\", \"unit\": \"記述\", \"value\": \"Via2段合計\"}], \"goal\": \"Via工程変更後の抵抗配分を確認\", \"hold\": \"試算は受領済み。現行の正式上限を待つ\", \"id\": \"W1\", \"mode\": \"trial\", \"notes\": [{\"by\": \"human\", \"note\": \"40 Ωは1段分か、2段合計かを調べたい\"}], \"parents\": {}, \"pending\": [], \"permission\": {\"basis\": 6, \"eid\": 6, \"note\": \"模擬許可。旧上限135 Ωでの試算に限定\"}, \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"経路抵抗が現行上限以下\", \"expect\": {\"terminals\": \"Via2段合計\"}, \"falsify\": \"評価表の値が1段分なら合計に読み替えられない\", \"inputs\": {\"limit\": \"Ω\", \"rest\": \"Ω\", \"terminals\": \"記述\", \"via\": \"Ω\"}, \"model\": \"他の抵抗にVia 2段合計を加算\", \"terms\": [\"rest\", \"via\"]}, \"reason\": \"不足する測定範囲または現行の上限を調査\", \"remaining\": [\"limit\"], \"result\": {\"artifact\": 1, \"basis\": 6, \"margin\": \"5\", \"mode\": \"trial\", \"notice\": \"試算のみ。正式な上限は未確認\", \"total\": \"130\", \"unit\": \"Ω\", \"verdict\": \"範囲内\"}, \"rev\": 13, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"WAIT\", \"use\": {\"limit\": [6], \"rest\": [4], \"terminals\": [8], \"via\": [5]}, \"verification\": \"架空の資料で範囲・単位と計算を確認\"}"
+  ],
+  [
+   14,
+   "W2",
+   1,
+   "2026-12-20 23:50:54",
+   "operator",
+   "{\"deliverable\": \"根拠と差を添えた表\", \"goal\": \"配線変更後の容量の確認\", \"id\": \"W2\", \"op\": \"new\", \"rev\": 0, \"scope\": \"製品A / P7 / 読出し / 条件K\"}",
+   "{\"basis\": 0, \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [], \"goal\": \"配線変更後の容量の確認\", \"id\": \"W2\", \"notes\": [], \"parents\": {}, \"pending\": [], \"rev\": 1, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"PLAN\"}"
+  ],
+  [
+   15,
+   "W2",
+   2,
+   "2026-12-20 23:50:54",
+   "operator",
+   "{\"calc\": \"sum_le\", \"criterion\": \"配線単独変更の仮想仕様内\", \"falsify\": \"異なる受信点や条件の抽出なら無効\", \"id\": \"W2\", \"inputs\": {\"limit\": \"fF\", \"load\": \"fF\", \"wire\": \"fF\"}, \"model\": \"配線と負荷の合計\", \"op\": \"plan\", \"rev\": 1, \"terms\": [\"wire\", \"load\"]}",
+   "{\"basis\": 1, \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [], \"goal\": \"配線変更後の容量の確認\", \"id\": \"W2\", \"notes\": [], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"配線単独変更の仮想仕様内\", \"expect\": {}, \"falsify\": \"異なる受信点や条件の抽出なら無効\", \"inputs\": {\"limit\": \"fF\", \"load\": \"fF\", \"wire\": \"fF\"}, \"model\": \"配線と負荷の合計\", \"terms\": [\"wire\", \"load\"]}, \"rev\": 2, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"COLLECT\"}"
+  ],
+  [
+   16,
+   "W2",
+   3,
+   "2026-12-20 23:50:55",
+   "operator",
+   "{\"id\": \"W2\", \"op\": \"evidence\", \"rev\": 2, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"wire\", \"source\": \"抽出表v2 行8\", \"unit\": \"fF\", \"value\": 300}",
+   "{\"basis\": 2, \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [{\"active\": true, \"eid\": 3, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"wire\", \"source\": \"抽出表v2 行8\", \"unit\": \"fF\", \"value\": 300}], \"goal\": \"配線変更後の容量の確認\", \"id\": \"W2\", \"notes\": [], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"配線単独変更の仮想仕様内\", \"expect\": {}, \"falsify\": \"異なる受信点や条件の抽出なら無効\", \"inputs\": {\"limit\": \"fF\", \"load\": \"fF\", \"wire\": \"fF\"}, \"model\": \"配線と負荷の合計\", \"terms\": [\"wire\", \"load\"]}, \"rev\": 3, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"FIT\"}"
+  ],
+  [
+   17,
+   "W2",
+   4,
+   "2026-12-20 23:50:55",
+   "operator",
+   "{\"id\": \"W2\", \"op\": \"evidence\", \"rev\": 3, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"load\", \"source\": \"負荷表v2 行5\", \"unit\": \"fF\", \"value\": 100}",
+   "{\"basis\": 3, \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [{\"active\": true, \"eid\": 3, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"wire\", \"source\": \"抽出表v2 行8\", \"unit\": \"fF\", \"value\": 300}, {\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"load\", \"source\": \"負荷表v2 行5\", \"unit\": \"fF\", \"value\": 100}], \"goal\": \"配線変更後の容量の確認\", \"id\": \"W2\", \"notes\": [], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"配線単独変更の仮想仕様内\", \"expect\": {}, \"falsify\": \"異なる受信点や条件の抽出なら無効\", \"inputs\": {\"limit\": \"fF\", \"load\": \"fF\", \"wire\": \"fF\"}, \"model\": \"配線と負荷の合計\", \"terms\": [\"wire\", \"load\"]}, \"rev\": 4, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"FIT\"}"
+  ],
+  [
+   18,
+   "W2",
+   5,
+   "2026-12-20 23:50:55",
+   "operator",
+   "{\"id\": \"W2\", \"op\": \"evidence\", \"rev\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"仮想の容量配分仕様v2 P7\", \"unit\": \"fF\", \"value\": 420}",
+   "{\"basis\": 4, \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [{\"active\": true, \"eid\": 3, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"wire\", \"source\": \"抽出表v2 行8\", \"unit\": \"fF\", \"value\": 300}, {\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"load\", \"source\": \"負荷表v2 行5\", \"unit\": \"fF\", \"value\": 100}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"仮想の容量配分仕様v2 P7\", \"unit\": \"fF\", \"value\": 420}], \"goal\": \"配線変更後の容量の確認\", \"id\": \"W2\", \"notes\": [], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"配線単独変更の仮想仕様内\", \"expect\": {}, \"falsify\": \"異なる受信点や条件の抽出なら無効\", \"inputs\": {\"limit\": \"fF\", \"load\": \"fF\", \"wire\": \"fF\"}, \"model\": \"配線と負荷の合計\", \"terms\": [\"wire\", \"load\"]}, \"rev\": 5, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"FIT\"}"
+  ],
+  [
+   19,
+   "W2",
+   6,
+   "2026-12-20 23:50:55",
+   "operator",
+   "{\"id\": \"W2\", \"more\": false, \"op\": \"fit\", \"reason\": \"不足する測定範囲または現行の上限を調査\", \"rev\": 5}",
+   "{\"basis\": 4, \"bindings\": {\"limit\": 420, \"load\": 100, \"wire\": 300}, \"conflicts\": [], \"deliverable\": \"根拠と差を添えた表\", \"edition\": 0, \"evidence\": [{\"active\": true, \"eid\": 3, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"wire\", \"source\": \"抽出表v2 行8\", \"unit\": \"fF\", \"value\": 300}, {\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"load\", \"source\": \"負荷表v2 行5\", \"unit\": \"fF\", \"value\": 100}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"仮想の容量配分仕様v2 P7\", \"unit\": \"fF\", \"value\": 420}], \"goal\": \"配線変更後の容量の確認\", \"id\": \"W2\", \"mode\": \"formal\", \"notes\": [], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"配線単独変更の仮想仕様内\", \"expect\": {}, \"falsify\": \"異なる受信点や条件の抽出なら無効\", \"inputs\": {\"limit\": \"fF\", \"load\": \"fF\", \"wire\": \"fF\"}, \"model\": \"配線と負荷の合計\", \"terms\": [\"wire\", \"load\"]}, \"reason\": \"不足する測定範囲または現行の上限を調査\", \"remaining\": [], \"rev\": 6, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"EXECUTE\", \"use\": {\"limit\": [5], \"load\": [4], \"wire\": [3]}}"
+  ],
+  [
+   20,
+   "W2",
+   7,
+   "2026-12-20 23:50:55",
+   "operator",
+   "{\"id\": \"W2\", \"op\": \"execute\", \"rev\": 6}",
+   "{\"basis\": 4, \"bindings\": {\"limit\": 420, \"load\": 100, \"wire\": 300}, \"conflicts\": [], \"deliverable\": \"根拠と差を添えた表\", \"edition\": 1, \"evidence\": [{\"active\": true, \"eid\": 3, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"wire\", \"source\": \"抽出表v2 行8\", \"unit\": \"fF\", \"value\": 300}, {\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"load\", \"source\": \"負荷表v2 行5\", \"unit\": \"fF\", \"value\": 100}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"仮想の容量配分仕様v2 P7\", \"unit\": \"fF\", \"value\": 420}], \"goal\": \"配線変更後の容量の確認\", \"id\": \"W2\", \"mode\": \"formal\", \"notes\": [], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"配線単独変更の仮想仕様内\", \"expect\": {}, \"falsify\": \"異なる受信点や条件の抽出なら無効\", \"inputs\": {\"limit\": \"fF\", \"load\": \"fF\", \"wire\": \"fF\"}, \"model\": \"配線と負荷の合計\", \"terms\": [\"wire\", \"load\"]}, \"reason\": \"不足する測定範囲または現行の上限を調査\", \"remaining\": [], \"result\": {\"artifact\": 1, \"basis\": 4, \"margin\": \"20\", \"mode\": \"formal\", \"total\": \"400\", \"unit\": \"fF\", \"verdict\": \"範囲内\"}, \"rev\": 7, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"VERIFY\", \"use\": {\"limit\": [5], \"load\": [4], \"wire\": [3]}}"
+  ],
+  [
+   21,
+   "W2",
+   8,
+   "2026-12-20 23:50:55",
+   "operator",
+   "{\"check\": \"架空の資料で範囲・単位と計算を確認\", \"id\": \"W2\", \"op\": \"verify\", \"passed\": true, \"rev\": 7}",
+   "{\"basis\": 4, \"bindings\": {\"limit\": 420, \"load\": 100, \"wire\": 300}, \"conflicts\": [], \"deliverable\": \"根拠と差を添えた表\", \"edition\": 1, \"evidence\": [{\"active\": true, \"eid\": 3, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"wire\", \"source\": \"抽出表v2 行8\", \"unit\": \"fF\", \"value\": 300}, {\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"load\", \"source\": \"負荷表v2 行5\", \"unit\": \"fF\", \"value\": 100}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"仮想の容量配分仕様v2 P7\", \"unit\": \"fF\", \"value\": 420}], \"goal\": \"配線変更後の容量の確認\", \"id\": \"W2\", \"mode\": \"formal\", \"notes\": [], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"配線単独変更の仮想仕様内\", \"expect\": {}, \"falsify\": \"異なる受信点や条件の抽出なら無効\", \"inputs\": {\"limit\": \"fF\", \"load\": \"fF\", \"wire\": \"fF\"}, \"model\": \"配線と負荷の合計\", \"terms\": [\"wire\", \"load\"]}, \"reason\": \"不足する測定範囲または現行の上限を調査\", \"remaining\": [], \"result\": {\"artifact\": 1, \"basis\": 4, \"margin\": \"20\", \"mode\": \"formal\", \"total\": \"400\", \"unit\": \"fF\", \"verdict\": \"範囲内\"}, \"rev\": 8, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"REVIEW\", \"use\": {\"limit\": [5], \"load\": [4], \"wire\": [3]}, \"verification\": \"架空の資料で範囲・単位と計算を確認\"}"
+  ],
+  [
+   22,
+   "W2",
+   9,
+   "2026-12-20 23:50:55",
+   "human",
+   "{\"id\": \"W2\", \"note\": \"デモ上の模擬受領\", \"op\": \"accept\", \"rev\": 8}",
+   "{\"accepted\": {\"artifact\": 1, \"basis\": 4, \"margin\": \"20\", \"mode\": \"formal\", \"response\": \"デモ上の模擬受領\", \"total\": \"400\", \"unit\": \"fF\", \"verdict\": \"範囲内\"}, \"basis\": 4, \"bindings\": {\"limit\": 420, \"load\": 100, \"wire\": 300}, \"conflicts\": [], \"deliverable\": \"根拠と差を添えた表\", \"edition\": 1, \"evidence\": [{\"active\": true, \"eid\": 3, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"wire\", \"source\": \"抽出表v2 行8\", \"unit\": \"fF\", \"value\": 300}, {\"active\": true, \"eid\": 4, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"load\", \"source\": \"負荷表v2 行5\", \"unit\": \"fF\", \"value\": 100}, {\"active\": true, \"eid\": 5, \"role\": \"support\", \"scope\": \"製品A / P7 / 読出し / 条件K\", \"slot\": \"limit\", \"source\": \"仮想の容量配分仕様v2 P7\", \"unit\": \"fF\", \"value\": 420}], \"goal\": \"配線変更後の容量の確認\", \"id\": \"W2\", \"mode\": \"formal\", \"notes\": [], \"parents\": {}, \"pending\": [], \"plan\": {\"calc\": \"sum_le\", \"criterion\": \"配線単独変更の仮想仕様内\", \"expect\": {}, \"falsify\": \"異なる受信点や条件の抽出なら無効\", \"inputs\": {\"limit\": \"fF\", \"load\": \"fF\", \"wire\": \"fF\"}, \"model\": \"配線と負荷の合計\", \"terms\": [\"wire\", \"load\"]}, \"reason\": \"不足する測定範囲または現行の上限を調査\", \"remaining\": [], \"result\": {\"artifact\": 1, \"basis\": 4, \"margin\": \"20\", \"mode\": \"formal\", \"total\": \"400\", \"unit\": \"fF\", \"verdict\": \"範囲内\"}, \"rev\": 9, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"state\": \"DONE\", \"use\": {\"limit\": [5], \"load\": [4], \"wire\": [3]}, \"verification\": \"架空の資料で範囲・単位と計算を確認\"}"
+  ],
+  [
+   23,
+   "W3",
+   1,
+   "2026-12-20 23:50:55",
+   "operator",
+   "{\"compatibility\": \"架空の変更票ABで両変更が同時適用可\", \"connection\": \"架空の接続図v3の受信点P7で一致\", \"deliverable\": \"4条件の波形、要求との差、予測誤差\", \"goal\": \"同時変更したP7で90%到達時間が100 ps以内か確認\", \"hypothesis\": \"一次RC近似。個別のRとCが同時変更後にも維持されると仮定\", \"id\": \"W3\", \"op\": \"derive\", \"parents\": {\"W1\": 13, \"W2\": 9}, \"prediction\": \"90%到達時間 119.7 ps。試算からの予測、未検証\", \"rev\": 0, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"test\": \"同時変更版から独立に得た波形と仕様で検証\"}",
+   "{\"basis\": 0, \"deliverable\": \"4条件の波形、要求との差、予測誤差\", \"edition\": 0, \"evidence\": [], \"goal\": \"同時変更したP7で90%到達時間が100 ps以内か確認\", \"id\": \"W3\", \"notes\": [], \"parents\": {\"W1\": 13, \"W2\": 9}, \"pending\": [], \"rev\": 1, \"scope\": \"製品A / P7 / 読出し / 条件K\", \"signature\": [[\"W1\", \"W2\"], \"製品A / P7 / 読出し / 条件K\", \"同時変更したP7で90%到達時間が100 ps以内か確認\", \"同時変更版から独立に得た波形と仕様で検証\"], \"state\": \"PLAN\", \"trial_parents\": [\"W1\"], \"upper\": {\"compatibility\": \"架空の変更票ABで両変更が同時適用可\", \"connection\": \"架空の接続図v3の受信点P7で一致\", \"hypothesis\": \"一次RC近似。個別のRとCが同時変更後にも維持されると仮定\", \"prediction\": \"90%到達時間 119.7 ps。試算からの予測、未検証\", \"test\": \"同時変更版から独立に得た波形と仕様で検証\"}}"
+  ]
+ ],
+ "schema": [
+  "CREATE TABLE items(\n      id TEXT PRIMARY KEY, rev INTEGER NOT NULL, body TEXT NOT NULL)",
+  "CREATE TABLE log(\n      seq INTEGER PRIMARY KEY, id TEXT NOT NULL, rev INTEGER NOT NULL,\n      at_utc TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, actor TEXT NOT NULL,\n      request TEXT NOT NULL, snapshot TEXT NOT NULL, UNIQUE(id,rev))"
+ ]
+}

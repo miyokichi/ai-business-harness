@@ -1,0 +1,18 @@
+{
+  "calc": "sum_le",
+  "criterion": "配線単独変更の仮想仕様内",
+  "falsify": "異なる受信点や条件の抽出なら無効",
+  "id": "W2",
+  "inputs": {
+    "limit": "fF",
+    "load": "fF",
+    "wire": "fF"
+  },
+  "model": "配線と負荷の合計",
+  "op": "plan",
+  "rev": 1,
+  "terms": [
+    "wire",
+    "load"
+  ]
+}
