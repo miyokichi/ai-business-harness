@@ -8,12 +8,12 @@ from tempfile import TemporaryDirectory
 from harness import Invalid, apply, load, open_db
 from workloop.core import context, new_case, propose
 from workloop.guide import suggest
-from test_relations import Pair, rewrite
+from tests.test_relations import Pair, rewrite
 
 
 class OldDatabase(unittest.TestCase):
     def test_v3_copy_read_apply_and_new_work(self):
-        fixture = Path(__file__).parent / "cases" / "legacy" / "v3_synthetic.json"
+        fixture = Path(__file__).resolve().parents[1] / "cases" / "legacy" / "v3_synthetic.json"
         data = json.loads(fixture.read_text(encoding="utf8"))
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "baseline.db"

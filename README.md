@@ -18,7 +18,7 @@ python -m desk
 - **依頼する**　「新しい案件」に依頼を書き、資料を追加する。起票時点ではAIに送信しない。「AIに依頼」で送信先と作業範囲を確認して実行する。AI未設定でも「ガイド」で一部の書式を扱える。
 - **判断する**　「仮説と根拠」から出典の行を開き、「成果表」で受領または差し戻しを選ぶ。再開するときは同じ作業先を開く。
 
-![サンプル案件の進捗、評価値と次の操作](docs/ui-case.png)
+![サンプル案件の進捗、評価値と次の操作](docs/images/ui-case.png)
 
 [画面の使い方・保存先・接続と構成](docs/UI.md)　／　[実モデルで調査した4件と再生手順](reports/desk/README.md)
 
@@ -40,20 +40,20 @@ python -m little_agent.business_harness --case K1
 Git を使う場合は `git clone https://github.com/miyokichi/ai-business-harness.git` で取得し、`cd ai-business-harness` で移動する。[ZIPで取得](https://github.com/miyokichi/ai-business-harness/archive/refs/heads/main.zip)した場合は展開したフォルダを開く。次のコマンドはすべてプロジェクト直下で実行する。
 
 ```powershell
-python acceptance.py
-python replay_ai.py --strict
-python replay_ai.py --case drop --strict
-python replay_little_agent.py
+python checks/acceptance.py
+python checks/replay_ai.py --strict
+python checks/replay_ai.py --case drop --strict
+python checks/replay_little_agent.py
 ```
 
-- `acceptance.py` は空の一時フォルダへ合成資料を01から08まで順番に追加する。各操作を別プロセスから行い、組み込みの規則で提案し、人の操作も試験用に模擬する。失敗時は非ゼロで終了する。
-- `replay_ai.py` は、開発時に Codex が資料を読みながら作成した提案を新規DBで再生する。1件目は抵抗、容量、時間の関係、2件目は給電電圧降下。再生時のモデル呼び出しはない。
-- `replay_little_agent.py` は Little Agent の実試行で発生したツールの呼び出しを空の作業先で再生する。拒否・再試行、資料の版、モデル更新と成果表を照合する。再生にモデルや Little Agent のインストールは不要。
+- `checks/acceptance.py` は空の一時フォルダへ合成資料を01から08まで順番に追加する。各操作を別プロセスから行い、組み込みの規則で提案し、人の操作も試験用に模擬する。失敗時は非ゼロで終了する。
+- `checks/replay_ai.py` は、開発時に Codex が資料を読みながら作成した提案を新規DBで再生する。1件目は抵抗、容量、時間の関係、2件目は給電電圧降下。再生時のモデル呼び出しはない。
+- `checks/replay_little_agent.py` は Little Agent の実試行で発生したツールの呼び出しを空の作業先で再生する。拒否・再試行、資料の版、モデル更新と成果表を照合する。再生にモデルや Little Agent のインストールは不要。
 - 最終段階の抵抗は138 Ω、現行上限132 Ωで6 Ω超過。評価表を受領すると業務は `DONE` になる。製品の採否は別に判断する。
 
 Windows で `python` が利用できない場合は、インストール済みの `py -3` や `python3.15.exe` に置き換える。以下の操作例は PowerShell 7 用。Python の標準入出力、JSON、合成資料は UTF-8 を使う。
 
-[検証報告](VERIFICATION.md) ・ [進捗と再開記録](PROGRESS.md) ・ [提案の形式と資料仕様](docs/PROTOCOL.md) ・ [AIの試行記録](reports/ai/README.md)
+[検証報告](docs/VERIFICATION.md) ・ [進捗と再開記録](docs/PROGRESS.md) ・ [提案の形式と資料仕様](docs/PROTOCOL.md) ・ [AIの試行記録](reports/ai/README.md)
 
 ## 自分で一件を進める
 
@@ -187,7 +187,7 @@ python harness.py --db $db2 runs sample --full
 
 - 提案元を省いた `run` は次の入力を表示し、手動入力用の記録をDBへ保存する。任意の許可済みAIには `next` のJSONだけを渡し、返った一手を `propose reply.json` または `propose -` で取り込む。`examples/plan.json` は上記の案件IDと初回版に対応する例。拒否時はエラーと最新の `next` を見て修正する。
 - 記録再生を試すときは、上の `propose` の行を `python harness.py --db $db2 run sample --replay examples/replay.json` に置き換える。1件の記録を使い切ると `exhausted` で停止する。
-- `examples/provider.json` は信頼する実行ファイルと固定引数のJSON配列。付属の `example_provider.py` は規則で動く疎通例。実際のローカルモデルを使うには、同じ標準入出力仕様のプログラムへ切り替える。必要なら `python` をインストール済みの実行ファイルの絶対パスにする。
+- `examples/provider.json` は信頼する実行ファイルと固定引数のJSON配列。付属の `examples/example_provider.py` は規則で動く疎通例。実際のローカルモデルを使うには、同じ標準入出力仕様のプログラムへ切り替える。必要なら `python` をインストール済みの実行ファイルの絶対パスにする。
 - `run "*" --guide` は既存の新方式の各案件を1回ずつ処理する。上限は案件ごと。待機中に変更がない案件では提案元を呼び出さない。新たに生まれた派生業務は次回の対象になる。
 
 ## 訂正・差戻し・履歴
@@ -196,17 +196,31 @@ python harness.py --db $db2 runs sample --full
 - `REVIEW` からの差戻しは `human R $w.rev return "原表を再確認" --artifact $w.edition --to COLLECT`。原因に応じて `PLAN`、`COLLECT`、`EXECUTE`、`VERIFY` を選ぶ。数値を修正しただけで反証済みの近似を再採用することはない。
 - `history R` には各操作と版のスナップショット、`runs R` には提案元・探索版・検査に至る操作・停止理由が残る。個別入力の訂正と関連業務への影響は `invalidations`、`feedback`、`stale_predictions` に記録される。
 
+## フォルダ構成
+
+| 場所 | 内容 |
+| --- | --- |
+| [desk/](desk/) | ブラウザ画面とローカルサーバー |
+| [workloop/](workloop/) | 案件の進行、根拠の検査、計算、成果表の作成 |
+| [integrations/](integrations/) | Little Agent から操作するための連携設定 |
+| [cases/](cases/) | 試験用の依頼、測定データ、期待値 |
+| [examples/](examples/) | 提案例、外部プログラムのサンプル、旧版デモ |
+| [tests/](tests/) | unittest で実行する自動テスト |
+| [checks/](checks/) | 受入試験、故障注入、記録の再生、ブラウザの動作確認 |
+| [reports/](reports/) | 検証時の入力、操作履歴、成果表 |
+| [docs/](docs/) | 操作ガイド、仕様、設計書、開発記録 |
+
 ## 試験と互換性
 
 ```powershell
 python -m unittest -v
-python mutation_test.py
-python acceptance.py --out practice/stages
-python demo.py --save practice/legacy.sqlite3
+python checks/mutation_test.py
+python checks/acceptance.py --out practice/stages
+python -m examples.demo --save practice/legacy.sqlite3
 python harness.py --db practice/legacy.sqlite3 list
 ```
 
-`--out` と `demo.py --save` は新しい保存先を指定する。旧 v3 の操作・保存形式を維持している。旧DBは最初にコピーを作り、そのコピーを `--db` で指定する。既存案件は旧操作で再開できる。旧版の申告済み根拠を新方式の検査済み根拠へ自動昇格させない。[旧操作の説明](docs/README_v3.md) と [元の設計書](設計と実装.md) も参照できる。
+`--out` と `python -m examples.demo --save` は新しい保存先を指定する。旧 v3 の操作・保存形式を維持している。旧DBは最初にコピーを作り、そのコピーを `--db` で指定する。既存案件は旧操作で再開できる。旧版の申告済み根拠を新方式の検査済み根拠へ自動昇格させない。[旧操作の説明](docs/README_v3.md) と [元の設計書](docs/設計と実装.md) も参照できる。
 
 ## 運用の境界
 

@@ -13,14 +13,14 @@
 | D　上位仮説と派生業務 | 済 | 接続・併用・機能要求を照合し、1件派生。波形4条件で検証、反証後の修正案を両方の親案件に反映。`test_relations` と段階05〜06 |
 | E　訂正と再開 | 済 | 影響した予測だけ失効。親の現行版受領後に同じ案件を再評価。`test_resume`、`test_integrity`、段階07〜08 |
 | 第4節の接続 | 済 | `next / propose`、規則、応答再生、指定プログラムの往復、上限と停止理由。`test_runner` |
-| 第5節の追加検証 | 済 | `test_variants`、完成径と電圧降下の転用、故障注入3件、[AIによる55件の提案](reports/ai/README.md) と模擬操作10件 |
+| 第5節の追加検証 | 済 | `test_variants`、完成径と電圧降下の転用、故障注入3件、[AIによる55件の提案](../reports/ai/README.md) と模擬操作10件 |
 | 第6節の納品判定 | 7項目完了 | [検証報告](VERIFICATION.md) に7条件の証跡を整理。クリーンな2環境で各113件、8段階、3種類の故障注入、55件の提案再生を確認 |
 
 ## 再開メモ
 
-- 再開時は `CODEX_TASK.md` 第1節に戻り、この表と記録末尾を確認。作業途中の実案件を上書きしない。試験は `python acceptance.py`、`python -m unittest -v`、`python mutation_test.py`、`python replay_ai.py --strict`、`python replay_ai.py --case drop --strict` の順で再現できる。
+- 再開時は `CODEX_TASK.md` 第1節に戻り、この表と記録末尾を確認。作業途中の実案件を上書きしない。試験は `python checks/acceptance.py`、`python -m unittest -v`、`python checks/mutation_test.py`、`python checks/replay_ai.py --strict`、`python checks/replay_ai.py --case drop --strict` の順で再現できる。
 - Windows の標準エイリアスを開けなかったため、Python 3.12.14 または3.15.2の実行ファイルがあるフォルダを PATH の先頭に指定し、UTF-8 モードを使用。`python3.15.exe` でも起動できる。
-- 指示範囲の未完項目と開発の判断待ちはない。再試験はこのフォルダから行う。新たな案件は [README](README.md) の開始手順で別のDBと受信先を指定する。既存の案件は `list`、`show`、`runs` で保存版と保留点を確認し、同じDBと受信先で再開する。
+- 指示範囲の未完項目と開発の判断待ちはない。再試験はこのフォルダから行う。新たな案件は [README](../README.md) の開始手順で別のDBと受信先を指定する。既存の案件は `list`、`show`、`runs` で保存版と保留点を確認し、同じDBと受信先で再開する。
 - 実データ、外部LLM、実機での精度、Python 3.10の実行は未検証。実案件の限定許可・成果表の受領は担当者の判断が必要。併用近似を再検討するには、併用時のR・Cの再抽出と節点波形などの独立した観測が必要。
 
 ## 試験の記録
@@ -80,17 +80,17 @@ cases/drop の依頼だけで Codex が仮説を作成。次に資料を2件追�
 
 ### 第6節の最終確認（2026-12-21 01:03 UTC）
 
-新規の作業先2つで [README](README.md) のPowerShell全10ブロックを順番に実行し、どちらも終了コード0。代替の `--replay` 分岐も別の新規DBで確認。標準ライブラリだけで動作し、Python 29ファイル、合成入力、READMEは配布元と2コピーで一致した。
+新規の作業先2つで [README](../README.md) のPowerShell全10ブロックを順番に実行し、どちらも終了コード0。代替の `--replay` 分岐も別の新規DBで確認。標準ライブラリだけで動作し、Python 29ファイル、合成入力、READMEは配布元と2コピーで一致した。
 
 |最終コマンド|結果|
 |---|---|
-|`python -m unittest -v`|[3.12.14](reports/tests-312.txt) 113件、72.180秒、[3.15.2](reports/tests-315.txt) 113件、59.898秒。各環境で旧24・新89、失敗とエラーは0件|
+|`python -m unittest -v`|[3.12.14](../reports/tests-312.txt) 113件、72.180秒、[3.15.2](../reports/tests-315.txt) 113件、59.898秒。各環境で旧24・新89、失敗とエラーは0件|
 |`python acceptance.py`、`python acceptance.py --out practice/stages`|各8段階成功。保存したJSON 8件・表5件と両環境の出力はバイト単位で一致。Windows で `python3.15.exe -B acceptance.py` も確認|
-|`python mutation_test.py`|[3件を検出](reports/mutations.json)。元の合格、指定した判定での失敗、復元後の合格を照合|
+|`python mutation_test.py`|[3件を検出](../reports/mutations.json)。元の合格、指定した判定での失敗、復元後の合格を照合|
 |`python replay_ai.py --strict`、`python replay_ai.py --case drop --strict`|提案の直前の全入力が48件・7件一致。出典一覧の順序だけを正規化。記録の再生時にモデル呼出しはない|
 |`python demo.py --save practice/legacy.sqlite3`|旧版のWAIT・DONE・PLANを維持。旧版の `test_harness.py` と `demo.py` は開始時と同一|
 
-[再評価表](reports/ai/tables/wave-reassessed.md) に訂正後の事後比較と修正案を保存した。人の受領経路は合成試験だけで模擬した。READMEの手順5は、利用者が再評価表を確認できるよう第2版の `REVIEW` までを示す。Codexの試行ではこの表も模擬受領し、抵抗・容量・検証の3案件が `DONE`、併用近似の再利用は不可。
+[再評価表](../reports/ai/tables/wave-reassessed.md) に訂正後の事後比較と修正案を保存した。人の受領経路は合成試験だけで模擬した。READMEの手順5は、利用者が再評価表を確認できるよう第2版の `REVIEW` までを示す。Codexの試行ではこの表も模擬受領し、抵抗・容量・検証の3案件が `DONE`、併用近似の再利用は不可。
 
 検証に作成した `.work` 内の一時DBと検証用コピーは削除済み。旧版の合成記録と、段階ごとの結果、連続したAI入出力と提案を残した。片付け後のプロジェクト直下で `python3.15.exe -B -m unittest test_archive test_resume.OldDatabase test_resume.Reassessment.test_explicit_reassessment_uses_only_corrected_parent` を実行し、5件合格した。完了判定は [VERIFICATION.md](VERIFICATION.md) を参照。
 
@@ -108,9 +108,9 @@ cases/drop の依頼だけで Codex が仮説を作成。次に資料を2件追�
 
 02:48 UTC　専用コマンド `python -m little_agent.business_harness --case ID --ask "..."` でモデルの自由回答と保存状態を分離。ユーザー向けの表示には再読したDBと検証済みの表を使用する。Qwen3-4B-Instruct-2507（Responses、Vulkan）による実際の Little Agent が2件で仮説→検索→測定選択→モデル修正→照合→検査計画→実行→独立検証→成果表取得。U9 は両側を合算した 67 mV、上限 65 mV。完成径は実測 0.18 µm、下限 0.20 µm。いずれも REVIEW。補助試験では近似の誤差方向・出典の指定に失敗したため、修正案と波形の向き、接続と併用の両方の出典、見本文の残存を追加検査。準備段階の関連候補を取り除いた状態で再検証中。受領・試算許可を AI に与えていない。
 
-03:08 UTC　実際の Little Agent からローカル Qwen3.5-9B を Responses 方式で呼び出した。電圧降下・完成径・別の分岐電流の3件は依頼だけから初期仮説、後着資料から測定を選択して業務モデルを更新し、すべて `REVIEW` まで進んだ。4件目は親業務の準備と波形検算をガイド、人の判断を模擬とし、接続・併用根拠の調査、関連仮説、反証後の修正案は Little Agent が提案。予測119.734 ps、独立波形96 ps、要求内・併用近似は反証、原因候補は未検証。2親への反映を確認。[試行記録](reports/little-agent/)を保存し全4件を個別再生した。Little Agent の upstream の変更を取り込み、連携を `aff1c15` に記録。次は両リポジトリの新規チェックアウトで試験し、GitHub の main に反映する。
+03:08 UTC　実際の Little Agent からローカル Qwen3.5-9B を Responses 方式で呼び出した。電圧降下・完成径・別の分岐電流の3件は依頼だけから初期仮説、後着資料から測定を選択して業務モデルを更新し、すべて `REVIEW` まで進んだ。4件目は親業務の準備と波形検算をガイド、人の判断を模擬とし、接続・併用根拠の調査、関連仮説、反証後の修正案は Little Agent が提案。予測119.734 ps、独立波形96 ps、要求内・併用近似は反証、原因候補は未検証。2親への反映を確認。[試行記録](../reports/little-agent/)を保存し全4件を個別再生した。Little Agent の upstream の変更を取り込み、連携を `aff1c15` に記録。次は両リポジトリの新規チェックアウトで試験し、GitHub の main に反映する。
 
-03:19 UTC　Little Agent の新規チェックアウトに仮想環境を作り、`uv pip install -e .` と専用プロファイルの設定を確認。README の練習用 K1 を実モデルで段階実行。受領を人の操作として模擬した後、行順・行ID・測定値を変更した。照合後の PREPARE でいったん中断し、同じIDで再開して 67 mV の超過から 57 mV の範囲内に更新。訂正後に受領を要求し直す。[第2版と操作記録](reports/little-agent/correction/)を保存し、`python replay_little_agent.py --case correction` で再現。上限停止と旧結果を区別する表示、検査項目の案内を追加。次は最終版の試験、公開ファイルの精査と両方の main の照合。
+03:19 UTC　Little Agent の新規チェックアウトに仮想環境を作り、`uv pip install -e .` と専用プロファイルの設定を確認。README の練習用 K1 を実モデルで段階実行。受領を人の操作として模擬した後、行順・行ID・測定値を変更した。照合後の PREPARE でいったん中断し、同じIDで再開して 67 mV の超過から 57 mV の範囲内に更新。訂正後に受領を要求し直す。[第2版と操作記録](../reports/little-agent/correction/)を保存し、`python replay_little_agent.py --case correction` で再現。上限停止と旧結果を区別する表示、検査項目の案内を追加。次は最終版の試験、公開ファイルの精査と両方の main の照合。
 
 03:22 UTC　Little Agent は [999e596](https://github.com/miyokichi/little_agent/commit/999e596f7f60b3156cddf70b3d5fb602ecb154e9)。標準のテストは309件中308合格・1スキップ、pytest は415合格・2スキップ。対象IDの明示と検査計画の書式を補足した後も、実モデルが分岐電流で誤った参照・設計値・検証前の成果表取得を拒否され、正しい実測2行を選んで検証と報告に到達。最後の追試は開発中の確認で、公開4件の成績には加えていない。
 
@@ -120,7 +120,7 @@ cases/drop の依頼だけで Codex が仮説を作成。次に資料を2件追�
 
 **実装・実モデル試行・公開確認を完了。** [Little Agent](https://github.com/miyokichi/little_agent/commit/999e596f7f60b3156cddf70b3d5fb602ecb154e9) と [業務ハーネス](https://github.com/miyokichi/ai-business-harness/commit/c350d1a94386458024ed12a1f48d01f2becd6eae) の両方を公開 main に反映。GitHub から認証を使わずに両リポジトリを取得し、コミットを照合した。新規仮想環境にインストールし、専用プロファイルの生成、連携テスト8件、ハーネス129件、Little Agent の4試行と訂正1件の再生がすべて成功。公開版取得後の確認には実モデルを使っていない。
 
-実機の既存推論先は再確認時も接続拒否のため未検証。個人の設定は維持した。試験中だけのローカル推論サーバーは停止し、`.work` の一時モデル、検証用DBとコピーを削除した。推論用にモデルを同梱していない。利用を再開する際は [導入手順](integrations/little_agent/README.md) を参照。モデルなしでは `python replay_little_agent.py`、個別案件の保存済みの状態は Little Agent で `python -m little_agent.business_harness --case ID` から確認できる。新規の業務判断や受領は行っていない。
+実機の既存推論先は再確認時も接続拒否のため未検証。個人の設定は維持した。試験中だけのローカル推論サーバーは停止し、`.work` の一時モデル、検証用DBとコピーを削除した。推論用にモデルを同梱していない。利用を再開する際は [導入手順](../integrations/little_agent/README.md) を参照。モデルなしでは `python replay_little_agent.py`、個別案件の保存済みの状態は Little Agent で `python -m little_agent.business_harness --case ID` から確認できる。新規の業務判断や受領は行っていない。
 
 ### 人が操作するためのUI（2026-12-21 10:15 UTC 開始）
 
@@ -132,7 +132,7 @@ cases/drop の依頼だけで Codex が仮説を作成。次に資料を2件追�
 
 11:13 UTC　画面の主要実装と実モデル試験を完了。起票名を依頼文から隔離し、表示用テーブルだけに保存。試算・受領など人の操作、資料の差し替え、別作業先の保護、停止と再開、出典への移動、依存方向、実モデル由来の提案の再生を含む17件を追加。Windows の Python 3.12 で計146件が合格。Chrome で320〜1920ピクセルの14通りを確認し、狭い画面の終了操作と対象外資料の表示を調整した。日本語と空白のある一時作業先で Windows の起動ファイルから起票・終了・再開できた。
 
-最終の段階別実モデル試行では給電超過、分岐電流の上限一致、完成径の不足、通知遅延の範囲内を確認。完成径は名称の見直しと再照合が必要だった。通知遅延は1回の依頼で検証まで進むことも確認。実行中の再読み込みと停止、通信失敗後の再試行を確認。検証用サーバーを止め、一時モデルと推論用実行ファイルを削除した。既存の推論先は接続拒否のため未検証。再開時には [使い方](docs/UI.md) と [実モデルの試験記録](reports/desk/README.md) を参照。残作業は公開対象だけを展開した回帰試験と GitHub への反映。
+最終の段階別実モデル試行では給電超過、分岐電流の上限一致、完成径の不足、通知遅延の範囲内を確認。完成径は名称の見直しと再照合が必要だった。通知遅延は1回の依頼で検証まで進むことも確認。実行中の再読み込みと停止、通信失敗後の再試行を確認。検証用サーバーを止め、一時モデルと推論用実行ファイルを削除した。既存の推論先は接続拒否のため未検証。再開時には [使い方](UI.md) と [実モデルの試験記録](../reports/desk/README.md) を参照。残作業は公開対象だけを展開した回帰試験と GitHub への反映。
 
 11:19 UTC　1回目の公開用展開で3.12・3.15各146件と8段階、故障3種、既存再生が合格した。その後ブラウザ内のサンプルのまま関連業務を進める追加試験を実施。容量の依頼書に含まれる配分票は、原本の紐付けがなく保留になった。サンプルの起票方法を修正し、利用者によるMarkdown読み込み時にも原本を共有資料に保存する任意の選択肢を追加。既定は本文だけを取り込む。規定を含む依頼書の新規取り込みをテストに追加。Chromeで両案件の受領、派生案件、波形の反証、訂正による再確認、再許可、正式評価の受領まで通過した。次はこの修正を含めた147件と公開用ファイルの再検査。
 
@@ -140,7 +140,7 @@ cases/drop の依頼だけで Codex が仮説を作成。次に資料を2件追�
 
 **実装と公開用の検証を完了。** 公開対象167ファイルだけを空のフォルダへ再展開し、Python 3.12.14 と 3.15.2 で `python -m unittest discover -v` 各147件合格（従来129件と追加18件）。`python checks/desk_browser.py`、Windows起動・再開、`acceptance.py` 全8段階、`mutation_test.py` 3種、`replay_ai.py --strict` の2ケース、`replay_little_agent.py` 5件、`demo.py` に合格。既存の `harness.py`、`workloop`、CLI、Skill、Little Agent 本体に変更なし。ローカル専用の画面はハーネス側だけで提供する。
 
-公開先は [ai-business-harness の main](https://github.com/miyokichi/ai-business-harness/tree/main/desk)。再開は `業務ハーネスを開く.cmd` または `python -m desk` で一覧から案件を選ぶ。試すだけなら「サンプルを試す」を使用。AIを使う際は Little Agent に設定した推論先が稼働していることが必要。動作と未検証範囲は [検証記録](reports/desk/README.md) を参照。利用者の受領・試算許可は実施していない。追加の人の判断待ちはない。
+公開先は [ai-business-harness の main](https://github.com/miyokichi/ai-business-harness/tree/main/desk)。再開は `業務ハーネスを開く.cmd` または `python -m desk` で一覧から案件を選ぶ。試すだけなら「サンプルを試す」を使用。AIを使う際は Little Agent に設定した推論先が稼働していることが必要。動作と未検証範囲は [検証記録](../reports/desk/README.md) を参照。利用者の受領・試算許可は実施していない。追加の人の判断待ちはない。
 
 ### Windows の起動時の文字化け（2026-12-21 19:19 UTC）
 
@@ -150,8 +150,8 @@ cases/drop の依頼だけで Codex が仮説を作成。次に資料を2件追�
 
 ### Windows 起動修正の完了と再開点（2026-12-21 19:26 UTC）
 
-**修正・検証完了。** エクスプローラーで [start.cmd](start.cmd) をダブルクリックする。従来の [業務ハーネスを開く.cmd](業務ハーネスを開く.cmd) も使える。フォルダ名・Windows の言語設定・既存の案件を変更する必要はない。画面、業務ロジック、Little Agent の接続方法は変更していない。
+**修正・検証完了。** エクスプローラーで [start.cmd](../start.cmd) をダブルクリックする。従来の [業務ハーネスを開く.cmd](../業務ハーネスを開く.cmd) も使える。フォルダ名・Windows の言語設定・既存の案件を変更する必要はない。画面、業務ロジック、Little Agent の接続方法は変更していない。
 
 - 手元、Git 展開、ZIP 展開で2つの起動ファイルのバイト列が一致。日本語・空白・括弧を含むパスで検証。Windows のコンソールを分け、CP932 と 65001 のそれぞれで実際に表示された案内と作業先を読み取り、日本語が一致し、コードページも変わらないことを確認した。
 - 既定ブラウザへの引き渡し先だけを試験用に差し替え、起動URLと表示URLの一致を確認。隔離した Chrome で日本語の案件と資料の作成・再読み込み・終了・別の起動ファイルからの再開・本文の照合に成功。Git 版と ZIP 版は試験用のユーザーホームから引数なしで起動した。手元の起動ファイル経由で `checks/desk_browser.cjs` のデスクトップ・狭幅の操作にも合格。利用者のデータは試験に使用していない。
-- 改行を含むファイルの実バイトと、Windows での2つの起動ファイルの実行を [自動テスト](test_desk.py) に追加。`python -m unittest discover -v` は Windows の Python 3.12.14 と 3.15.2 で各149件合格。
+- 改行を含むファイルの実バイトと、Windows での2つの起動ファイルの実行を [自動テスト](../tests/test_desk.py) に追加。`python -m unittest discover -v` は Windows の Python 3.12.14 と 3.15.2 で各149件合格。

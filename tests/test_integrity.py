@@ -5,8 +5,8 @@ import subprocess
 import sys
 
 from harness import Invalid, load, apply
-from test_workloop import Sandbox
-from test_relations import Pair, rewrite
+from tests.test_workloop import Sandbox
+from tests.test_relations import Pair, rewrite
 from workloop.core import context, propose, new_case
 from workloop.guide import suggest
 from workloop.runner import run
@@ -32,7 +32,7 @@ class LocalIntegrity(Sandbox):
     def test_stale_export_requires_refresh(self):
         self.trial()
         self.add("07")
-        proc = subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).parent / "harness.py"),
+        proc = subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).resolve().parents[1] / "harness.py"),
                                "--db", str(self.filename), "export", "r"], capture_output=True, encoding="utf8")
         self.assertEqual(1, proc.returncode)
         self.assertIn("資料", json.loads(proc.stderr)["error"])
@@ -53,7 +53,7 @@ class LocalIntegrity(Sandbox):
     def test_same_request_rev_is_rejected_from_other_process(self):
         self.start()
         req = suggest(context(self.db, "r"))
-        p = subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).parent / "harness.py"),
+        p = subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).resolve().parents[1] / "harness.py"),
                             "--db", str(self.filename), "propose", "-"], input=json.dumps(req),
                            capture_output=True, encoding="utf8")
         self.assertEqual(0, p.returncode)

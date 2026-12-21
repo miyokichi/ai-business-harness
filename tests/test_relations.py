@@ -1,7 +1,7 @@
 """Causal proposal, evidence gates, and prediction before observation."""
 from pathlib import Path
 from harness import Invalid
-from test_workloop import Sandbox
+from tests.test_workloop import Sandbox
 from workloop.core import context
 from workloop.guide import suggest
 

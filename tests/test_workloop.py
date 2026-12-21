@@ -9,7 +9,7 @@ from harness import Invalid, apply, load, open_db
 from workloop.core import context, new_case, propose
 from workloop.guide import suggest
 
-CASES = Path(__file__).parent / "cases" / "p7"
+CASES = Path(__file__).resolve().parents[1] / "cases" / "p7"
 
 
 class Sandbox(unittest.TestCase):

@@ -3,8 +3,8 @@ import math
 import re
 import shutil
 
-from test_workloop import CASES, Sandbox
-from test_relations import Pair, rewrite
+from tests.test_workloop import CASES, Sandbox
+from tests.test_relations import Pair, rewrite
 from workloop.core import new_case, context, propose
 from workloop.guide import suggest
 from harness import Invalid

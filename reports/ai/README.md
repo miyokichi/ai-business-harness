@@ -23,7 +23,7 @@
 |45〜47|VとVCだけを更新し [検証表第2版](tables/wave-reassessed.md) を検査。予測は95.327 psと127.103 ps、観測は91 psと96 ps。併用誤差は31.103 psに広がった|
 |48|転記ミスだけでは差を説明できない。Vを加えると到達は変更前から21 ps遅れるが、C適用後からは3 ps。併用時の有効負荷と駆動の検証を提案し、両方の親にも修正案を保存|
 
-**人に委ねた判断**　最初の対立仮説1件、旧配分による限定比較を許可するか2件、成果表を受領するか6件を模擬した。許可しない分岐は別の `acceptance.py` で試した。第2版は既知の波形との事後比較。併用時に近似が外れた原因はまだ決まっていない。個別部品の再抽出と駆動点・中間点の観測が次の材料になる。
+**人に委ねた判断**　最初の対立仮説1件、旧配分による限定比較を許可するか2件、成果表を受領するか6件を模擬した。許可しない分岐は別の `checks/acceptance.py` で試した。第2版は既知の波形との事後比較。併用時に近似が外れた原因はまだ決まっていない。個別部品の再抽出と駆動点・中間点の観測が次の材料になる。
 
 ## 2　別用途への適用
 
@@ -34,13 +34,13 @@
 プロジェクト直下で実行する。`--step` は該当回の当時の入力と提案を表示し、再生はしない。
 
 ```powershell
-python replay_ai.py --step 5
-python replay_ai.py --step 31
-python replay_ai.py --step 42
-python replay_ai.py --step 48
-python replay_ai.py --case drop --step 3
-python replay_ai.py --strict
-python replay_ai.py --case drop --strict
+python checks/replay_ai.py --step 5
+python checks/replay_ai.py --step 31
+python checks/replay_ai.py --step 42
+python checks/replay_ai.py --step 48
+python checks/replay_ai.py --case drop --step 3
+python checks/replay_ai.py --strict
+python checks/replay_ai.py --case drop --strict
 ```
 
 再生試験は記録済みの判断を新規DBへ適用する。初回に検査済み出典の列挙順が実行環境で変わったため、本体をソート順に修正した。原記録はそのまま保管し、`--strict` では検査結果に載る出典一覧の順番だけ正規化して入力を丸ごと比較する。判断理由、入力値、原文、資料版、案件版、操作順、受領に関する違いは許容しない。表の例は保存された操作から現行の出力処理で再生成した。

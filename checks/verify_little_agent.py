@@ -4,15 +4,19 @@ from contextlib import closing
 import json
 from pathlib import Path
 import shutil
+import sys
 from tempfile import TemporaryDirectory
 from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
 
 from harness import load, open_db
 from workloop.inputs import convert
 from workloop.little import dispatch
 from workloop.sources import inventory
 
-ROOT = Path(__file__).resolve().parent
 NAME = "business-harness"
 PROMPTS = [
     "新規に作成してください。依頼ファイルは 01/request.md です。依頼に即した因果仮説と"
@@ -108,7 +112,7 @@ def validate(workspace, case, stage):
 
 def prepare_relation(workspace, stage):
     """Fixture operations are explicit. No AI claim is made for these setup steps."""
-    from test_relations import Pair
+    from tests.test_relations import Pair
     fixture = Pair()
     fixture.inbox = workspace / "inbox"
     with closing(open_db(workspace / "work.sqlite3")) as fixture.db:

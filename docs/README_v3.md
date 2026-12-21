@@ -7,7 +7,7 @@
 この文書は旧版の操作説明。現在は一つ上のプロジェクト直下でターミナルを開いて実行する。Windows で python が見つからない場合、Python がインストール済みなら py -3 が使える場合もある。
 
 ```bash
-python demo.py
+python -m examples.demo
 python -m unittest -v
 ```
 
@@ -16,7 +16,7 @@ python -m unittest -v
 ## デモの続きを保存する
 
 ```bash
-python demo.py --save sample.sqlite3
+python -m examples.demo --save sample.sqlite3
 python harness.py --db sample.sqlite3 list
 python harness.py --db sample.sqlite3 show W1
 python harness.py --db sample.sqlite3 brief W3

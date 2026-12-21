@@ -111,9 +111,9 @@ $w.edition
 ```powershell
 foreach ($example in 'drop','branch','diameter','relations') {
     $out = Join-Path 'data' ("trial-$example-" + [guid]::NewGuid().ToString('N'))
-    & $py "$h/verify_little_agent.py" --case $example --model qwen3.5-9b --base-url http://127.0.0.1:8080/v1 --api-mode responses --out $out
+    & $py "$h/checks/verify_little_agent.py" --case $example --model qwen3.5-9b --base-url http://127.0.0.1:8080/v1 --api-mode responses --out $out
     if ($LASTEXITCODE -ne 0) { throw "未完了。$out/trace.json を確認してください" }
 }
 ```
 
-公開記録の検証には `& $py "$h/replay_little_agent.py"` を実行する。モデル呼び出しはなく、新しい一時DBで出典の版、拒否理由、保存した仮説と計算、成果表などを照合する。[実試行と条件](../../reports/little-agent/README.md) にエラーと再試行も記録した。
+公開記録の検証には `& $py "$h/checks/replay_little_agent.py"` を実行する。モデル呼び出しはなく、新しい一時DBで出典の版、拒否理由、保存した仮説と計算、成果表などを照合する。[実試行と条件](../../reports/little-agent/README.md) にエラーと再試行も記録した。

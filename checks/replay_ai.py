@@ -7,12 +7,16 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import argparse
 import shutil
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
 
 from harness import load, open_db, require
 from workloop.core import context, new_case, propose
 from workloop.report import export
 
-ROOT = Path(__file__).resolve().parent
 ARCHIVE = ROOT / "reports" / "ai"
 
 

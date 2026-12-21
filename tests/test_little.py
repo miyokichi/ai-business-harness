@@ -11,9 +11,9 @@ import unittest
 from harness import Invalid, load, open_db
 from workloop.little import _scope_hint, dispatch, packet, to_event
 from workloop import core
-from test_workloop import Sandbox
+from tests.test_workloop import Sandbox
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "integrations/little_agent/skills/business-harness"
 
 
@@ -192,7 +192,7 @@ class Skill(Sandbox):
         self.assertIsNone(limit(row, dict(w, scope=dict(scope, target="H60"))))
 
     def test_counterevidence_requires_correct_change_and_error_direction(self):
-        from test_relations import Pair
+        from tests.test_relations import Pair
         pair = Pair()
         # Use a separate fixture inbox. The guide supplies setup only.
         pair.inbox = self.root / "wave"

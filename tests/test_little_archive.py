@@ -5,8 +5,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from harness import Invalid
-from replay_little_agent import ARCHIVE, CASES, replay, replay_correction
-from verify_little_agent import prepare_relation
+from checks.replay_little_agent import ARCHIVE, CASES, replay, replay_correction
+from checks.verify_little_agent import prepare_relation
 from workloop.little import dispatch
 
 

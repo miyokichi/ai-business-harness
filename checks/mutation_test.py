@@ -9,14 +9,14 @@ import sys
 from tempfile import TemporaryDirectory
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 MUTANTS = (
     ("上限一致を誤って超過にする", "if margin >= 0 else", "if margin > 0 else",
-     "test_variants.Variants.test_upper_boundary", "'範囲内' != '超過'"),
+     "tests.test_variants.Variants.test_upper_boundary", "'範囲内' != '超過'"),
     ("参考上限の正式化を許してしまう", 'require(rule["kind"] == "limit",', 'require(True,',
-     "test_workloop.Deliverables.test_guards_against_trial_promotion", "Invalid not raised"),
+     "tests.test_workloop.Deliverables.test_guards_against_trial_promotion", "Invalid not raised"),
     ("旧い成果物版を受領してしまう", 'args["artifact"] == w["edition"]', 'args["artifact"] <= w["edition"]',
-     "test_workloop.Deliverables.test_old_artifact_cannot_be_received", "Invalid not raised"),
+     "tests.test_workloop.Deliverables.test_old_artifact_cannot_be_received", "Invalid not raised"),
 )
 
 
@@ -38,8 +38,10 @@ def test(cwd, name, expected=None):
 def mutations():
     with TemporaryDirectory(prefix="loop-mut-") as d:
         folder = Path(d)
-        for file in ("harness.py", "test_workloop.py", "test_relations.py", "test_variants.py"):
-            shutil.copy2(ROOT / file, folder)
+        shutil.copy2(ROOT / "harness.py", folder)
+        (folder / "tests").mkdir()
+        for file in ("__init__.py", "test_workloop.py", "test_relations.py", "test_variants.py"):
+            shutil.copy2(ROOT / "tests" / file, folder / "tests")
         shutil.copytree(ROOT / "workloop", folder / "workloop", ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copytree(ROOT / "cases" / "p7", folder / "cases" / "p7")
         path = folder / "workloop" / "delivery.py"

@@ -21,7 +21,7 @@ from desk.sample import Sample
 from desk.server import LocalServer
 from desk.workspace import Workspace
 
-CASES = Path(__file__).parent / "cases"
+CASES = Path(__file__).resolve().parents[1] / "cases"
 
 
 def upload(path, name=None, **extra):
@@ -29,7 +29,7 @@ def upload(path, name=None, **extra):
 
 
 class WindowsLauncher(unittest.TestCase):
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     names = ("start.cmd", "業務ハーネスを開く.cmd")
 
     def test_batch_files_keep_ascii_and_crlf(self):
@@ -475,7 +475,7 @@ class Application(unittest.TestCase):
 
 class Boundary(unittest.TestCase):
     def test_backend_and_client_dependency_direction(self):
-        root = Path(__file__).resolve().parent
+        root = Path(__file__).resolve().parents[1]
 
         def packages(path):
             for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):

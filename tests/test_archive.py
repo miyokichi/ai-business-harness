@@ -1,6 +1,6 @@
 """Exercise both synthetic conversations without invoking any model."""
 import unittest
-from replay_ai import archive, replay
+from checks.replay_ai import archive, replay
 
 
 class Archive(unittest.TestCase):

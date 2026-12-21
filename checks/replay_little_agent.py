@@ -4,11 +4,15 @@ from contextlib import closing
 import json
 from pathlib import Path
 import shutil
+import sys
 from tempfile import TemporaryDirectory
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from harness import Invalid, load, open_db
 from workloop import core
-from verify_little_agent import (ROOT, EXPECTED, LINK_PROMPTS, PROMPTS, check, place,
+from checks.verify_little_agent import (ROOT, EXPECTED, LINK_PROMPTS, PROMPTS, check, place,
                                  prepare_relation, validate, validate_relation)
 from workloop.little import dispatch
 from workloop.sources import inventory

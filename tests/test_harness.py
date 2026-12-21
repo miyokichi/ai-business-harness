@@ -4,7 +4,7 @@ from contextlib import redirect_stdout, closing
 from tempfile import TemporaryDirectory
 from pathlib import Path
 from harness import open_db, apply, load, Invalid
-from demo import act, new, plan, prepare, w1, w2, link, run, fit, evidence, finish
+from examples.demo import act, new, plan, prepare, w1, w2, link, run, fit, evidence, finish
 
 class Loops(unittest.TestCase):
     def setUp(self):

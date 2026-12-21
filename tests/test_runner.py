@@ -1,7 +1,7 @@
 import json
 import sys
 
-from test_workloop import Sandbox
+from tests.test_workloop import Sandbox
 from workloop.core import context
 from workloop.guide import suggest
 from workloop.runner import run, runs
@@ -75,8 +75,8 @@ else:
     def test_example_provider_and_approval_stop(self):
         from pathlib import Path
         self.start()
-        example = Path(__file__).parent / "example_provider.py"
-        program = [sys.executable, str(example)]
+        config = Path(__file__).resolve().parents[1] / "examples" / "provider.json"
+        program = [sys.executable, *json.loads(config.read_text(encoding="utf-8"))[1:]]
         self.assertEqual("waiting", run(self.db, "r", program=program)["stop"])
         self.add("02")
         self.add("03")
@@ -92,7 +92,7 @@ else:
         import subprocess
         self.start()
         self.step()
-        proc = subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).parent / "harness.py"),
+        proc = subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).resolve().parents[1] / "harness.py"),
                                "--db", str(self.filename), "human", "r", "2", "hypothesis",
                                "並列経路の可能性", "--kind", "counterexample", "--target", "H1",
                                "--falsify", "切断図で分岐を確認"], capture_output=True, encoding="utf8")
