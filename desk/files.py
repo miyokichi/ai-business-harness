@@ -14,7 +14,8 @@ from workloop.little import _inside
 
 def child_path(inbox, name):
     require(isinstance(name, str) and 0 < len(name) <= 240 and
-            Path(name).suffix.lower() in {".md", ".csv"}, "Markdown（.md）かCSVを選んでください。")
+            Path(name).suffix.lower() in sources.EXTENSIONS,
+            "Markdown・CSV・YAML・Excel・PowerPoint の資料を選んでください。")
     parts = name.split("/")
     for part in parts:
         require(part and not part.startswith(".") and not part.endswith((" ", ".")) and
@@ -29,7 +30,8 @@ def child_path(inbox, name):
     return _inside(path, parts[-1])
 
 
-def decode(entry):
+def unpack(entry):
+    require(isinstance(entry, dict) and isinstance(entry.get("name"), str), "資料を選び直してください。")
     try:
         encoded = entry.get("data")
         require(isinstance(encoded, str), "資料の内容を確認してください。")
@@ -37,11 +39,13 @@ def decode(entry):
     except (binascii.Error, UnicodeError, ValueError) as exc:
         raise ValueError("資料の読み込みに失敗しました。ファイルを選び直してください。") from exc
     require(0 < len(raw) <= 4 * 1024**2, "空のファイルや4 MBを超える資料は追加できません。")
-    try:
-        text = raw.decode("utf-8-sig")
-    except UnicodeDecodeError as exc:
-        raise ValueError("UTF-8で保存した資料を選んでください。") from exc
-    require("\x00" not in text and text.strip(), "資料の本文が空か、テキスト形式ではありません。")
+    return raw
+
+
+def decode(entry):
+    raw = unpack(entry)
+    text, _ = sources.parse(entry["name"], raw)
+    require(text.strip(), "資料の本文が空です。")
     if entry["name"].lower().endswith(".csv"):
         for _ in sources.csv_rows(text):
             pass

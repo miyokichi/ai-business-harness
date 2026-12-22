@@ -49,11 +49,19 @@ if (!(Test-Path .\little_agent)) {
 ```powershell
 Set-Location "$HOME\projects\little_agent"
 if (!(Test-Path .\.venv)) { uv venv --python 3.15 .venv }
-uv pip install --python .\.venv\Scripts\python.exe -e .
+uv pip install --python .\.venv\Scripts\python.exe -e . -r ..\ai-business-harness\requirements.txt
 .\.venv\Scripts\python.exe -m little_agent.business_harness ..\ai-business-harness
 ```
 
 最後に **`Profile:` と `Inbox:`** の2行が出れば登録完了です。`..\ai-business-harness` は「ひとつ上の `projects` に戻り、隣のハーネスを参照する」という意味です。既存の環境で保存先を変更している場合は、表示されたパスを使ってください。
+
+**Excel・PowerPoint・YAML を画面でも使う場合** は、ハーネス側の環境も用意します。上のコマンドは Little Agent 側の環境に読み込みライブラリを入れます。すでに導入済みの場合も、更新時に両方の環境で `uv pip install` の行を実行してください。
+
+```powershell
+Set-Location "$HOME\projects\ai-business-harness"
+if (!(Test-Path .\.venv)) { uv venv .venv }
+uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt
+```
 
 ### 2-3. AI の接続先を保存する
 
@@ -102,7 +110,7 @@ LITTLE_AGENT_API_MODE=chat_completions
 4. 同じ案件の **AIに依頼** で「資料の調査・照合まで」、続いて「計算・検証まで」と進めます。途中で止まったら、同じ案件で現在の状態と不足資料を確認して再開します。
 5. **成果表** で、実測合計 **67 mV**、上限 **65 mV**、余裕 **−2 mV** が目安です。上限を 2 mV 超えています。値と根拠を確認してから、人が受領または差し戻しを決めます。
 
-次回は同じ作業先で起動し、左の一覧から案件を選びます。実案件では「依頼内容」に直接書き、資料は UTF-8 の Markdown または CSV を追加します。**同じ作業先の資料は全案件で共有**されるので、混ぜられない案件は保存先を分けます。
+次回は同じ作業先で起動し、左の一覧から案件を選びます。実案件では「依頼内容」に直接書き、資料は Markdown・CSV・YAML・Excel・PowerPoint を追加できます。**同じ作業先の資料は全案件で共有**されるので、混ぜられない案件は保存先を分けます。
 
 ## 5. うまくいかないとき
 

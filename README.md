@@ -1,14 +1,23 @@
 # AI業務ハーネス　仮説・調査・検証
 
-依頼から仮説を立て、MarkdownとCSVの根拠を調べ、別案件の観測で仮説を検証する。ハーネスがAIの提案を検査し、計算結果・訂正の影響・人の判断を案件ごとに記録する。ブラウザ、CLI、Little Agent から同じ案件を扱える。
+依頼から仮説を立て、Markdown・CSV・YAML・Excel・PowerPoint の資料を調べ、別案件の観測で仮説を検証する。ハーネスがAIの提案を検査し、計算結果・訂正の影響・人の判断を案件ごとに記録する。ブラウザ、CLI、Little Agent から同じ案件を扱える。
 
 ハーネス本体は Python 3.10 以上と標準の SQLite で動く。利用者が指定した受信フォルダを読み、案件と履歴を SQLite に保存する。実モデルから操作する場合は [Little Agent 連携](integrations/little_agent/README.md) を使える。
 
 ## 画面で使う
 
+**Excel・PowerPoint・YAML を使うとき** は、初回だけこのフォルダで以下を実行する。既存の Markdown・CSV は追加インストール不要。
+
+```powershell
+if (!(Test-Path .\.venv)) { uv venv .venv }
+uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt
+```
+
+Windows の起動ファイルはこの仮想環境を自動で使う。コマンド操作では `python` を `.\.venv\Scripts\python.exe` に置き換える。Little Agent も使う場合は [連携ガイド](docs/LITTLE_AGENT.md) の手順 2-2 でそちらの環境にも導入する。[対応する資料の形式と制限](docs/PROTOCOL.md#追加の資料形式)
+
 Windows では、展開したフォルダの **[start.cmd](start.cmd)** をダブルクリック。従来の [業務ハーネスを開く.cmd](業務ハーネスを開く.cmd) からも同じ画面が開く。日本語のフォルダ名はそのまま使える。
 
-コマンドで開く場合はプロジェクト直下で次を実行する。ブラウザの画面とガイドには Python 以外の追加インストールは不要。
+コマンドで開く場合はプロジェクト直下で次を実行する。Markdown・CSV の操作は Python の標準ライブラリだけで動く。
 
 ```powershell
 python -m desk

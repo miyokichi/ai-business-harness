@@ -1,4 +1,4 @@
-"""Only local, explicitly supplied UTF-8 documents are eligible as evidence."""
+"""Only local, explicitly supplied documents are eligible as evidence."""
 import csv
 import hashlib
 import io
@@ -9,6 +9,7 @@ import stat
 
 from harness import Invalid, dumps, require, string
 from .planning import fields
+from .documents import EXCEL, EXTENSIONS, SLIDES, parse
 
 
 def fingerprint(data):
@@ -24,7 +25,7 @@ def directory(folder):
 def safe_file(folder, name):
     path = Path(name)
     require(not path.anchor and ".." not in path.parts and ":" not in name and
-            path.suffix.lower() in (".md", ".csv"), "受信フォルダ内の相対パスを指定してください")
+            path.suffix.lower() in EXTENSIONS, "受信フォルダ内の相対パスを指定してください")
     root = directory(folder)
     p = root
     try:
@@ -44,8 +45,7 @@ def safe_file(folder, name):
 
 def read(folder, name):
     data = safe_file(folder, name).read_bytes()
-    require(b"\x00" not in data, "バイナリ資料は読めません")
-    return data.decode("utf-8-sig"), hashlib.sha256(data).hexdigest()
+    return parse(name, data)[0], hashlib.sha256(data).hexdigest()
 
 
 def inventory(folder):
@@ -63,7 +63,9 @@ def inventory(folder):
                           & stat.FILE_ATTRIBUTE_REPARSE_POINT))
         for filename in sorted(files):
             path = Path(base) / filename
-            if path.suffix.lower() not in (".md", ".csv"):
+            if filename.startswith("~$") and path.suffix.lower() in EXCEL | SLIDES:
+                continue
+            if path.suffix.lower() not in EXTENSIONS:
                 continue
             name = path.relative_to(root).as_posix()
             p = safe_file(root, name)
@@ -123,9 +125,12 @@ def csv_rows(text):
 
 
 def extract(folder, name, sha):
-    text, digest = read(folder, name)
+    data = safe_file(folder, name).read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
     require(digest == sha, "読み取り中に資料が変わりました。再検索してください")
-    rows = csv_rows(text) if name.lower().endswith(".csv") else markdown(text)
+    text, rows = parse(name, data)
+    if rows is None:
+        rows = csv_rows(text) if name.lower().endswith(".csv") else markdown(text)
     for entry in rows:
         # Identity is independent of sorting and edits to unrelated rows in a sheet.
         identity = {k: v for k, v in entry.items() if k != "line"}

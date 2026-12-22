@@ -130,7 +130,7 @@ def _revise(ctx, args, rows, refs):
         row = _resolve(rows, ref)
         columns = row["columns"]
         label = columns.get("項目") or columns.get("ラベル")
-        require(label and columns.get("値種別"), "測定項目のあるCSV行を選択してください")
+        require(label and columns.get("値種別"), "測定項目のある行を選択してください")
         require(all(label not in item["labels"] for item in terms), "採用した測定項目が重複しています")
         term = dict(key=f"term{len(terms)+1}", labels=[label], kind=criterion["kind"],
                     position=columns.get("測定位置") or columns.get("備考") or label,

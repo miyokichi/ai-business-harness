@@ -28,25 +28,28 @@ export function addForm(target) {
     target ? "差し替えを確定" : "追加する", !!target);
 }
 export function previewForm(file, data) {
-  const heading = data.line ? "根拠の位置　"+data.line+"行目" : "共有資料の現在の内容";
+  const office = /\.pptx?$/i.test(file.name);
+  const heading = (office ? "抽出したテキスト　" : "") + (data.line ? "根拠の位置　"+data.line+"行目" : "共有資料の現在の内容");
   const content = data.line && !data.rows ? h`${data.before && data.before+"\n"}<mark class="cited">${data.highlight}</mark>${data.after && "\n"+data.after}` : data.text;
   return dialog(file.name, h`<p class="hint">${sizeText(file.size)}　${heading}</p>
     ${data.rows ? table(data.rows, file.name, data) : h`<pre class="document">${content}</pre>`}`);
 }
 export function helpForm() {
   return dialog("使い方", h`<ol class="help">
-    <li><b>依頼を書いて案件を作成</b>対象、条件、知りたいことを入力します。規定を含む依頼書はMarkdownから取り込み、原本の保存を選んでください。</li>
+    <li><b>依頼を書いて案件を作成</b>対象、条件、知りたいことを入力します。規定を含む依頼書は「ファイルから入力」で取り込み、原本の保存を選んでください。</li>
     <li><b>仮説を立てる</b>案件の「概要」から実行します。Little Agent へ送る内容と、どこまで作業するかを選べます。</li>
-    <li><b>資料を加えて調査</b>規定のMarkdownと、測定値を含むCSVを追加します。資料は全案件で共有されます。訂正は「資料」から差し替えてください。</li>
+    <li><b>資料を加えて調査</b>Markdown・CSV・YAML・Excel・PowerPoint を追加できます。資料は全案件で共有されます。訂正は「資料」から差し替えてください。</li>
     <li><b>成果を確認</b>「成果表」で出典と留保事項を確認し、受領または差し戻しを選びます。試算の許可や受領は製品の合否を決めません。</li></ol>
     <details class="extra"><summary>${icon("right",15)}資料の作り方</summary>
-      <p>UTF-8形式、各4 MBまで、全体で16 MB・500ファイルまで。資料の版と対象範囲を明記してください。</p>
+      <p>各4 MBまで、全体で16 MB・500ファイルまで。テキストはUTF-8で保存します。資料の版と対象範囲を明記してください。</p>
+      <p>Excel（.xlsx / .xls）は表示シートの1行目に列名を入れます。数式は保存済みの値を使います。
+        YAML（.yaml / .yml）は測定ごとに列名と値の組を並べます。PowerPoint（.pptx / .ppt）はスライドの文字を読み取ります。画像の文字は読み取れません。</p>
       <p>規定の例</p><pre># 完成径規定 第7版
 
 ## H6 行
 
 製品B、試験、条件N、変更案Dの完成後に適用する現行の正式規定。完成したViaの実測径は0.20 µm以上とする。</pre>
-      <p>測定CSVの例</p><pre>資料,版,行ID,製品,対象,モード,条件,変更,項目,値種別,値,単位,測定位置
+      <p>測定表の例（CSV・Excel）</p><pre>資料,版,行ID,製品,対象,モード,条件,変更,項目,値種別,値,単位,測定位置
 完成記録,3,H02,B,H6,試験,N,D,完成径,実測,0.18,µm,完成後</pre>
       <p>対応する比較は単独の測定、重複しない内訳の和と上限・下限、抵抗・容量と受信波形の検証です。</p>
     </details>

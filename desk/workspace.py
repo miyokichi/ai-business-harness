@@ -10,7 +10,7 @@ from harness import Invalid, open_db, require, string
 from workloop import core, dependencies, report, runner, sources
 from workloop.little import _inside
 
-from .files import stage
+from .files import stage, unpack
 
 
 def heading(work):
@@ -86,7 +86,7 @@ def present(db, ctx):
     data["surveyed"] = ctx["documents"]
     # Only current observations can link to a file or be offered as new evidence.
     # Some bindings (e.g. independent waveform checks) carry just a reference.
-    evidence = {o["ref"]: {k: o[k] for k in ("ref", "doc", "row", "line", "path", "version")}
+    evidence = {o["ref"]: {k: o[k] for k in ("ref", "doc", "row", "line", "path", "version", "heading")}
                 for o in ctx["observations"] if ctx["inventory"].get(o["path"]) == o["sha256"]}
     data["evidence"] = list(evidence.values())
     data["bindings"] = [{**b, **evidence.get(b["ref"], {}), "current": b["ref"] in evidence}
@@ -223,6 +223,12 @@ class Workspace:
             with stage(self.inbox, body["files"], replace=True):
                 pass
 
+    def import_request(self, body):
+        raw = unpack(body)
+        text, _ = sources.parse(body["name"], raw)
+        require(text.strip() and len(text) <= 20000, "依頼は1〜20,000文字です。長い資料は参考資料に追加してください。")
+        return text.strip()
+
     def preview(self, body):
         with self.connection() as db:
             name = string(body, "name")
@@ -230,6 +236,16 @@ class Workspace:
             require(digest == body.get("sha"), "資料が更新されています。一覧を読み直してください。")
             line = body.get("line")
             require(line is None or type(line) is int and 1 <= line <= len(text) + 1, "行番号を確認してください。")
+            if Path(name).suffix.lower() in sources.EXCEL:
+                from openpyxl.utils import get_column_letter
+                lines = text.splitlines()
+                require(line is None or line <= len(lines), "該当する行が見つかりません。")
+                start = max(0, (line or 1) - 31)
+                rows = [value.split("\t") for value in lines[start:start+500]]
+                width = max(map(len, rows))
+                header = ["シート / 行"] + [get_column_letter(i) for i in range(1, width)]
+                return dict(rows=[header, *rows], truncated=start+500 < len(lines), skipped=start > 0,
+                            line=line, highlight=line-start if line else None)
             if name.lower().endswith(".csv"):
                 reader = csv.reader(io.StringIO(text, newline=""), strict=True)
                 # Line numbers refer to the physical CSV, including embedded

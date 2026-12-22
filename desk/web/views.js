@@ -25,7 +25,9 @@ export function dateTime(raw) {
 }
 export const sizeText = size => size < 1024 ? `${size} B` : size < 1048576 ?
   `${Math.ceil(size / 1024)} KB` : `${(size / 1048576).toFixed(1)} MB`;
-export const fileIcon = name => name.toLowerCase().endsWith(".csv")
+export const materialTypes = ".csv,.md,.yaml,.yml,.xlsx,.xls,.pptx,.ppt";
+export const isMaterial = name => materialTypes.split(",").some(ext=>name.toLowerCase().endsWith(ext));
+export const fileIcon = name => /\.(csv|xlsx?)$/i.test(name)
   ? h`<span class="fileicon green">${icon("csv")}</span>` : h`<span class="fileicon blue">${icon("file")}</span>`;
 export function button(action, text, glyph="", cls="secondary", value="") {
   return h`<button class="btn ${cls}" type="button" data-act="${action}" data-value="${value}">${glyph && icon(glyph)}${text}</button>`;
@@ -89,16 +91,16 @@ export function topbar(s) {
 }
 export function uploader() {
   return h`<div class="dropzone" id="drop">
-    <input hidden type="file" multiple id="uploadFiles" accept=".csv,.md">
+    <input hidden type="file" multiple id="uploadFiles" accept="${materialTypes}">
     <button type="button" class="drop-target" data-act="choose-files">
       <span class="drop-glyph">${icon("cloud",26)}</span>
-      <span>資料をドロップ、または <strong>ファイルを選択</strong><small>Markdown・CSV　各4 MBまで</small></span>
+      <span>資料をドロップ、または <strong>ファイルを選択</strong><small>Markdown・CSV・YAML・Excel・PowerPoint　各4 MBまで</small></span>
     </button></div>
     <div id="fileQueue"></div>
     <p class="hint scope-hint">${icon("info",15)}資料はこの作業スペースの全案件で共有されます。</p>`;
 }
 export function newCase(s) {
-  const sources = s.files.filter(x => x.name.toLowerCase().endsWith(".md"));
+  const sources = s.files.filter(x => isMaterial(x.name));
   return h`<div class="new-page">
     <div class="welcome">
       <div><h1>新しい案件</h1><p>調べたいことを書いて、案件を始めましょう。</p></div>
@@ -111,7 +113,7 @@ export function newCase(s) {
       </div>
       <div class="field">
         <div class="field-top"><label for="request">依頼内容 <small class="required">必須</small></label>
-          <input id="requestFile" type="file" hidden accept=".md,.txt">
+          <input id="requestFile" type="file" hidden accept="${materialTypes},.txt">
           ${button("import","ファイルから入力","file","plain compact")}
         </div>
         <div class="text-box">
@@ -122,7 +124,7 @@ export function newCase(s) {
         <label class="source-choice" id="sourceChoice" hidden>
           <input type="checkbox" id="saveOriginal">
           <span>依頼書を原本として共有資料にも保存する
-            <small>依頼書に規定や配分票がある場合に選びます。原本は全案件で共有されます。</small></span>
+            <small>規定や配分票を含む場合に選びます。原本は全案件で共有されます。</small></span>
         </label>
       </div>
       <div class="field">
@@ -285,9 +287,10 @@ function blank(text, caption, extra="") {
 function reference(row, compact=false) {
   if (!row || row.current===false) return h`<small>${row?.doc || ""} ${row?.row || ""}　旧資料</small>`;
   const doc=compact ? row.path : row.doc || row.path;
+  const location=/\.xlsx?$/i.test(row.path) && row.heading && row.heading!==row.row ? row.heading+"　" : "";
   const name=String(row.row).startsWith(doc) ? row.row : [doc,row.row].filter(Boolean).join(" ");
   return h`<button type="button" class="link" data-act="preview" data-value="${row.path}" data-line="${row.line}">
-    ${compact && icon("file",15)} ${name}（${row.line}行目）</button>`;
+    ${compact && icon("file",15)} ${location}${name}（${row.line}行目）</button>`;
 }
 function bindings(rows) {
   if (!rows.length) return "";
@@ -356,7 +359,7 @@ function materials(s) {
       <span>${w.surveyed[f.name] === f.sha ? "調査済み" : w.surveyed[f.name] ? "変更あり" :
         w.nextFiles.includes(f.name) || !w.plan ? "未調査" : "対象外"}</span>
       ${button("replace","差し替え","reload","ghost compact",f.name)}</li>`)}</ul>` :
-      blank("資料はまだありません","規定のMarkdownや、測定結果のCSVを追加できます。")}
+      blank("資料はまだありません","Markdown・CSV・YAML・Excel・PowerPoint を追加できます。")}
     ${w.missingFiles.map(n => h`<p class="caution">受信先に見つかりません　${n}</p>`)}
     ${s.files.length ? h`<div class="right">${runButton(s)}</div>` : ""}`;
 }

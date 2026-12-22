@@ -1,6 +1,6 @@
 import {request, encodeFile, download} from "./api.js";
 import {h, icon} from "./icons.js";
-import {sidebar, caseList, newCase, casePage, topbar, jobBar, historyList, button} from "./views.js";
+import {sidebar, caseList, newCase, casePage, topbar, jobBar, historyList, button, isMaterial} from "./views.js";
 import {dialog, runForm, defaultPrompt, previewForm, humanForm, addForm, advanced, settings, helpForm, fileList} from "./forms.js";
 
 const $ = id => document.getElementById(id);
@@ -159,7 +159,7 @@ function enqueue(files) {
   if(replace && files.length!==1) throw new Error("差し替える資料を1つ選んでください。");
   const drafts=replace ? [] : [...queue];
   for (const file of files) {
-    if (!/\.(csv|md)$/i.test(file.name)) throw new Error("Markdown（.md）かCSVの資料を選んでください。");
+    if (!isMaterial(file.name)) throw new Error("Markdown・CSV・YAML・Excel・PowerPoint を選んでください。");
     if (file.size===0 || file.size>4*1024*1024) throw new Error("各資料は空でない4 MB以内のものにしてください。");
     if (replace && replace.name.split(".").pop().toLowerCase()!==file.name.split(".").pop().toLowerCase())
       throw new Error("差し替え前と同じ形式の資料を選んでください。");
@@ -201,14 +201,21 @@ document.addEventListener("change", async e=>{
     if(el.id==="uploadFiles") enqueue(el.files);
     if(el.id==="requestFile" && el.files[0]) {
       const f=el.files[0];
-      if(!/\.(md|txt)$/i.test(f.name) || f.size>80000) throw new Error("UTF-8のMarkdownまたはテキストを選んでください。");
+      if(!f.size || f.size>4*1024*1024) throw new Error("4 MB以内の空でない依頼書を選んでください。");
       let text;
-      try { text=new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer()); }
-      catch {throw new Error("依頼ファイルをUTF-8で保存してください。");}
+      if (/\.txt$/i.test(f.name)) {
+        try { text=new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer()); }
+        catch {throw new Error("依頼ファイルをUTF-8で保存してください。");}
+      } else {
+        if (!isMaterial(f.name)) throw new Error("対応する形式の依頼書を選んでください。");
+        const result=await post("import-request",await encodeFile({file:f,name:f.name}));
+        if (el!==$("requestFile")) return;
+        text=result.text;
+      }
       if (!text.trim() || text.length>20000 || text.includes("\0")) throw new Error("依頼は1〜20,000文字で入力してください。");
       if ($("request").value && !confirm("現在の依頼文を置き換えますか？")) return;
       if ($("source")) $("source").value="";
-      imported=/\.md$/i.test(f.name) ? f : null;
+      imported=isMaterial(f.name) ? f : null;
       $("saveOriginal").checked=false;
       sourceChoice();
       $("request").value=text.trim();updateCount();
