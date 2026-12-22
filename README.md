@@ -24,16 +24,13 @@ python -m desk
 
 ## Little Agent から使う
 
-[Little Agent](https://github.com/miyokichi/little_agent) とこのリポジトリを隣に置き、Little Agent をセットアップしてツール呼び出し対応モデルを設定する。**Little Agent の直下**で、その仮想環境の Python を使う。
+**[Windows で初めてつなぐ手順](docs/LITTLE_AGENT.md)** に、フォルダの配置図、uv での初期設定、接続先の書き方、練習案件の操作をまとめました。
 
-```powershell
-python -m little_agent.business_harness ../ai-business-harness
-python -m little_agent.business_harness --case K1 --through plan --ask "新規。依頼ファイル request.md から業務仮説、予測、反証条件を立てて保存して"
-python -m little_agent.business_harness --case K1 --ask "再開。届いた資料を調べ、根拠を示してモデルを改訂し、検証済みの表を作って"
-python -m little_agent.business_harness --case K1
-```
+1. 同じ `projects` フォルダに `ai-business-harness` と [`little_agent`](https://github.com/miyokichi/little_agent) を並べます。
+2. 初回だけ `little_agent` で連携先を登録し、`.env` にモデルの接続先を設定します。
+3. 次回からは `ai-business-harness` の **start.cmd** を開き、右上で **Little Agent** を選びます。「新しい案件」から起票し、「AIに依頼」で送信先と作業範囲を確認します。
 
-最初の行で表示される `inbox` に依頼を置いてから2行目を実行し、測定CSVと規定Markdownを追加してから3行目を実行する。最後の行は保存済みの状態を表示する。合成資料で試す手順と人の受領操作は[導入ガイド](integrations/little_agent/README.md)、実行時の入力とツール応答は[実モデルの検証記録](reports/little-agent/README.md)を参照。
+[コマンドでの操作・練習用の保存先・人の受領操作](integrations/little_agent/README.md) ／ [実モデルの検証記録](reports/little-agent/README.md)
 
 ## コマンドで試す
 

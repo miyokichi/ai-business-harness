@@ -8,39 +8,29 @@
 
 ## 初回の設定
 
-両リポジトリの現行版を隣に置く。以下は Windows の PowerShell で、Little Agent のセットアップを済ませていない場合の例。既存の環境を使う場合は、`little_agent` へ移動してその Python を使う。
+**[Windows の配置図と初回設定](../../docs/LITTLE_AGENT.md)** の手順 1〜3 で、2つのプロジェクトを配置し、仮想環境、専用プロファイル、モデルの接続先を設定する。ブラウザで使う場合はそのまま手順 4 に進む。
+
+以下は PowerShell で操作する場合の手順。新しいウィンドウを開いたら、まず次を実行する。
 
 ```powershell
-git clone https://github.com/miyokichi/ai-business-harness.git
-git clone https://github.com/miyokichi/little_agent.git
-Set-Location little_agent
-python -m venv .venv
-$py = '.\.venv\Scripts\python.exe'
-& $py -m pip install -e .
-```
-
-Little Agent の `.env` または環境変数で、ツール呼び出し対応の推論先を選ぶ。設定がない場合の例を示す。手元の推論サーバーを別途起動し、そのURL・モデル名・認証に合わせる。`local` はこの例のローカル用設定。実際のキーをスクリプトやGitに入れない。
-
-```powershell
+Set-Location "$HOME\projects\little_agent"
 $env:PYTHONUTF8 = '1'
-$env:OPENAI_BASE_URL = 'http://127.0.0.1:8080/v1'
-$env:OPENAI_API_KEY = 'local'
-$env:LITTLE_AGENT_MODEL = 'qwen3.5-9b'
-$env:LITTLE_AGENT_API_MODE = 'responses'
-$env:LITTLE_AGENT_TIMEOUT_SECONDS = '300'
+$py = '.\.venv\Scripts\python.exe'
+$h = (Resolve-Path '../ai-business-harness').Path
 ```
 
-`chat_completions` にも切り替えられる。`--ask` はモデル接続を必要とする。推論サーバーやモデル本体は同梱していない。依頼・資料抜粋・案件情報・実行環境のパスが設定先へ渡る。業務上許可された送信先を選ぶ。
+既定のプロファイルで新規案件を始めるには、初回設定で表示された `inbox` に依頼書を `request.md` として置き、未使用の案件 ID を指定する。以下は `K1` の例。既存案件なら最初の行を省略する。
 
 ```powershell
-$h = (Resolve-Path '../ai-business-harness').Path
-& $py -m little_agent.business_harness $h
+& $py -m little_agent.business_harness --case K1 --through plan --ask "新規。依頼ファイル request.md を読み、業務仮説と反証条件を保存して"
+& $py -m little_agent.business_harness --case K1
+# 同じ inbox に測定 CSV と規定 Markdown を追加してから再開
+& $py -m little_agent.business_harness --case K1 --ask "再開。資料を調べ、根拠を示してモデルを改訂し、検証済みの表を作って"
 ```
 
-- `agents/business-harness/agent.json` と、既定では workspace の `data/business-harness/inbox` を作成する。作業用DBは初回起票で `inbox` と同じ親に作られる `work.sqlite3`。各パスはセットアップの表示を確認する。
-- 別の保存先を使う場合は初回に `--workspace` を指定する。異なるプロファイルは上書きしない。ハーネスを移動した場合は、既存の `agent.json` の `skill_dirs` を移動先の `integrations/little_agent/skills` に合わせる。
-- Skill はハーネスの Python コードを実行するので、信頼できるチェックアウトを使う。`skills` 以下だけをコピーすると動作しない。
-- 同じ受信先の資料は複数の案件から調査できる。共有できる案件だけを同じ作業先に置く。別案件群で練習する場合は `--agents-dir` と `--workspace` の両方に新しい専用フォルダを指定し、毎回 `--agents-dir` を合わせる。
+- `--ask` は接続先へ依頼、資料抜粋、関連案件の情報やパスを送る。送信先を確認し、共有できる資料だけを同じ作業先に置く。
+- 既定の保存先は `little_agent/data/business-harness`。別の保存先を使う場合は初回の登録時に `--workspace` を指定する。異なるプロファイルは上書きしない。
+- ハーネスを移動した場合は、既存の `agent.json` の `skill_dirs` を移動先の `integrations/little_agent/skills` に合わせる。Skill はハーネスの Python コードを実行するため、信頼できるチェックアウト全体を使う。
 
 ## 合成案件を隔離して試す
 
